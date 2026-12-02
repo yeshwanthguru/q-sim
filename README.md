@@ -12,6 +12,7 @@ classical baselines. Results so far are negative or conditional; see `paper/draf
 - `quantum_poc/` – backend interface, Aer backends, latency injector, QAOA, classical baselines, PyBullet loop
 - `experiments/` – sweeps and analyses (noise/size, latency, shot budget, classical re-rank, noise-aware tuning, Holm corrections)
 - `results/` – CSV outputs and logs from the runs
+- `figures/` – paper figures generated from `results/`
 - `tests/` – unit tests
 - `paper/draft.md` – paper draft with open TODOs
 
@@ -36,11 +37,16 @@ python experiments/summarize_sweep.py results/qaoa_sweep30.csv
 python experiments/latency_study.py 40 10 results/latency_v3.csv
 python experiments/classical_rerank.py 40 10,12 results/classical_rerank.csv
 python experiments/shot_sweep.py 20 12 32,64,128,256,512 results/shot_sweep_n12.csv
+python experiments/classical_rerank.py 40 14 results/classical_rerank14.csv
 python experiments/noise_aware_tuning.py 20 12 1.0 60
+python experiments/stream_study.py 20 8 10 results/stream.csv
+python experiments/device_noise.py 20 10,12,14 results/device_noise.csv
 python experiments/holm_corrections.py
+python experiments/make_figures.py
 ```
 
-Seeds are fixed per instance. The latency values are modelled, not measured on real hardware.
+Seeds are fixed per instance. The latency values are modelled, not measured on real hardware. The device
+model uses an offline calibration snapshot (`qiskit-ibm-runtime` fake backends); no account or network is needed.
 
 ## License
 

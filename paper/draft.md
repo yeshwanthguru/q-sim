@@ -1,20 +1,23 @@
 # When Does a Quantum Planner Pay Off in a Robot Control Loop? A Latency- and Noise-Aware Simulation Study
 
-> DRAFT v0.1. Numbers come from `results/qaoa_sweep.csv`, `results/latency_v2.csv`, `results/latency_v3.csv`.
-> Items marked **[TODO]** are missing work or unverified claims. No citations are included yet; do not
-> invent any. Fill the Related Work from real sources.
+> DRAFT v0.2. Numbers come from the CSV files in `results/`; figures are produced by `experiments/make_figures.py`.
+> Items marked **[TODO]** are missing work. Related-work statements are based on web-search summaries and
+> **must be verified against the full papers** before submission. No real quantum hardware was used.
 
 ## Abstract
 
 Quantum optimisation is often proposed for robot task planning, but evaluations usually ignore the two
 costs a control loop actually pays: hardware noise and call latency. We present an open framework in which
 a PyBullet control loop calls a swappable quantum backend (ideal simulator, noise-scaled simulator, or a
-real device **[TODO: hardware]**) through one interface, with a latency injector and an asynchronous planner
-with a greedy fallback. On a two-robot waypoint-assignment task solved with QAOA, we find that
+calibration-snapshot device model; no real hardware is used) through one interface, with a latency injector
+and an asynchronous planner with a greedy fallback. On a two-robot waypoint-assignment task solved with QAOA, we find that
 (i) solution quality degrades smoothly with noise, and QAOA's best-of-shots advantage over random sampling
 (significant at 10 to 14 qubits at baseline noise, Holm-corrected) disappears at 2x to 4x baseline noise; (ii) blocking quantum calls make the system slower than having no
 planner once latency reaches about 1 s (ratio 1.16 to 1.21 vs. greedy) and about 4x slower at 10 s, while an
-asynchronous design tolerates this at the cost of the plan arriving too late to matter at 10 s; and
+asynchronous design tolerates this at the cost of the plan arriving too late to matter at 10 s; with a
+one-batch lookahead on a longer task stream, latency up to about 1 s is hidden and asynchronous QAOA
+significantly beats the greedy fallback, but the benefit vanishes beyond about one batch duration, and under a
+calibration-snapshot device model with routing the advantage over random sampling is no longer significant; and
 (iii) QAOA-proposed assignments re-ranked by the true cost beat an equal budget of random proposals, but a
 classical sampler matched to QAOA's surrogate-energy distribution performs the same (n = 10), simple classical
 neighbourhood search beats noisy QAOA significantly (n = 12), and classical local search on the true cost is
@@ -22,35 +25,79 @@ better still and runs in milliseconds. We report the results as negative or cond
 
 ## 1. Introduction
 
-- Motivation: interest in quantum optimisation for robotics (task allocation, routing). **[TODO: cite]**
-- Gap: reported results rarely include noise and, almost never, end-to-end latency inside a real-time loop.
+- Motivation: interest in quantum optimisation for robotics (task allocation, routing); see Section 2.
+- Gap: to our knowledge, and based on a limited literature search, existing studies treat quantum planning
+  offline or study quantum policies in the inner control loop; we found no measured comparison of how a
+  quantum *planner* should be integrated into a robot control loop (blocking, asynchronous, lookahead).
 - Research questions
   - **RQ1** How do noise and circuit depth affect QAOA solution quality as problem size grows?
   - **RQ2** What latency budget does a control loop impose, and how do blocking and asynchronous
     integration compare?
-  - **RQ3** (open) Does the noisy simulator predict real-device behaviour? **[TODO: needs hardware runs]**
+  - **RQ3** Is the conclusion robust to a calibration-snapshot device model with routing? (Real hardware is
+    left to future work.)
 - Contributions
   1. An open simulation framework (backend interface, latency injector, async planner, PyBullet loop).
   2. A controlled study of noise and latency effects with classical baselines and fairness variants.
   3. An honest account of when the quantum planner helps, and when it does not.
 
-## 2. Related Work **[TODO]**
+## 2. Related Work
 
-Topics to cover with real references: QAOA and its noise sensitivity; quantum approaches to routing and
-task allocation; hybrid quantum-classical workflows and runtime latency; robotics simulators and
-software-in-the-loop evaluation; benchmarking quantum optimisation against classical heuristics.
+*Source note: the statements below come from web-search summaries of the cited pages, not from full reads.
+**[TODO: verify each against the full paper; search ICRA/IROS/IEEE Quantum Week proceedings directly.]***
+
+**Quantum planning for robots.** Schuetz et al. study robot trajectory planning at industrial scale with a
+classical genetic algorithm and quantum annealing, and report that mapping overhead becomes prohibitive at
+scale ([arXiv 2206.03651](https://arxiv.org/abs/2206.03651)). qRobot applies a hybrid CPU/QPU approach to
+warehouse order picking ([arXiv 2105.04865](https://arxiv.org/pdf/2105.04865)), and a 2026 preprint applies
+QAOA with decomposition to multi-drone assignment ([arXiv 2606.14252](https://arxiv.org/pdf/2606.14252)).
+These address offline or batch planning rather than closed-loop timing.
+
+**Quantum latency in control loops.** A study of simulated variational quantum policies for cart-pole control
+reports about 3 s per quantum step on a cloud QPU (over 3.7 s per action) and concludes cloud hardware is
+infeasible for closed-loop control, with a target below 15 ms
+([arXiv 2508.01690](https://arxiv.org/pdf/2508.01690)); a follow-up on a superconducting QPU analyses the
+trade-off between control rate and shot count ([arXiv 2605.01716](https://arxiv.org/pdf/2605.01716)). These
+concern quantum policies in the inner loop; we study a quantum *planner* in the outer loop and compare
+integration modes.
+
+**Hybrid workflows and queue latency.** Work on quantum cloud scheduling reports queue waits that dominate
+circuit runtime ([Qurator, arXiv 2604.05505](https://arxiv.org/abs/2604.05505);
+[Qonductor, arXiv 2408.04312](https://arxiv.org/pdf/2408.04312)), and a hardware-grounded simulator models
+host-to-QPU latency and cloud queue delays ([HybridQC, arXiv 2607.13352](https://arxiv.org/html/2607.13352)).
+None of the summaries we saw couple such a model to a robot or plant simulator.
+
+**Design guidance.** Practitioner material recommends using quantum optimisation only where enough time is
+available and keeping a classical fallback for urgent replanning
+([DEV Community chapter](https://dev.to/richard_minsoogo/future-ai-native-robotics-ch11-quantum-computing-for-robotics-en-5c6a);
+not peer reviewed). Our experiments quantify this advice.
+
+**QAOA versus classical heuristics.** Benchmarks on related problems repeatedly find classical heuristics
+matching or beating QAOA or annealing at small scale: Tabu search against QAOA for software-architecture
+recovery ([arXiv 2611.09744](https://arxiv.org/pdf/2611.09744)), human-robot task allocation
+([Research Square preprint](https://www.researchsquare.com/article/rs-11057389/v1)), workflow scheduling
+([arXiv 2605.25350](https://arxiv.org/html/2605.25350v1)) and the QUARK application benchmark
+([arXiv 2202.03028](https://arxiv.org/pdf/2202.03028)). Our classical-comparison results are consistent with
+this body of work and are not claimed as novel.
+
+**Simulators.** A hackathon project page describes a PyBullet plus Qiskit-noise "quantum-enhanced robotics
+simulator" ([lablab.ai](https://lablab.ai/submissions/kpm75x8361p77cx9pduz9vq8)); we found no paper or
+repository for it and could not verify its claims.
 
 ## 3. Framework
 
 - **`QuantumBackend` interface.** Every backend returns measurement counts plus timing metadata.
   Implementations: ideal Aer; noisy Aer with depolarising and readout error scaled by a factor
   (baseline: 1q 3e-4, 2q 1e-2, readout 2%); a `LatencyInjector` wrapper that adds modelled queue and
-  per-shot delay. A real-device backend is **[TODO]**.
+  per-shot delay; and an offline device model (`FakeDeviceBackend`) that routes circuits onto an IBM
+  device's coupling map and simulates that calibration snapshot's noise (no account or network access).
+  Real-hardware execution is not implemented.
 - **Control loop.** Two velocity-controlled point robots in PyBullet (zero gravity). A virtual clock is used
   so that latencies of seconds can be swept quickly. A plan returned after latency L is applied on the next
   control tick, so the loop rate quantises the effective latency to ceil(L/dt)*dt.
 - **Integration modes.** `none` (greedy fallback only), `async` (greedy until the plan arrives, then follow
   it), `sync` (robots wait for the plan).
+
+![Framework architecture](../figures/fig1_architecture.png)
 
 ## 4. Problems and Methods
 
@@ -76,6 +123,8 @@ with and without true-cost re-ranking; QAOA with true-cost re-ranking of its sam
 ## 5. Results
 
 ### 5.1 Noise and size (RQ1)
+
+![Approximation ratio versus noise](../figures/fig2_ar_vs_noise.png)
 
 Setup: n in {6, 8, 10, 12, 14}, p in {1, 2}, 30 instances per cell, 128 shots (`results/qaoa_sweep30.csv`,
 summarised by `experiments/summarize_sweep.py`). AR = approximation ratio, 1 is optimal, 0.5 is random
@@ -168,6 +217,8 @@ ratio to optimum):
 | **QAOA, noise x1** | **1.044 (0.53)** | **1.094 (0.23)** | **1.163 (0.03)** |
 | classical local search on true cost (no re-rank) | 1.035 (0.68) | 1.025 (0.70) | 1.047 (0.45) |
 
+![Planner quality](../figures/fig4_planner_quality.png)
+
 Paired Wilcoxon tests against noisy QAOA, Holm-corrected over the six comparison methods within each n
 (`experiments/holm_corrections.py`):
 
@@ -203,23 +254,87 @@ Noise-aware tuning recovers none of the gap at either size, so the degradation i
 this budget. This does not rule out better tuning methods (more evaluations, noise-aware ansatz or error
 mitigation), which we leave open.
 
+### 5.5 Long-task stream with lookahead (RQ2, second scenario)
+
+The single-task study (5.2) lasts only about 3.5 s, so any latency of that order is fatal. To test the case
+where latency can be hidden, we ran a stream of 8 waypoint batches (n = 10 each, about 3.5 s per batch under
+the greedy fallback, 20 streams, 50 Hz; `experiments/stream_study.py`, `results/stream.csv`). Batch k+1 is
+announced when batch k starts, so its plan request is sent then, and only the remaining latency
+max(0, L - duration of batch k) delays it. Ratio = total time / greedy-only total; Holm over 20 tests.
+
+| Method | Latency | Ratio | 95% CI | Holm verdict |
+|---|---|---|---|---|
+| oracle optimum | 0 | 0.752 | [0.728, 0.784] | better |
+| classical (sync) | ~1 ms | 0.770 | [0.753, 0.823] | better |
+| QAOA async | 0.1 s | 0.869 | [0.847, 0.896] | better |
+| QAOA async | 1 s | 0.881 | [0.848, 0.895] | better |
+| QAOA async | 5 s | 0.966 | [0.938, 0.996] | n.s. (p = 0.097) |
+| QAOA async | >= 10 s | 1.000 | | n.s. |
+| QAOA async + true-cost re-rank | 0.1 s / 1 s | 0.785 / 0.791 | [0.760, 0.813] | better |
+| QAOA async + true-cost re-rank | 5 s | 0.948 | [0.923, 1.029] | n.s. |
+| QAOA sync | 0.1 s / 1 s | 0.871 / 0.907 | [0.850, 0.934] | better |
+| QAOA sync | 5 s | 1.343 | [1.325, 1.369] | worse |
+| QAOA sync | 10 / 30 / 60 s | 2.13 / 5.24 / 9.91 | | worse |
+
+Findings: with one batch of lookahead, latency up to about 1 s is almost completely hidden and QAOA
+(surrogate pick) is significantly better than greedy, which the single-task study could not show. The benefit
+disappears once latency approaches or exceeds one batch duration (5 s: not significant; 10 s or more: none),
+because a one-batch lookahead cannot hide more than one batch of delay; hiding a 60 s queue would need a
+lookahead of about 17 batches. Blocking calls become harmful above about 5 s, and the penalty grows linearly
+with latency. Blocking at 0.1 s to 1 s looks beneficial here only because the latency is paid once, for the
+first batch, and hidden afterwards. Classical search remains better than QAOA at every latency.
+Limitation: robots restart from the corner positions for each batch.
+
+![Latency versus ratio](../figures/fig3_latency_vs_ratio.png)
+
+### 5.6 Calibration-snapshot device model (RQ3)
+
+To check robustness to realistic noise and connectivity we ran the QAOA circuits on a device model built
+from the calibration snapshot of an IBM 127-qubit backend shipped with qiskit-ibm-runtime
+(`FakeDeviceBackend`, routed onto the heavy-hex coupling map; offline, no hardware; objective A, p = 2,
+128 shots, 20 instances; `experiments/device_noise.py`, `results/device_noise.csv`). Medians:
+
+| n | backend | mean-sample AR | best-of-128 AR | 2-qubit gates |
+|---|---|---|---|---|
+| 10 | generic noise x1 | 0.806 | 1.000 | n/a |
+| 10 | device model | 0.799 | 1.000 | 417 |
+| 12 | generic noise x1 | 0.800 | 0.996 | n/a |
+| 12 | device model | 0.780 | 0.961 | 626 |
+| 14 | generic noise x1 | 0.791 | 0.968 | n/a |
+| 14 | device model | 0.784 | 0.947 | 872 |
+
+Routing makes circuits about 7 to 8 times deeper (depth 668 to 1016 against 95 to 131 for the all-to-all
+generic model). The device model is significantly worse than the generic x1 model in mean-sample quality (mean
+difference -0.009 to -0.023, Holm p <= 0.007). Against random sampling, best-of-128 on the device model is
+not significantly better at any size after Holm correction (n = 10: p = 0.056; n = 12, 14: p >= 0.18), while
+the generic x1 model was significant. The generic noise model is therefore, if anything, optimistic; the
+conclusion that QAOA's advantage over even random sampling is fragile under realistic noise holds.
+Limitations: one device snapshot, no pulse-level or error-mitigated runs.
+
+### Figures
+
+`figures/fig1_architecture.png` (framework), `figures/fig2_ar_vs_noise.png` (Section 5.1),
+`figures/fig3_latency_vs_ratio.png` (Sections 5.2 and 5.5), `figures/fig4_planner_quality.png` (Section 5.3).
+
 ## 6. Discussion and Limitations
 
 - No evidence of quantum advantage; results are conditional and mostly negative for blocking use.
 - Scale: 6 to 14 qubits (at n = 10 the state space has 1024 elements and can be enumerated).
-- Noise model is generic and uncalibrated to a device. Angles are tuned noise-free; a limited noise-aware
+- The main noise model is generic; one device calibration snapshot (5.6) was also tested. Angles are tuned noise-free; a limited noise-aware
   refinement (60 evaluations) made no difference, but stronger tuning or error mitigation was not tested.
-- One scenario (2 robots, short task); latencies assumed. Holm correction was applied in all three studies;
-  the shot sweep covers n = 12 only.
+- Two scenarios (2 robots; a single 3.5 s task and an 8-batch stream with one-batch lookahead); latencies are
+  assumed values, not measurements. Holm correction was applied in all studies; the shot sweep covers n = 12 only.
 - The surrogate quality limits QAOA; non-Ising costs may need deeper encodings.
-- Real-device results (RQ3) are not yet available.
+- No real quantum hardware was used. Results with a calibration-snapshot device model (5.6) approximate but
+  do not replace real-device behaviour, queue times or drift.
 
 ## 7. Conclusion
 
 A quantum planner can be integrated safely only asynchronously with a fallback, and only helps when its
-latency is well under the task duration. In our setting the benefit is small, conditional on re-ranking with
-a classical cost evaluator, and matched or beaten by simple classical samplers and local search. The framework makes these trade-offs measurable
-for other simulators and backends.
+latency is hidden behind earlier work (here, below about one task duration, with one-batch lookahead). Blocking
+calls are harmful beyond about 1 s on a single task and beyond about 5 s with lookahead. The solution-quality
+benefit is small and matched or beaten by simple classical samplers and local search, and it shrinks with
+problem size as noise grows. The framework makes these trade-offs measurable for other simulators and backends.
 
 ## Reproducibility
 
@@ -230,12 +345,13 @@ PyBullet. Exact versions are pinned in `requirements.txt`. **[TODO: tag the fina
 
 ## Remaining work before submission
 
-1. Real-hardware runs and measured latencies (needs your IBM Quantum token).
-2. Related work with real citations.
-3. Second scenario or a larger task so latency conclusions are not tied to a 3.5 s episode.
-4. Figures: architecture diagram, AR vs noise by depth, latency vs ratio by mode, planner-quality bars.
-5. Optional: stronger noise mitigation or tuning than the 60-evaluation refinement in 5.4.
-6. Tag a release of the final code, then post to arXiv and submit to a workshop.
+1. Verify every Related Work statement against the full papers; search ICRA/IROS/IEEE Quantum Week
+   proceedings directly (the search so far was a web-search snapshot).
+2. Optional: real-hardware runs and measured queue latencies (needs an IBM Quantum account; not done).
+3. Optional: stronger noise mitigation or tuning than the 60-evaluation refinement in 5.4.
+4. Proofread, add the figures into the final template, tag a release of the code.
+5. Post to arXiv and submit to a workshop.
 
 Done: noise sweep with CIs and Holm correction, shot-budget sweep, classical re-rank comparison at n = 10, 12
-and 14, Holm correction of the latency study, noise-aware tuning, repository with pinned requirements.
+and 14, Holm correction of the latency study, noise-aware tuning, long-task stream scenario, device-model study,
+figures, related-work draft, repository with pinned requirements.
