@@ -156,7 +156,7 @@ Planner quality is the true cost relative to the best possible (1.000 is optimal
 Findings: with only the surrogate, classical search and QAOA perform alike. QAOA samples re-ranked by the
 true cost beat an equal budget of random samples. To test the source of that benefit we ran classical
 proposers with the same true-cost re-ranking (`experiments/classical_rerank.py`, 40 instances per size, mean
-ratio to optimum, paired Wilcoxon against noisy QAOA, uncorrected):
+ratio to optimum):
 
 | Proposer (+ true-cost re-rank) | n = 10 mean (P(opt)) | n = 12 mean (P(opt)) | n = 14 mean (P(opt)) |
 |---|---|---|---|
@@ -184,11 +184,31 @@ which classical samplers do at no quantum cost, and the gap in favour of classic
 degrades the circuit. Ideal QAOA is competitive with the cheap neighbourhood heuristics but not better.
 (Medians for QAOA are 1.000 at n = 10 but the mean is the more informative statistic here.)
 
+### 5.4 Noise-aware angle tuning
+
+A natural objection is that the ideal-vs-noisy gap comes from tuning the angles noise-free. We refined the
+angles directly on the noisy backend (`experiments/noise_aware_tuning.py`): warm start from the noise-free
+angles, then 60 COBYLA evaluations of the sampled mean energy on the noise x1 backend (256 shots, fixed
+seed), and compared both angle sets on fresh seeds (5 repeats x 128 shots), objective A, p = 2,
+20 instances per size, paired Wilcoxon.
+
+| n | metric | ideal-tuned angles | noise-tuned angles | mean diff | p |
+|---|---|---|---|---|---|
+| 12 | mean-sample AR | 0.798 | 0.798 | -0.0003 | 0.78 |
+| 12 | best-of-128 AR | 0.981 | 0.979 | -0.0013 | 0.35 |
+| 14 | mean-sample AR | 0.790 | 0.790 | +0.0008 | 0.43 |
+| 14 | best-of-128 AR | 0.963 | 0.966 | +0.0031 | 0.59 |
+
+Noise-aware tuning recovers none of the gap at either size, so the degradation is not a tuning artefact within
+this budget. This does not rule out better tuning methods (more evaluations, noise-aware ansatz or error
+mitigation), which we leave open.
+
 ## 6. Discussion and Limitations
 
 - No evidence of quantum advantage; results are conditional and mostly negative for blocking use.
 - Scale: 6 to 14 qubits (at n = 10 the state space has 1024 elements and can be enumerated).
-- Noise model is generic and uncalibrated to a device; angles are tuned noise-free.
+- Noise model is generic and uncalibrated to a device. Angles are tuned noise-free; a limited noise-aware
+  refinement (60 evaluations) made no difference, but stronger tuning or error mitigation was not tested.
 - One scenario (2 robots, short task); latencies assumed. Holm correction was applied in all three studies;
   the shot sweep covers n = 12 only.
 - The surrogate quality limits QAOA; non-Ising costs may need deeper encodings.
@@ -206,14 +226,16 @@ for other simulators and backends.
 Code: `quantum_poc/`, `experiments/`. Commands: `python experiments/qaoa_sweep.py 10 6,8,10,12,14
 results/qaoa_sweep.csv 128` and `python experiments/latency_study.py 40 10 results/latency_v3.csv`.
 Seeds are fixed per instance. Environment: WSL2 Ubuntu, Python 3.14, Qiskit 2.6.2, Qiskit Aer 0.18.4,
-PyBullet. **[TODO: pin exact versions in `requirements.txt`; tag the pre-registered design.]**
+PyBullet. Exact versions are pinned in `requirements.txt`. **[TODO: tag the final code release.]**
 
 ## Remaining work before submission
 
 1. Real-hardware runs and measured latencies (needs your IBM Quantum token).
 2. Related work with real citations.
-3. Noise-aware angle tuning (angles are tuned noise-free), to check how much of the ideal-vs-noisy gap
-   at n = 12 and 14 it recovers. The shot sweep, n = 14 comparison and Holm corrections are done.
-5. Second scenario or a larger task so latency conclusions are not tied to a 3.5 s episode.
-6. Figures: architecture diagram, AR vs noise by depth, latency vs ratio by mode, planner-quality bars.
-7. Clean the repo: `requirements.txt`, README, and commit on a dedicated branch.
+3. Second scenario or a larger task so latency conclusions are not tied to a 3.5 s episode.
+4. Figures: architecture diagram, AR vs noise by depth, latency vs ratio by mode, planner-quality bars.
+5. Optional: stronger noise mitigation or tuning than the 60-evaluation refinement in 5.4.
+6. Tag a release of the final code, then post to arXiv and submit to a workshop.
+
+Done: noise sweep with CIs and Holm correction, shot-budget sweep, classical re-rank comparison at n = 10, 12
+and 14, Holm correction of the latency study, noise-aware tuning, repository with pinned requirements.
