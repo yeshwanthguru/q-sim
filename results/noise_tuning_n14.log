@@ -1,0 +1,25 @@
+instance 1/20  ideal-tuned AR_mean 0.766 -> noise-tuned 0.768  (19s)
+instance 2/20  ideal-tuned AR_mean 0.789 -> noise-tuned 0.789  (40s)
+instance 3/20  ideal-tuned AR_mean 0.839 -> noise-tuned 0.841  (63s)
+instance 4/20  ideal-tuned AR_mean 0.800 -> noise-tuned 0.799  (81s)
+instance 5/20  ideal-tuned AR_mean 0.735 -> noise-tuned 0.733  (106s)
+instance 6/20  ideal-tuned AR_mean 0.842 -> noise-tuned 0.842  (130s)
+instance 7/20  ideal-tuned AR_mean 0.791 -> noise-tuned 0.792  (153s)
+instance 8/20  ideal-tuned AR_mean 0.767 -> noise-tuned 0.769  (176s)
+instance 9/20  ideal-tuned AR_mean 0.777 -> noise-tuned 0.778  (202s)
+instance 10/20  ideal-tuned AR_mean 0.827 -> noise-tuned 0.833  (227s)
+instance 11/20  ideal-tuned AR_mean 0.771 -> noise-tuned 0.770  (247s)
+instance 12/20  ideal-tuned AR_mean 0.736 -> noise-tuned 0.746  (267s)
+instance 13/20  ideal-tuned AR_mean 0.790 -> noise-tuned 0.790  (292s)
+instance 14/20  ideal-tuned AR_mean 0.767 -> noise-tuned 0.767  (313s)
+instance 15/20  ideal-tuned AR_mean 0.783 -> noise-tuned 0.781  (336s)
+instance 16/20  ideal-tuned AR_mean 0.790 -> noise-tuned 0.794  (362s)
+instance 17/20  ideal-tuned AR_mean 0.787 -> noise-tuned 0.790  (392s)
+instance 18/20  ideal-tuned AR_mean 0.797 -> noise-tuned 0.790  (415s)
+instance 19/20  ideal-tuned AR_mean 0.806 -> noise-tuned 0.805  (438s)
+instance 20/20  ideal-tuned AR_mean 0.830 -> noise-tuned 0.830  (463s)
+
+n=14, p=2, noise x1.0, 20 instances, 60 COBYLA evals on the noisy backend
+ar_mean  ideal-tuned 0.790 | noise-tuned 0.790 | mean diff +0.0008 | Wilcoxon p=0.430
+ar_best  ideal-tuned 0.963 | noise-tuned 0.966 | mean diff +0.0031 | Wilcoxon p=0.593
+p_opt    ideal-tuned 0.002 | noise-tuned 0.002 | mean diff -0.0008 | Wilcoxon p=0.157

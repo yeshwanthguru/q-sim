@@ -1,0 +1,69 @@
+n=6 done  (40s)
+n=8 done  (86s)
+n=10 done  (144s)
+n=12 done  (226s)
+n=14 done  (425s)
+
+median over 30 instances (128 shots)   [AR: 1=optimal, ~0.5=random]
+  n  p backend             AR_mean  AR_best  P(opt)  depth
+  6  0 local-search            nan    1.000     nan      0
+  6  0 random-sampling       0.500    1.000     nan      0
+  6  1 aer-ideal             0.855    1.000   0.086      0
+  6  1 aer-noisy-x0.5        0.841    1.000   0.074     36
+  6  1 aer-noisy-x1          0.836    1.000   0.062     36
+  6  1 aer-noisy-x2          0.820    1.000   0.055     36
+  6  1 aer-noisy-x4          0.793    1.000   0.047     36
+  6  2 aer-ideal             0.901    1.000   0.125      0
+  6  2 aer-noisy-x0.5        0.861    1.000   0.105     59
+  6  2 aer-noisy-x1          0.840    1.000   0.094     59
+  6  2 aer-noisy-x2          0.799    1.000   0.062     59
+  6  2 aer-noisy-x4          0.768    1.000   0.047     59
+  8  0 local-search            nan    1.000     nan      0
+  8  0 random-sampling       0.500    1.000     nan      0
+  8  1 aer-ideal             0.850    1.000   0.031      0
+  8  1 aer-noisy-x0.5        0.845    1.000   0.027     48
+  8  1 aer-noisy-x1          0.837    1.000   0.023     48
+  8  1 aer-noisy-x2          0.818    1.000   0.016     48
+  8  1 aer-noisy-x4          0.794    1.000   0.008     48
+  8  2 aer-ideal             0.869    1.000   0.062      0
+  8  2 aer-noisy-x0.5        0.837    1.000   0.043     77
+  8  2 aer-noisy-x1          0.814    1.000   0.031     77
+  8  2 aer-noisy-x2          0.789    1.000   0.016     77
+  8  2 aer-noisy-x4          0.769    1.000   0.008     77
+ 10  0 local-search            nan    1.000     nan      0
+ 10  0 random-sampling       0.500    0.966     nan      0
+ 10  1 aer-ideal             0.839    1.000   0.008      0
+ 10  1 aer-noisy-x0.5        0.836    1.000   0.008     60
+ 10  1 aer-noisy-x1          0.827    1.000   0.008     60
+ 10  1 aer-noisy-x2          0.810    0.992   0.000     60
+ 10  1 aer-noisy-x4          0.783    0.985   0.000     60
+ 10  2 aer-ideal             0.869    1.000   0.031      0
+ 10  2 aer-noisy-x0.5        0.840    1.000   0.023     95
+ 10  2 aer-noisy-x1          0.824    1.000   0.008     95
+ 10  2 aer-noisy-x2          0.802    0.987   0.000     95
+ 10  2 aer-noisy-x4          0.776    0.965   0.000     95
+ 12  0 local-search            nan    1.000     nan      0
+ 12  0 random-sampling       0.500    0.934     nan      0
+ 12  1 aer-ideal             0.827    0.989   0.000      0
+ 12  1 aer-noisy-x0.5        0.811    0.983   0.000     72
+ 12  1 aer-noisy-x1          0.811    0.969   0.000     72
+ 12  1 aer-noisy-x2          0.796    0.956   0.000     72
+ 12  1 aer-noisy-x4          0.779    0.938   0.000     72
+ 12  2 aer-ideal             0.855    1.000   0.023      0
+ 12  2 aer-noisy-x0.5        0.824    1.000   0.012    113
+ 12  2 aer-noisy-x1          0.801    0.987   0.000    113
+ 12  2 aer-noisy-x2          0.784    0.970   0.000    113
+ 12  2 aer-noisy-x4          0.766    0.954   0.000    113
+ 14  0 local-search            nan    1.000     nan      0
+ 14  0 random-sampling       0.500    0.931     nan      0
+ 14  1 aer-ideal             0.833    0.982   0.000      0
+ 14  1 aer-noisy-x0.5        0.826    0.963   0.000     84
+ 14  1 aer-noisy-x1          0.818    0.955   0.000     84
+ 14  1 aer-noisy-x2          0.802    0.941   0.000     84
+ 14  1 aer-noisy-x4          0.783    0.929   0.000     84
+ 14  2 aer-ideal             0.853    1.000   0.016      0
+ 14  2 aer-noisy-x0.5        0.823    0.988   0.000    131
+ 14  2 aer-noisy-x1          0.806    0.959   0.000    131
+ 14  2 aer-noisy-x2          0.788    0.939   0.000    131
+ 14  2 aer-noisy-x4          0.783    0.920   0.000    131
+saved results/qaoa_sweep30.csv

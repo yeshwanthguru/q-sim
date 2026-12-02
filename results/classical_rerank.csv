@@ -1,0 +1,561 @@
+n,inst,method,gap,optimal
+10,0,random-128,1.1583865029539762,0.0
+10,0,flip-neighbourhood(0.15),1.0447880465298942,0.0
+10,0,hamming<=2-ball,1.0447880465298942,0.0
+10,0,boltzmann-matched,1.0,1.0
+10,0,QAOA-ideal,1.0,1.0
+10,0,QAOA-noisy-x1,1.0,1.0
+10,0,classical-local-search(true cost),1.0,1.0
+10,1,random-128,1.1889098345683096,0.0
+10,1,flip-neighbourhood(0.15),1.0,1.0
+10,1,hamming<=2-ball,1.0,1.0
+10,1,boltzmann-matched,1.1252473556840528,0.0
+10,1,QAOA-ideal,1.0402132879591117,0.0
+10,1,QAOA-noisy-x1,1.0,1.0
+10,1,classical-local-search(true cost),1.0,1.0
+10,2,random-128,1.0866043333761026,0.0
+10,2,flip-neighbourhood(0.15),1.0,1.0
+10,2,hamming<=2-ball,1.0,1.0
+10,2,boltzmann-matched,1.0866043333761026,0.0
+10,2,QAOA-ideal,1.0,1.0
+10,2,QAOA-noisy-x1,1.0,1.0
+10,2,classical-local-search(true cost),1.016736321947034,0.0
+10,3,random-128,1.1399300651086408,0.0
+10,3,flip-neighbourhood(0.15),1.1521356278067956,0.0
+10,3,hamming<=2-ball,1.1521356278067956,0.0
+10,3,boltzmann-matched,1.0,1.0
+10,3,QAOA-ideal,1.0,1.0
+10,3,QAOA-noisy-x1,1.0,1.0
+10,3,classical-local-search(true cost),1.1399300651086408,0.0
+10,4,random-128,1.014825998443888,0.0
+10,4,flip-neighbourhood(0.15),1.0532827611047797,0.0
+10,4,hamming<=2-ball,1.040932476368045,0.0
+10,4,boltzmann-matched,1.0,1.0
+10,4,QAOA-ideal,1.0,1.0
+10,4,QAOA-noisy-x1,1.0,1.0
+10,4,classical-local-search(true cost),1.014825998443888,0.0
+10,5,random-128,1.2132262290402194,0.0
+10,5,flip-neighbourhood(0.15),1.2132262290402194,0.0
+10,5,hamming<=2-ball,1.2132262290402194,0.0
+10,5,boltzmann-matched,1.2510405608319048,0.0
+10,5,QAOA-ideal,1.009006500071167,0.0
+10,5,QAOA-noisy-x1,1.009006500071167,0.0
+10,5,classical-local-search(true cost),1.0,1.0
+10,6,random-128,1.0737305878462542,0.0
+10,6,flip-neighbourhood(0.15),1.124307427704248,0.0
+10,6,hamming<=2-ball,1.124307427704248,0.0
+10,6,boltzmann-matched,1.0,1.0
+10,6,QAOA-ideal,1.1413623462443887,0.0
+10,6,QAOA-noisy-x1,1.0,1.0
+10,6,classical-local-search(true cost),1.0,1.0
+10,7,random-128,1.1712183617439085,0.0
+10,7,flip-neighbourhood(0.15),1.0791205762699705,0.0
+10,7,hamming<=2-ball,1.0791205762699705,0.0
+10,7,boltzmann-matched,1.1178399273276671,0.0
+10,7,QAOA-ideal,1.0,1.0
+10,7,QAOA-noisy-x1,1.0,1.0
+10,7,classical-local-search(true cost),1.0791205762699705,0.0
+10,8,random-128,1.1316618351075296,0.0
+10,8,flip-neighbourhood(0.15),1.138315870795997,0.0
+10,8,hamming<=2-ball,1.138315870795997,0.0
+10,8,boltzmann-matched,1.0917971481851292,0.0
+10,8,QAOA-ideal,1.0,1.0
+10,8,QAOA-noisy-x1,1.0917971481851292,0.0
+10,8,classical-local-search(true cost),1.0779369569534574,0.0
+10,9,random-128,1.0310873934539566,0.0
+10,9,flip-neighbourhood(0.15),1.0,1.0
+10,9,hamming<=2-ball,1.0,1.0
+10,9,boltzmann-matched,1.0,1.0
+10,9,QAOA-ideal,1.0,1.0
+10,9,QAOA-noisy-x1,1.008226810463909,0.0
+10,9,classical-local-search(true cost),1.0,1.0
+10,10,random-128,1.2165348108752276,0.0
+10,10,flip-neighbourhood(0.15),1.0,1.0
+10,10,hamming<=2-ball,1.0,1.0
+10,10,boltzmann-matched,1.043072765443047,0.0
+10,10,QAOA-ideal,1.0,1.0
+10,10,QAOA-noisy-x1,1.0,1.0
+10,10,classical-local-search(true cost),1.0,1.0
+10,11,random-128,1.0,1.0
+10,11,flip-neighbourhood(0.15),1.0853616374875257,0.0
+10,11,hamming<=2-ball,1.0853616374875257,0.0
+10,11,boltzmann-matched,1.0183613274812113,0.0
+10,11,QAOA-ideal,1.0,1.0
+10,11,QAOA-noisy-x1,1.0430604184002512,0.0
+10,11,classical-local-search(true cost),1.0,1.0
+10,12,random-128,1.1189737277910348,0.0
+10,12,flip-neighbourhood(0.15),1.1208496296073687,0.0
+10,12,hamming<=2-ball,1.1485069180571916,0.0
+10,12,boltzmann-matched,1.0833339382999465,0.0
+10,12,QAOA-ideal,1.0394287614443436,0.0
+10,12,QAOA-noisy-x1,1.2320604565582223,0.0
+10,12,classical-local-search(true cost),1.0,1.0
+10,13,random-128,1.0786666027472949,0.0
+10,13,flip-neighbourhood(0.15),1.0,1.0
+10,13,hamming<=2-ball,1.0,1.0
+10,13,boltzmann-matched,1.0,1.0
+10,13,QAOA-ideal,1.0567345991756094,0.0
+10,13,QAOA-noisy-x1,1.0454638697145084,0.0
+10,13,classical-local-search(true cost),1.0673368384774535,0.0
+10,14,random-128,1.4028306214122044,0.0
+10,14,flip-neighbourhood(0.15),1.0,1.0
+10,14,hamming<=2-ball,1.0,1.0
+10,14,boltzmann-matched,1.2386602476565272,0.0
+10,14,QAOA-ideal,1.0,1.0
+10,14,QAOA-noisy-x1,1.0,1.0
+10,14,classical-local-search(true cost),1.0,1.0
+10,15,random-128,1.1940415282593242,0.0
+10,15,flip-neighbourhood(0.15),1.0776571927330596,0.0
+10,15,hamming<=2-ball,1.0776571927330596,0.0
+10,15,boltzmann-matched,1.0776571927330596,0.0
+10,15,QAOA-ideal,1.0,1.0
+10,15,QAOA-noisy-x1,1.0776571927330596,0.0
+10,15,classical-local-search(true cost),1.0,1.0
+10,16,random-128,1.2506445576882448,0.0
+10,16,flip-neighbourhood(0.15),1.0,1.0
+10,16,hamming<=2-ball,1.0,1.0
+10,16,boltzmann-matched,1.0,1.0
+10,16,QAOA-ideal,1.1310955117505674,0.0
+10,16,QAOA-noisy-x1,1.1310955117505674,0.0
+10,16,classical-local-search(true cost),1.2104795759376183,0.0
+10,17,random-128,1.3609576632818898,0.0
+10,17,flip-neighbourhood(0.15),1.0,1.0
+10,17,hamming<=2-ball,1.0,1.0
+10,17,boltzmann-matched,1.0,1.0
+10,17,QAOA-ideal,1.1736118024964226,0.0
+10,17,QAOA-noisy-x1,1.0586558279392408,0.0
+10,17,classical-local-search(true cost),1.0,1.0
+10,18,random-128,1.1292349944494653,0.0
+10,18,flip-neighbourhood(0.15),1.0613788693681667,0.0
+10,18,hamming<=2-ball,1.0,1.0
+10,18,boltzmann-matched,1.0885259451247031,0.0
+10,18,QAOA-ideal,1.0,1.0
+10,18,QAOA-noisy-x1,1.0,1.0
+10,18,classical-local-search(true cost),1.0,1.0
+10,19,random-128,1.0,1.0
+10,19,flip-neighbourhood(0.15),1.0,1.0
+10,19,hamming<=2-ball,1.0,1.0
+10,19,boltzmann-matched,1.0,1.0
+10,19,QAOA-ideal,1.0,1.0
+10,19,QAOA-noisy-x1,1.0,1.0
+10,19,classical-local-search(true cost),1.0,1.0
+10,20,random-128,1.1037616752755446,0.0
+10,20,flip-neighbourhood(0.15),1.0,1.0
+10,20,hamming<=2-ball,1.0,1.0
+10,20,boltzmann-matched,1.0073082253890573,0.0
+10,20,QAOA-ideal,1.0,1.0
+10,20,QAOA-noisy-x1,1.0,1.0
+10,20,classical-local-search(true cost),1.0042518654264327,0.0
+10,21,random-128,1.3354354994614102,0.0
+10,21,flip-neighbourhood(0.15),1.19623853608543,0.0
+10,21,hamming<=2-ball,1.19623853608543,0.0
+10,21,boltzmann-matched,1.0,1.0
+10,21,QAOA-ideal,1.0,1.0
+10,21,QAOA-noisy-x1,1.0,1.0
+10,21,classical-local-search(true cost),1.0,1.0
+10,22,random-128,1.006975911290806,0.0
+10,22,flip-neighbourhood(0.15),1.006975911290806,0.0
+10,22,hamming<=2-ball,1.006975911290806,0.0
+10,22,boltzmann-matched,1.0255492980363428,0.0
+10,22,QAOA-ideal,1.0,1.0
+10,22,QAOA-noisy-x1,1.0,1.0
+10,22,classical-local-search(true cost),1.019634244604577,0.0
+10,23,random-128,1.154004441517142,0.0
+10,23,flip-neighbourhood(0.15),1.1206087448057522,0.0
+10,23,hamming<=2-ball,1.0507057171828234,0.0
+10,23,boltzmann-matched,1.0507057171828234,0.0
+10,23,QAOA-ideal,1.065666589889574,0.0
+10,23,QAOA-noisy-x1,1.0843646504880295,0.0
+10,23,classical-local-search(true cost),1.0,1.0
+10,24,random-128,1.0597200488127245,0.0
+10,24,flip-neighbourhood(0.15),1.0,1.0
+10,24,hamming<=2-ball,1.0,1.0
+10,24,boltzmann-matched,1.0597200488127245,0.0
+10,24,QAOA-ideal,1.0,1.0
+10,24,QAOA-noisy-x1,1.0873018443564024,0.0
+10,24,classical-local-search(true cost),1.0,1.0
+10,25,random-128,1.089372501462798,0.0
+10,25,flip-neighbourhood(0.15),1.0957011339566358,0.0
+10,25,hamming<=2-ball,1.0957011339566358,0.0
+10,25,boltzmann-matched,1.073303088868071,0.0
+10,25,QAOA-ideal,1.0,1.0
+10,25,QAOA-noisy-x1,1.0,1.0
+10,25,classical-local-search(true cost),1.0,1.0
+10,26,random-128,1.317607137332081,0.0
+10,26,flip-neighbourhood(0.15),1.0,1.0
+10,26,hamming<=2-ball,1.0,1.0
+10,26,boltzmann-matched,1.0,1.0
+10,26,QAOA-ideal,1.2799854260828651,0.0
+10,26,QAOA-noisy-x1,1.2799854260828651,0.0
+10,26,classical-local-search(true cost),1.317607137332081,0.0
+10,27,random-128,1.107285991420158,0.0
+10,27,flip-neighbourhood(0.15),1.052023026378901,0.0
+10,27,hamming<=2-ball,1.052023026378901,0.0
+10,27,boltzmann-matched,1.0,1.0
+10,27,QAOA-ideal,1.0224062503954223,0.0
+10,27,QAOA-noisy-x1,1.0224062503954223,0.0
+10,27,classical-local-search(true cost),1.0,1.0
+10,28,random-128,1.0945883933381706,0.0
+10,28,flip-neighbourhood(0.15),1.1006657749318949,0.0
+10,28,hamming<=2-ball,1.1006657749318949,0.0
+10,28,boltzmann-matched,1.0,1.0
+10,28,QAOA-ideal,1.0,1.0
+10,28,QAOA-noisy-x1,1.2074215394071872,0.0
+10,28,classical-local-search(true cost),1.0863215057205537,0.0
+10,29,random-128,1.404281575874885,0.0
+10,29,flip-neighbourhood(0.15),1.2351916269749856,0.0
+10,29,hamming<=2-ball,1.2587809695277294,0.0
+10,29,boltzmann-matched,1.2351916269749856,0.0
+10,29,QAOA-ideal,1.0,1.0
+10,29,QAOA-noisy-x1,1.2351916269749856,0.0
+10,29,classical-local-search(true cost),1.0,1.0
+10,30,random-128,1.0,1.0
+10,30,flip-neighbourhood(0.15),1.1371784247338819,0.0
+10,30,hamming<=2-ball,1.1371784247338819,0.0
+10,30,boltzmann-matched,1.0,1.0
+10,30,QAOA-ideal,1.0,1.0
+10,30,QAOA-noisy-x1,1.0,1.0
+10,30,classical-local-search(true cost),1.0860915776146847,0.0
+10,31,random-128,1.2620192974033986,0.0
+10,31,flip-neighbourhood(0.15),1.0,1.0
+10,31,hamming<=2-ball,1.0,1.0
+10,31,boltzmann-matched,1.0,1.0
+10,31,QAOA-ideal,1.1445791830338388,0.0
+10,31,QAOA-noisy-x1,1.0,1.0
+10,31,classical-local-search(true cost),1.0,1.0
+10,32,random-128,1.058665998075335,0.0
+10,32,flip-neighbourhood(0.15),1.1845470068411725,0.0
+10,32,hamming<=2-ball,1.1697408240074667,0.0
+10,32,boltzmann-matched,1.0827722602499172,0.0
+10,32,QAOA-ideal,1.0,1.0
+10,32,QAOA-noisy-x1,1.0,1.0
+10,32,classical-local-search(true cost),1.0,1.0
+10,33,random-128,1.2215386549103164,0.0
+10,33,flip-neighbourhood(0.15),1.0099920016585102,0.0
+10,33,hamming<=2-ball,1.0099920016585102,0.0
+10,33,boltzmann-matched,1.0,1.0
+10,33,QAOA-ideal,1.0,1.0
+10,33,QAOA-noisy-x1,1.0,1.0
+10,33,classical-local-search(true cost),1.0,1.0
+10,34,random-128,1.2948957113112964,0.0
+10,34,flip-neighbourhood(0.15),1.0,1.0
+10,34,hamming<=2-ball,1.0,1.0
+10,34,boltzmann-matched,1.0388554632961535,0.0
+10,34,QAOA-ideal,1.0,1.0
+10,34,QAOA-noisy-x1,1.0,1.0
+10,34,classical-local-search(true cost),1.260089800797727,0.0
+10,35,random-128,1.141934832098585,0.0
+10,35,flip-neighbourhood(0.15),1.0,1.0
+10,35,hamming<=2-ball,1.0,1.0
+10,35,boltzmann-matched,1.0,1.0
+10,35,QAOA-ideal,1.0,1.0
+10,35,QAOA-noisy-x1,1.0850331959599016,0.0
+10,35,classical-local-search(true cost),1.0,1.0
+10,36,random-128,1.0,1.0
+10,36,flip-neighbourhood(0.15),1.0344302501525544,0.0
+10,36,hamming<=2-ball,1.0344302501525544,0.0
+10,36,boltzmann-matched,1.0,1.0
+10,36,QAOA-ideal,1.0,1.0
+10,36,QAOA-noisy-x1,1.0344302501525544,0.0
+10,36,classical-local-search(true cost),1.0,1.0
+10,37,random-128,1.3057577785731347,0.0
+10,37,flip-neighbourhood(0.15),1.1196442576948165,0.0
+10,37,hamming<=2-ball,1.1196442576948165,0.0
+10,37,boltzmann-matched,1.0,1.0
+10,37,QAOA-ideal,1.0,1.0
+10,37,QAOA-noisy-x1,1.0,1.0
+10,37,classical-local-search(true cost),1.0,1.0
+10,38,random-128,1.0675868331177452,0.0
+10,38,flip-neighbourhood(0.15),1.0428296758644071,0.0
+10,38,hamming<=2-ball,1.0428296758644071,0.0
+10,38,boltzmann-matched,1.0301194414992192,0.0
+10,38,QAOA-ideal,1.0331543376904981,0.0
+10,38,QAOA-noisy-x1,1.0301194414992192,0.0
+10,38,classical-local-search(true cost),1.0,1.0
+10,39,random-128,1.0,1.0
+10,39,flip-neighbourhood(0.15),1.1357425901159381,0.0
+10,39,hamming<=2-ball,1.0,1.0
+10,39,boltzmann-matched,1.0828160274000007,0.0
+10,39,QAOA-ideal,1.0,1.0
+10,39,QAOA-noisy-x1,1.0148977314008703,0.0
+10,39,classical-local-search(true cost),1.0,1.0
+12,0,random-128,1.3652018510121824,0.0
+12,0,flip-neighbourhood(0.15),1.1484508004667098,0.0
+12,0,hamming<=2-ball,1.1484508004667098,0.0
+12,0,boltzmann-matched,1.0,1.0
+12,0,QAOA-ideal,1.0,1.0
+12,0,QAOA-noisy-x1,1.1033991952060953,0.0
+12,0,classical-local-search(true cost),1.0,1.0
+12,1,random-128,1.0721897211546794,0.0
+12,1,flip-neighbourhood(0.15),1.0637326195194388,0.0
+12,1,hamming<=2-ball,1.0637326195194388,0.0
+12,1,boltzmann-matched,1.1343992251930142,0.0
+12,1,QAOA-ideal,1.0637326195194388,0.0
+12,1,QAOA-noisy-x1,1.0208729373626484,0.0
+12,1,classical-local-search(true cost),1.0,1.0
+12,2,random-128,1.4321357100440104,0.0
+12,2,flip-neighbourhood(0.15),1.0025773993589684,0.0
+12,2,hamming<=2-ball,1.0025773993589684,0.0
+12,2,boltzmann-matched,1.0,1.0
+12,2,QAOA-ideal,1.0,1.0
+12,2,QAOA-noisy-x1,1.3076860500589187,0.0
+12,2,classical-local-search(true cost),1.0,1.0
+12,3,random-128,1.2341782914364785,0.0
+12,3,flip-neighbourhood(0.15),1.0102700783131617,0.0
+12,3,hamming<=2-ball,1.0102700783131617,0.0
+12,3,boltzmann-matched,1.2965294019466433,0.0
+12,3,QAOA-ideal,1.0,1.0
+12,3,QAOA-noisy-x1,1.0,1.0
+12,3,classical-local-search(true cost),1.0,1.0
+12,4,random-128,1.1747848237160419,0.0
+12,4,flip-neighbourhood(0.15),1.0,1.0
+12,4,hamming<=2-ball,1.0,1.0
+12,4,boltzmann-matched,1.1747848237160419,0.0
+12,4,QAOA-ideal,1.0,1.0
+12,4,QAOA-noisy-x1,1.1274611449821554,0.0
+12,4,classical-local-search(true cost),1.0,1.0
+12,5,random-128,1.1487241704980728,0.0
+12,5,flip-neighbourhood(0.15),1.0,1.0
+12,5,hamming<=2-ball,1.0,1.0
+12,5,boltzmann-matched,1.0883212708069272,0.0
+12,5,QAOA-ideal,1.0,1.0
+12,5,QAOA-noisy-x1,1.0832685781891915,0.0
+12,5,classical-local-search(true cost),1.0,1.0
+12,6,random-128,1.0497186695636935,0.0
+12,6,flip-neighbourhood(0.15),1.0,1.0
+12,6,hamming<=2-ball,1.0,1.0
+12,6,boltzmann-matched,1.0688850810217303,0.0
+12,6,QAOA-ideal,1.0,1.0
+12,6,QAOA-noisy-x1,1.0,1.0
+12,6,classical-local-search(true cost),1.0,1.0
+12,7,random-128,1.2627381449567356,0.0
+12,7,flip-neighbourhood(0.15),1.0,1.0
+12,7,hamming<=2-ball,1.0,1.0
+12,7,boltzmann-matched,1.2322825137938682,0.0
+12,7,QAOA-ideal,1.2341047075905462,0.0
+12,7,QAOA-noisy-x1,1.243779387317854,0.0
+12,7,classical-local-search(true cost),1.0,1.0
+12,8,random-128,1.244357534243487,0.0
+12,8,flip-neighbourhood(0.15),1.0232715002601702,0.0
+12,8,hamming<=2-ball,1.0232715002601702,0.0
+12,8,boltzmann-matched,1.2797061458511516,0.0
+12,8,QAOA-ideal,1.0345857638375324,0.0
+12,8,QAOA-noisy-x1,1.180435356139058,0.0
+12,8,classical-local-search(true cost),1.0232715002601702,0.0
+12,9,random-128,1.1734702598434876,0.0
+12,9,flip-neighbourhood(0.15),1.0946846534478472,0.0
+12,9,hamming<=2-ball,1.0,1.0
+12,9,boltzmann-matched,1.1876551838022922,0.0
+12,9,QAOA-ideal,1.0544896185813035,0.0
+12,9,QAOA-noisy-x1,1.0798892166031464,0.0
+12,9,classical-local-search(true cost),1.0,1.0
+12,10,random-128,1.3515801237838936,0.0
+12,10,flip-neighbourhood(0.15),1.0,1.0
+12,10,hamming<=2-ball,1.0,1.0
+12,10,boltzmann-matched,1.1371198179909463,0.0
+12,10,QAOA-ideal,1.0430254920152155,0.0
+12,10,QAOA-noisy-x1,1.0,1.0
+12,10,classical-local-search(true cost),1.0,1.0
+12,11,random-128,1.0864126804015357,0.0
+12,11,flip-neighbourhood(0.15),1.0754321595731042,0.0
+12,11,hamming<=2-ball,1.0741572003069404,0.0
+12,11,boltzmann-matched,1.0,1.0
+12,11,QAOA-ideal,1.014877110537445,0.0
+12,11,QAOA-noisy-x1,1.0729635560373727,0.0
+12,11,classical-local-search(true cost),1.0741572003069404,0.0
+12,12,random-128,1.1613548477217202,0.0
+12,12,flip-neighbourhood(0.15),1.0,1.0
+12,12,hamming<=2-ball,1.0,1.0
+12,12,boltzmann-matched,1.0648104185558527,0.0
+12,12,QAOA-ideal,1.0943712328595725,0.0
+12,12,QAOA-noisy-x1,1.0521696834571561,0.0
+12,12,classical-local-search(true cost),1.0,1.0
+12,13,random-128,1.0997041029711663,0.0
+12,13,flip-neighbourhood(0.15),1.0,1.0
+12,13,hamming<=2-ball,1.0,1.0
+12,13,boltzmann-matched,1.2679249135540036,0.0
+12,13,QAOA-ideal,1.0997041029711663,0.0
+12,13,QAOA-noisy-x1,1.0,1.0
+12,13,classical-local-search(true cost),1.0,1.0
+12,14,random-128,1.2105120382774253,0.0
+12,14,flip-neighbourhood(0.15),1.0738205220552823,0.0
+12,14,hamming<=2-ball,1.0738205220552823,0.0
+12,14,boltzmann-matched,1.0137988346151987,0.0
+12,14,QAOA-ideal,1.0,1.0
+12,14,QAOA-noisy-x1,1.0137988346151987,0.0
+12,14,classical-local-search(true cost),1.0,1.0
+12,15,random-128,1.1775204887046886,0.0
+12,15,flip-neighbourhood(0.15),1.0174581634636364,0.0
+12,15,hamming<=2-ball,1.0174581634636364,0.0
+12,15,boltzmann-matched,1.042981585386812,0.0
+12,15,QAOA-ideal,1.0174581634636364,0.0
+12,15,QAOA-noisy-x1,1.0172161499381842,0.0
+12,15,classical-local-search(true cost),1.0,1.0
+12,16,random-128,1.4592578774010054,0.0
+12,16,flip-neighbourhood(0.15),1.0,1.0
+12,16,hamming<=2-ball,1.0,1.0
+12,16,boltzmann-matched,1.0,1.0
+12,16,QAOA-ideal,1.0,1.0
+12,16,QAOA-noisy-x1,1.2047918180457828,0.0
+12,16,classical-local-search(true cost),1.3083404245383952,0.0
+12,17,random-128,1.1373021584214809,0.0
+12,17,flip-neighbourhood(0.15),1.0373223849775022,0.0
+12,17,hamming<=2-ball,1.0373223849775022,0.0
+12,17,boltzmann-matched,1.0643571253756272,0.0
+12,17,QAOA-ideal,1.0176388799169123,0.0
+12,17,QAOA-noisy-x1,1.0643571253756272,0.0
+12,17,classical-local-search(true cost),1.0373223849775022,0.0
+12,18,random-128,1.3690085342604068,0.0
+12,18,flip-neighbourhood(0.15),1.2085115744819488,0.0
+12,18,hamming<=2-ball,1.2085115744819488,0.0
+12,18,boltzmann-matched,1.2436973563739429,0.0
+12,18,QAOA-ideal,1.2085115744819488,0.0
+12,18,QAOA-noisy-x1,1.2203160459646987,0.0
+12,18,classical-local-search(true cost),1.3208022203786742,0.0
+12,19,random-128,1.2189994815463787,0.0
+12,19,flip-neighbourhood(0.15),1.0,1.0
+12,19,hamming<=2-ball,1.0,1.0
+12,19,boltzmann-matched,1.1556003587462456,0.0
+12,19,QAOA-ideal,1.0,1.0
+12,19,QAOA-noisy-x1,1.1069741443647798,0.0
+12,19,classical-local-search(true cost),1.0,1.0
+12,20,random-128,1.1267542348816741,0.0
+12,20,flip-neighbourhood(0.15),1.0,1.0
+12,20,hamming<=2-ball,1.0,1.0
+12,20,boltzmann-matched,1.0738139125482538,0.0
+12,20,QAOA-ideal,1.016082988101084,0.0
+12,20,QAOA-noisy-x1,1.0,1.0
+12,20,classical-local-search(true cost),1.016082988101084,0.0
+12,21,random-128,1.2116662627728347,0.0
+12,21,flip-neighbourhood(0.15),1.00874382805958,0.0
+12,21,hamming<=2-ball,1.00874382805958,0.0
+12,21,boltzmann-matched,1.1545203392568397,0.0
+12,21,QAOA-ideal,1.0772607407214712,0.0
+12,21,QAOA-noisy-x1,1.0,1.0
+12,21,classical-local-search(true cost),1.00874382805958,0.0
+12,22,random-128,1.090560886626502,0.0
+12,22,flip-neighbourhood(0.15),1.0360554629747103,0.0
+12,22,hamming<=2-ball,1.0360554629747103,0.0
+12,22,boltzmann-matched,1.0513324706133895,0.0
+12,22,QAOA-ideal,1.0,1.0
+12,22,QAOA-noisy-x1,1.0360554629747103,0.0
+12,22,classical-local-search(true cost),1.0,1.0
+12,23,random-128,1.1372700653660506,0.0
+12,23,flip-neighbourhood(0.15),1.0574900979811828,0.0
+12,23,hamming<=2-ball,1.0574900979811828,0.0
+12,23,boltzmann-matched,1.1126883245289958,0.0
+12,23,QAOA-ideal,1.105865299453671,0.0
+12,23,QAOA-noisy-x1,1.0921970399324046,0.0
+12,23,classical-local-search(true cost),1.0574900979811828,0.0
+12,24,random-128,1.1792967525344793,0.0
+12,24,flip-neighbourhood(0.15),1.0,1.0
+12,24,hamming<=2-ball,1.0,1.0
+12,24,boltzmann-matched,1.190735972405564,0.0
+12,24,QAOA-ideal,1.0,1.0
+12,24,QAOA-noisy-x1,1.1999200857443364,0.0
+12,24,classical-local-search(true cost),1.0,1.0
+12,25,random-128,1.1056074519899612,0.0
+12,25,flip-neighbourhood(0.15),1.0,1.0
+12,25,hamming<=2-ball,1.0,1.0
+12,25,boltzmann-matched,1.0,1.0
+12,25,QAOA-ideal,1.0,1.0
+12,25,QAOA-noisy-x1,1.0448514872301087,0.0
+12,25,classical-local-search(true cost),1.0,1.0
+12,26,random-128,1.2245635517569984,0.0
+12,26,flip-neighbourhood(0.15),1.0067419134460591,0.0
+12,26,hamming<=2-ball,1.0067419134460591,0.0
+12,26,boltzmann-matched,1.0328119749707154,0.0
+12,26,QAOA-ideal,1.0328119749707154,0.0
+12,26,QAOA-noisy-x1,1.0805545992669914,0.0
+12,26,classical-local-search(true cost),1.0067419134460591,0.0
+12,27,random-128,1.1734640008206751,0.0
+12,27,flip-neighbourhood(0.15),1.2318147383823028,0.0
+12,27,hamming<=2-ball,1.2653042566070887,0.0
+12,27,boltzmann-matched,1.193185208685372,0.0
+12,27,QAOA-ideal,1.1734640008206751,0.0
+12,27,QAOA-noisy-x1,1.193185208685372,0.0
+12,27,classical-local-search(true cost),1.0845379236129014,0.0
+12,28,random-128,1.103020928976333,0.0
+12,28,flip-neighbourhood(0.15),1.1126603544768707,0.0
+12,28,hamming<=2-ball,1.1126603544768707,0.0
+12,28,boltzmann-matched,1.0823468895161352,0.0
+12,28,QAOA-ideal,1.065065265062963,0.0
+12,28,QAOA-noisy-x1,1.0674438288125694,0.0
+12,28,classical-local-search(true cost),1.0043677136617761,0.0
+12,29,random-128,1.2822297937081522,0.0
+12,29,flip-neighbourhood(0.15),1.0,1.0
+12,29,hamming<=2-ball,1.0,1.0
+12,29,boltzmann-matched,1.0,1.0
+12,29,QAOA-ideal,1.0,1.0
+12,29,QAOA-noisy-x1,1.0,1.0
+12,29,classical-local-search(true cost),1.0,1.0
+12,30,random-128,1.2480088145868362,0.0
+12,30,flip-neighbourhood(0.15),1.1264611407139118,0.0
+12,30,hamming<=2-ball,1.1264611407139118,0.0
+12,30,boltzmann-matched,1.0,1.0
+12,30,QAOA-ideal,1.1653759530853407,0.0
+12,30,QAOA-noisy-x1,1.1821787015004728,0.0
+12,30,classical-local-search(true cost),1.0,1.0
+12,31,random-128,1.0,1.0
+12,31,flip-neighbourhood(0.15),1.299156804625913,0.0
+12,31,hamming<=2-ball,1.299156804625913,0.0
+12,31,boltzmann-matched,1.0,1.0
+12,31,QAOA-ideal,1.0,1.0
+12,31,QAOA-noisy-x1,1.299156804625913,0.0
+12,31,classical-local-search(true cost),1.0,1.0
+12,32,random-128,1.0486897511011308,0.0
+12,32,flip-neighbourhood(0.15),1.0,1.0
+12,32,hamming<=2-ball,1.0,1.0
+12,32,boltzmann-matched,1.0,1.0
+12,32,QAOA-ideal,1.0,1.0
+12,32,QAOA-noisy-x1,1.0799486556323816,0.0
+12,32,classical-local-search(true cost),1.0,1.0
+12,33,random-128,1.1762013417503012,0.0
+12,33,flip-neighbourhood(0.15),1.1695450500901219,0.0
+12,33,hamming<=2-ball,1.1695450500901219,0.0
+12,33,boltzmann-matched,1.1934007103510245,0.0
+12,33,QAOA-ideal,1.0,1.0
+12,33,QAOA-noisy-x1,1.1342963634249206,0.0
+12,33,classical-local-search(true cost),1.0,1.0
+12,34,random-128,1.1171389302614718,0.0
+12,34,flip-neighbourhood(0.15),1.0391007798083154,0.0
+12,34,hamming<=2-ball,1.0391007798083154,0.0
+12,34,boltzmann-matched,1.0391007798083154,0.0
+12,34,QAOA-ideal,1.0,1.0
+12,34,QAOA-noisy-x1,1.0523186608499184,0.0
+12,34,classical-local-search(true cost),1.0,1.0
+12,35,random-128,1.140170024042783,0.0
+12,35,flip-neighbourhood(0.15),1.0,1.0
+12,35,hamming<=2-ball,1.0,1.0
+12,35,boltzmann-matched,1.1727640170734257,0.0
+12,35,QAOA-ideal,1.140170024042783,0.0
+12,35,QAOA-noisy-x1,1.1242237059103957,0.0
+12,35,classical-local-search(true cost),1.0,1.0
+12,36,random-128,1.2724551553912784,0.0
+12,36,flip-neighbourhood(0.15),1.0954547110788284,0.0
+12,36,hamming<=2-ball,1.0,1.0
+12,36,boltzmann-matched,1.0,1.0
+12,36,QAOA-ideal,1.0,1.0
+12,36,QAOA-noisy-x1,1.2208954418047469,0.0
+12,36,classical-local-search(true cost),1.0,1.0
+12,37,random-128,1.0946287430342614,0.0
+12,37,flip-neighbourhood(0.15),1.0,1.0
+12,37,hamming<=2-ball,1.0,1.0
+12,37,boltzmann-matched,1.0351627303715492,0.0
+12,37,QAOA-ideal,1.0,1.0
+12,37,QAOA-noisy-x1,1.072522388425446,0.0
+12,37,classical-local-search(true cost),1.0,1.0
+12,38,random-128,1.2674434852526029,0.0
+12,38,flip-neighbourhood(0.15),1.1656030250757272,0.0
+12,38,hamming<=2-ball,1.1648487398906961,0.0
+12,38,boltzmann-matched,1.2478400768918332,0.0
+12,38,QAOA-ideal,1.0492596569384498,0.0
+12,38,QAOA-noisy-x1,1.0,1.0
+12,38,classical-local-search(true cost),1.0492596569384498,0.0
+12,39,random-128,1.0595383024927973,0.0
+12,39,flip-neighbourhood(0.15),1.008319454366958,0.0
+12,39,hamming<=2-ball,1.008319454366958,0.0
+12,39,boltzmann-matched,1.0,1.0
+12,39,QAOA-ideal,1.0595383024927973,0.0
+12,39,QAOA-noisy-x1,1.0,1.0
+12,39,classical-local-search(true cost),1.0,1.0
