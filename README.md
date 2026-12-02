@@ -1,1 +1,47 @@
 # q-sim
+
+Simulation framework and experiments for the question: **when does a quantum planner pay off in a robot
+control loop once hardware noise and call latency are counted?**
+
+A PyBullet control loop calls a swappable quantum backend (ideal simulator, noise-scaled simulator, latency
+injector) through one interface. The study uses QAOA for two-robot waypoint assignment and compares it with
+classical baselines. Results so far are negative or conditional; see `paper/draft.md` (work in progress).
+
+## Layout
+
+- `quantum_poc/` – backend interface, Aer backends, latency injector, QAOA, classical baselines, PyBullet loop
+- `experiments/` – sweeps and analyses (noise/size, latency, shot budget, classical re-rank, noise-aware tuning, Holm corrections)
+- `results/` – CSV outputs and logs from the runs
+- `tests/` – unit tests
+- `paper/draft.md` – paper draft with open TODOs
+
+## Setup
+
+```
+python -m venv .venv
+. .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m pytest -q tests
+python run_poc.py
+```
+
+`qiskit-aer` ships a native library; on Windows machines with Application Control policies it can be blocked,
+which is why development was done in WSL2 (Ubuntu, Python 3.14).
+
+## Reproducing the experiments
+
+```
+python experiments/qaoa_sweep.py 30 6,8,10,12,14 results/qaoa_sweep30.csv 128
+python experiments/summarize_sweep.py results/qaoa_sweep30.csv
+python experiments/latency_study.py 40 10 results/latency_v3.csv
+python experiments/classical_rerank.py 40 10,12 results/classical_rerank.csv
+python experiments/shot_sweep.py 20 12 32,64,128,256,512 results/shot_sweep_n12.csv
+python experiments/noise_aware_tuning.py 20 12 1.0 60
+python experiments/holm_corrections.py
+```
+
+Seeds are fixed per instance. The latency values are modelled, not measured on real hardware.
+
+## License
+
+Apache-2.0 (see `LICENSE`).
