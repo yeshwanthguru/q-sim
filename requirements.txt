@@ -3,5 +3,7 @@ scipy==1.18.1
 pandas==3.1.2
 qiskit==2.6.2
 qiskit-aer==0.18.4
+qiskit-ibm-runtime==0.52.1
+matplotlib==3.11.2
 pybullet==3.2.7
 pytest==9.2.0
