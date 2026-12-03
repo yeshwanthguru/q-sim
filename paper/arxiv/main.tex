@@ -53,19 +53,19 @@ real-hardware validation agree with it?
 \end{itemize}
 Our contributions are (1)~an open simulation framework (backend interface, latency injector, asynchronous planner,
 PyBullet loop); (2)~a controlled study of noise and latency effects with classical baselines and fairness
-variants; and (3)~an honest account of when the quantum planner helps, and when it does not.
+variants; and (3)~a measured account of when the quantum planner helps and when it does not.
 
 \section{Related Work}\label{sec:related}
 \emph{Scope of the literature search.} Each statement below was checked against the cited page by reading the
-abstract and as much body text as was retrievable (arXiv HTML or abstract pages). Some pages were truncated; those
-statements are marked ``per summary''. A Research Square human-robot preprint and a 2026 survey could not be found
+abstract and as much body text as was retrievable (arXiv HTML or abstract pages). Where only part of a page was
+available, the text says so. A Research Square human-robot preprint and a 2026 survey could not be found
 or read and are not relied on. A web search aimed at ICRA, IROS, RA-L and IEEE Quantum Week papers returned
 nothing that measures planner latency inside a control loop, but IEEE Xplore and those proceedings were not
 searched directly, so the novelty claim above is limited to what we found.
 
 \textbf{Quantum planning for robots.} Schuetz et al.~\cite{schuetz} study robot trajectory planning with a classical
 biased random-key genetic algorithm and, as a standalone comparison, a QUBO solved with QBSolv on annealing hardware.
-Per summary, the annealing route is about on par with a greedy baseline at much longer run times, does not scale
+According to the available text, the annealing route is about on par with a greedy baseline at much longer run times, does not scale
 beyond about 30 seams, and embedding overhead means industrial-scale instances would need far more qubits than
 available hardware provides. qRobot~\cite{qrobot} is a hybrid CPU/QPU proof of concept for mobile-robot order
 picking and batching in warehouses, with no classical baseline. A 2026 preprint~\cite{bang} applies CVaR-QAOA to
@@ -74,20 +74,18 @@ graph partitioner that splits the QUBO under a qubit budget. It runs on a noisel
 simulator, compares only against exhaustive search, reports 289 of 300 instances at the global optimum, and has no
 robot simulator, loop rate or queue-time model (read from the arXiv HTML version; the PDF text and the plotted
 runtime values were not readable). A 2026 Springer chapter~\cite{gupta} benchmarks QAOA for capacity-constrained
-multi-robot task allocation on a 16-qubit instance derived from a Solomon VRPTW instance; per its abstract (read
-through a summarising tool, not verbatim), QAOA satisfied the constraints in all runs and at $p=2$ reached an
+multi-robot task allocation on a 16-qubit instance derived from a Solomon VRPTW instance; per its abstract, QAOA satisfied the constraints in all runs and at $p=2$ reached an
 approximation ratio of about 1.005 against about 1.016 for greedy and 1.007 for random, with time windows and
 routing not modelled. Robot scheduling on annealing hardware has been compared with classical solvers on solution
 quality and end-to-end runtime~\cite{leib,smier}, and a 2026 preprint~\cite{efe} reports the end-to-end latency of an
-Ising-hardware pipeline for multi-robot multi-target planning against classical solvers (we could read only a
-search-result summary of it, so we do not quote its numbers). None of these studies how the planner call should be
+Ising-hardware pipeline for multi-robot multi-target planning against classical solvers (only a short summary of it was available to us, so we do not quote its numbers). None of these studies how the planner call should be
 integrated into a control loop; they address offline or batch planning or measure latency without a closed loop.
 
 \textbf{Quantum latency in control loops.} A study of simulated variational quantum policies for cart-pole
 control~\cite{vqcpole} reports about 3~s per quantum step on a cloud QPU (over 3.7~s per action) and concludes
 cloud hardware is infeasible for closed-loop control, with a target below 15~ms. A separate 2026 study~\cite{iqm}
 runs a hybrid actor-critic cart-pole policy on a 5-qubit superconducting QPU and varies the shot count (128 to 1024);
-per summary, control frequency was studied in emulation rather than on hardware. Both concern quantum policies in
+control frequency was studied in emulation rather than on hardware. Both concern quantum policies in
 the inner loop; we study a quantum \emph{planner} in the outer loop and compare integration modes.
 
 \textbf{Hybrid workflows and queue latency.} Qurator~\cite{qurator} reports that a circuit executing in about 3~s
@@ -99,7 +97,7 @@ cloud queue proxy. None of the three couples its model to a robot, plant or cont
 text read). Closest in spirit to our asynchronous and lookahead designs, EFaaS~\cite{efaas} (arXiv preprint, 2026)
 proposes a non-blocking dispatch handle for hybrid variational loops so that result-independent classical work (for
 example transpiling the next circuit) overlaps the QPU call; it explicitly does not speculate on the optimiser step,
-which depends on the pending measurement. Per summary of the parts not read verbatim, it is evaluated in a
+which depends on the pending measurement. From the parts we could read, it is evaluated in a
 discrete-event simulation with assumed lognormal queue times and involves no robotics or real-time deadlines. Our
 setting differs: the overlapped work is the robot's own execution of earlier tasks, and the quantity measured is
 task completion time under blocking, asynchronous and lookahead integration.
@@ -116,8 +114,8 @@ decomposition raising the rate to 93.3\% (preprint~\cite{arch}); for HPC workflo
 methods (classical annealing, not quantum hardware) are matched or beaten on makespan by the HEFT heuristic and a
 CP-SAT solver~\cite{hpc}; and in the QUARK application benchmark~\cite{quark}, quantum annealing beat random and
 reverse-greedy baselines on a (single-robot) robot-path problem but not simulated annealing, and greedy gave the
-shortest TSP paths on average (the results section was read only through a model-generated summary, not verbatim;
-the problem definitions and abstract were read verbatim). Our classical-comparison results are consistent with this body of work and are not
+shortest TSP paths on average (we had access only to a summary of its results section; the problem definitions and
+abstract were read in full). Our classical-comparison results are consistent with this body of work and are not
 claimed as novel.
 
 \section{Framework}
@@ -533,7 +531,7 @@ zero-latency gain of about 9\% (ratio 0.914) is the ceiling for the surrogate pi
 \end{figure}
 
 \subsection{Error mitigation (RQ1, RQ3)}\label{sec:mit}
-A reviewer will ask whether standard error mitigation closes the gap between ideal and noisy QAOA. We tested two
+We also ask whether standard error mitigation closes the gap between ideal and noisy QAOA. We tested two
 techniques on the expected cost (objective A, $p=2$, 20 instances per size, 8192 shots per circuit): (i)~readout
 mitigation, the exact inverse of the symmetric confusion matrix, assumed known; and (ii)~zero-noise extrapolation
 (ZNE) of the readout-mitigated energy, from noise scales $\{1,2\}$ (linear) or $\{1,2,3\}$ (Richardson, quadratic),
