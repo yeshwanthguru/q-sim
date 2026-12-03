@@ -42,46 +42,67 @@ better still and runs in milliseconds. We report the results as negative or cond
 
 ## 2. Related Work
 
-*Source note: the statements below come from web-search summaries of the cited pages, not from full reads.
-**[TODO: verify each against the full paper; search ICRA/IROS/IEEE Quantum Week proceedings directly.]***
+*Verification note (2026-12-03): each statement below was checked against the cited page by reading the
+abstract and as much body text as was retrievable (arXiv HTML or abstract pages; some pages were truncated and
+the remainder was seen only through machine summaries, flagged "per summary"). The Research Square preprint
+and the lablab.ai page could not be read and are not relied on. Full-paper checks are still needed for the
+items marked **[TODO]**, and ICRA/IROS/IEEE Quantum Week proceedings have not been searched directly.*
 
-**Quantum planning for robots.** Schuetz et al. study robot trajectory planning at industrial scale with a
-classical genetic algorithm and quantum annealing, and report that mapping overhead becomes prohibitive at
-scale ([arXiv 2206.03651](https://arxiv.org/abs/2206.03651)). qRobot applies a hybrid CPU/QPU approach to
-warehouse order picking ([arXiv 2105.04865](https://arxiv.org/pdf/2105.04865)), and a 2026 preprint applies
-QAOA with decomposition to multi-drone assignment ([arXiv 2606.14252](https://arxiv.org/pdf/2606.14252)).
-These address offline or batch planning rather than closed-loop timing.
+**Quantum planning for robots.** Schuetz et al. study robot trajectory planning with a classical biased
+random-key genetic algorithm and, as a standalone comparison, a QUBO solved with QBSolv on annealing hardware
+([arXiv 2206.03651](https://arxiv.org/abs/2206.03651), Phys. Rev. Applied 2022). Per summary, the annealing
+route is about on par with a greedy baseline at much longer run times, does not scale beyond about 30 seams,
+and embedding overhead means industrial-scale instances would need far more qubits than available hardware
+provides. qRobot is a hybrid CPU/QPU proof of concept for mobile-robot order picking and batching in
+warehouses, with no classical baseline ([arXiv 2105.04865](https://arxiv.org/abs/2105.04865)). A 2026 preprint
+applies QAOA with decomposition to natural-language-guided multi-drone assignment
+([arXiv 2606.14252](https://arxiv.org/pdf/2606.14252); only the title and metadata were read, **[TODO: read
+body]**). These address offline or batch planning rather than closed-loop timing.
 
 **Quantum latency in control loops.** A study of simulated variational quantum policies for cart-pole control
 reports about 3 s per quantum step on a cloud QPU (over 3.7 s per action) and concludes cloud hardware is
 infeasible for closed-loop control, with a target below 15 ms
-([arXiv 2508.01690](https://arxiv.org/pdf/2508.01690)); a follow-up on a superconducting QPU analyses the
-trade-off between control rate and shot count ([arXiv 2605.01716](https://arxiv.org/pdf/2605.01716)). These
-concern quantum policies in the inner loop; we study a quantum *planner* in the outer loop and compare
-integration modes.
+([arXiv 2508.01690](https://arxiv.org/abs/2508.01690), verified in the HTML text: QPU step 3000 ms, cloud
+delay 700 ms, over 3.7 s per action). A separate 2026 study runs a hybrid actor-critic cart-pole policy on a
+5-qubit superconducting QPU and varies the shot count (128 to 1024); per summary, control frequency was
+studied in emulation rather than on hardware
+([arXiv 2605.01716](https://arxiv.org/abs/2605.01716)). Both concern quantum policies in the inner loop; we
+study a quantum *planner* in the outer loop and compare integration modes.
 
-**Hybrid workflows and queue latency.** Work on quantum cloud scheduling reports queue waits that dominate
-circuit runtime ([Qurator, arXiv 2604.05505](https://arxiv.org/abs/2604.05505);
-[Qonductor, arXiv 2408.04312](https://arxiv.org/pdf/2408.04312)), and a hardware-grounded simulator models
-host-to-QPU latency and cloud queue delays ([HybridQC, arXiv 2607.13352](https://arxiv.org/html/2607.13352)).
-None of the summaries we saw couple such a model to a robot or plant simulator.
+**Hybrid workflows and queue latency.** Qurator reports that a circuit executing in about 3 s can wait minutes
+to a day in a queue and cuts queue time by 30 to 75% at high load with queue-aware scheduling, evaluated on a
+simulator driven by four months of real queue data
+([arXiv 2604.05505](https://arxiv.org/abs/2604.05505)). Qonductor (SC '25) is a cloud orchestrator evaluated
+with Qiskit fake backends patched to keep their own queues
+([arXiv 2408.04312](https://arxiv.org/abs/2408.04312)). HybridQC is a hardware-grounded simulator whose target
+is physical QPU occupancy, with a host-to-QPU link model and an optional cloud queue/orchestration proxy
+([arXiv 2607.13352](https://arxiv.org/html/2607.13352)). None of the three couples its model to a robot, plant
+or control-loop simulator (checked in the text read).
 
-**Design guidance.** Practitioner material recommends using quantum optimisation only where enough time is
-available and keeping a classical fallback for urgent replanning
+**Design guidance.** A web chapter on quantum computing for robotics (not peer reviewed, no cited
+measurements) recommends applying quantum computation to selected optimisation windows when enough time is
+available, keeping classical scheduling for urgent replanning when quantum latency exceeds deadlines, and
+setting deadlines that reject late quantum results with a fallback
 ([DEV Community chapter](https://dev.to/richard_minsoogo/future-ai-native-robotics-ch11-quantum-computing-for-robotics-en-5c6a);
-not peer reviewed). Our experiments quantify this advice.
+the deadline/fallback passage was checked in its Korean text). Our experiments quantify this advice.
 
-**QAOA versus classical heuristics.** Benchmarks on related problems repeatedly find classical heuristics
-matching or beating QAOA or annealing at small scale: Tabu search against QAOA for software-architecture
-recovery ([arXiv 2611.09744](https://arxiv.org/pdf/2611.09744)), human-robot task allocation
-([Research Square preprint](https://www.researchsquare.com/article/rs-11057389/v1)), workflow scheduling
-([arXiv 2605.25350](https://arxiv.org/html/2605.25350v1)) and the QUARK application benchmark
-([arXiv 2202.03028](https://arxiv.org/pdf/2202.03028)). Our classical-comparison results are consistent with
-this body of work and are not claimed as novel.
+**QAOA versus classical heuristics.** Benchmarks on related problems find classical methods matching or
+beating quantum or quantum-inspired ones: for layered software-architecture recovery, monolithic QAOA reaches
+the optimum in 6.7% of runs on the largest instance and is "competitive with but does not outperform" Tabu
+search, with decomposition raising the rate to 93.3% (preprint,
+[arXiv 2611.09744](https://arxiv.org/abs/2611.09744)); for HPC workflow scheduling, quantum-inspired QUBO
+methods (classical annealing, not quantum hardware) are matched or beaten on makespan by the HEFT heuristic and
+a CP-SAT solver (accepted at ISC26, [arXiv 2605.25350](https://arxiv.org/abs/2605.25350)); and in the QUARK
+application benchmark (IEEE QCE 2022, [arXiv 2202.03028](https://arxiv.org/abs/2202.03028)), per summary,
+quantum annealing beat random and reverse-greedy baselines on a robot-path problem but not simulated
+annealing, and greedy gave the shortest TSP paths on average. A Research Square preprint on human-robot task
+allocation reports a similar pattern in its title and abstract only, and its full text could not be read
+**[TODO: verify before citing]**. Our classical-comparison results are consistent with this body of work and are
+not claimed as novel.
 
-**Simulators.** A hackathon project page describes a PyBullet plus Qiskit-noise "quantum-enhanced robotics
-simulator" ([lablab.ai](https://lablab.ai/submissions/kpm75x8361p77cx9pduz9vq8)); we found no paper or
-repository for it and could not verify its claims.
+**Simulators.** A web search surfaced a hackathon page for a PyBullet plus Qiskit-noise "quantum-enhanced
+robotics simulator"; the page now redirects elsewhere, no paper or repository was found, and its claims are
+unverified, so we do not rely on it. **[TODO: search proceedings and GitHub for similar frameworks.]**
 
 ## 3. Framework
 
