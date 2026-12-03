@@ -1,0 +1,32 @@
+n=10 done
+n=12 done
+n=14 done
+
+AR of expected energy, mean over 20 instances (1 = optimal), 8192 shots
+  n        ideal          raw  readout-mit         zne2         zne3
+ 10       0.8473       0.8032       0.8069       0.8271       0.8368
+ 12       0.8457       0.7988       0.8021       0.8220       0.8317
+ 14       0.8309       0.7916       0.7939       0.8084       0.8160
+
+Paired Wilcoxon vs raw (Holm over all rows)
+n=10 readout-mit  mean diff +0.0037 p=0.0000 Holm p=0.0000
+n=10 zne2         mean diff +0.0240 p=0.0000 Holm p=0.0000
+n=10 zne3         mean diff +0.0336 p=0.0000 Holm p=0.0000
+n=12 readout-mit  mean diff +0.0033 p=0.0000 Holm p=0.0000
+n=12 zne2         mean diff +0.0232 p=0.0000 Holm p=0.0000
+n=12 zne3         mean diff +0.0329 p=0.0000 Holm p=0.0000
+n=14 readout-mit  mean diff +0.0022 p=0.0000 Holm p=0.0000
+n=14 zne2         mean diff +0.0168 p=0.0000 Holm p=0.0000
+n=14 zne3         mean diff +0.0244 p=0.0000 Holm p=0.0000
+
+ideal - raw gap: {10: np.float64(0.0441), 12: np.float64(0.047), 14: np.float64(0.0393)}
+n=10 readout-mit  recovers    8.4% of the gap
+n=10 zne2         recovers   54.3% of the gap
+n=10 zne3         recovers   76.2% of the gap
+n=12 readout-mit  recovers    7.0% of the gap
+n=12 zne2         recovers   49.4% of the gap
+n=12 zne3         recovers   70.1% of the gap
+n=14 readout-mit  recovers    5.7% of the gap
+n=14 zne2         recovers   42.7% of the gap
+n=14 zne3         recovers   62.0% of the gap
+saved results/mitigation.csv

@@ -42,9 +42,24 @@ python experiments/noise_aware_tuning.py 20 12 1.0 60
 python experiments/stream_study.py 20 8 10 results/stream.csv
 python experiments/device_noise.py 20 10,12,14 results/device_noise.csv
 python experiments/lookahead_study.py 12 16 10 results/lookahead.csv
+python experiments/shot_sweep.py 20 10 32,64,128,256,512 results/shot_sweep_n10.csv
+python experiments/shot_sweep.py 20 14 32,64,128,256,512 results/shot_sweep_n14.csv
+python experiments/device_multi.py 20 10,12,14 results/device_multi.csv
+python experiments/lookahead_study.py 12 16 10 results/lookahead_threshold.csv 0.5,1,2,3.5,5,10 1,2,3,4
+python experiments/mitigation.py 20 10,12,14 8192 results/mitigation.csv
 python experiments/holm_corrections.py
 python experiments/make_figures.py
 ```
+
+`./run_all.sh` runs the tests and every command above (hours); `./run_all.sh --quick` is a tiny smoke run that
+writes to `results/quick/`.
+
+## Real hardware (optional, not yet run)
+
+`quantum_poc/ibm_backend.py` and `experiments/hw_timing.py` submit the same QAOA circuits to an IBM Quantum
+Open Plan backend with a hard QPU-time budget and later collect queue/execution times and sample quality.
+Credentials are read only from the environment (`QISKIT_IBM_TOKEN`, optional `QISKIT_IBM_INSTANCE`); nothing
+is stored in the repository. No result in the paper uses real hardware.
 
 Seeds are fixed per instance. The latency values are modelled, not measured on real hardware. The device
 model uses an offline calibration snapshot (`qiskit-ibm-runtime` fake backends); no account or network is needed.

@@ -1,6 +1,6 @@
 # When Does a Quantum Planner Pay Off in a Robot Control Loop? A Latency- and Noise-Aware Simulation Study
 
-> DRAFT v0.3. Numbers come from the CSV files in `results/`; figures are produced by `experiments/make_figures.py`.
+> DRAFT v0.4. Numbers come from the CSV files in `results/`; figures are produced by `experiments/make_figures.py`.
 > Items marked **[TODO]** are missing work. Related-work statements were checked against the cited pages
 > (see the verification note in Section 2); several full texts were unreadable and are flagged there.
 > No real quantum hardware was used.
@@ -13,14 +13,16 @@ a PyBullet control loop calls a swappable quantum backend (ideal simulator, nois
 calibration-snapshot device model; no real hardware is used) through one interface, with a latency injector
 and an asynchronous planner with a greedy fallback. On a two-robot waypoint-assignment task solved with QAOA,
 we find that (i) solution quality degrades smoothly with noise, and QAOA's best-of-shots advantage over random
-sampling (significant at 10 to 14 qubits at baseline noise, Holm-corrected) mostly disappears at 2x to 4x
-baseline noise and is no longer significant under a calibration-snapshot device model with routing;
+sampling (significant at 12 and 14 qubits at baseline noise, Holm-corrected, and not reliably at 10) mostly
+disappears at 2x to 4x baseline noise and is significant in only 1 of 15 size-by-device comparisons across five
+calibration-snapshot device models with routing; zero-noise extrapolation recovers 43 to 76% of the
+expected-energy gap in simulation but cannot improve best-of-shots;
 (ii) blocking quantum calls make the system slower than having no planner once latency reaches about 1 s
 (ratio 1.16 to 1.21 vs. greedy) and about 4x slower at 10 s, while an asynchronous design with a greedy
 fallback protects the loop but the plan arrives too late to matter at 10 s on a 3.5 s task; with lookahead on a
 longer task stream, latency is hidden when it is shorter than the lookahead window (about 1 s with one batch,
 more with deeper lookahead and a parallel QPU queue), but with a serial queue no lookahead helps once the
-service time exceeds the task duration; and (iii) QAOA-proposed assignments re-ranked by the true cost beat an
+service time exceeds the task duration (measured between 2 s and 3.5 s for 3.5 s tasks); and (iii) QAOA-proposed assignments re-ranked by the true cost beat an
 equal budget of random proposals, but a classical sampler matched to QAOA's surrogate-energy distribution
 performs the same (n = 10), simple classical neighbourhood search beats noisy QAOA significantly (n = 12 and 14),
 and classical local search on the true cost is better still and runs in milliseconds. We report the results as
@@ -196,8 +198,24 @@ n = 12, p = 2, 20 instances (`experiments/shot_sweep.py`, `results/shot_sweep_n1
 | 512 | 0.957 | 1.000 | 1.000 | +0.031 (0.002) |
 
 (median best-of-shots AR). QAOA's advantage over random sampling at baseline noise is significant at every
-budget from 32 to 512 shots (all Holm p < 0.05), so the 128-shot choice does not drive the result. Note that
-this only compares QAOA to random sampling, which is a weak baseline; the stronger classical comparisons are in 5.3.
+budget from 32 to 512 shots at n = 12 (all Holm p < 0.05), so the 128-shot choice does not drive the result
+there. We repeated the sweep at the other two sizes (`results/shot_sweep_n10.csv`, `results/shot_sweep_n14.csv`,
+20 instances each, same protocol, noise-x1 minus random as median difference with Holm p over the 10 tests of each
+size):
+
+| Shots | n = 10 random / QAOA x1 | n = 10 diff (Holm p) | n = 14 random / QAOA x1 | n = 14 diff (Holm p) |
+|---|---|---|---|---|
+| 32 | 0.962 / 0.980 | -0.001 (0.40) | 0.865 / 0.935 | +0.062 (0.001) |
+| 64 | 0.969 / 0.982 | +0.005 (0.39) | 0.907 / 0.956 | +0.051 (0.001) |
+| 128 | 0.985 / 1.000 | +0.001 (0.21) | 0.922 / 0.968 | +0.035 (0.001) |
+| 256 | 1.000 / 1.000 | 0.000 (0.21) | 0.941 / 0.982 | +0.034 (0.001) |
+| 512 | 1.000 / 1.000 | 0.000 (0.26) | 0.959 / 0.995 | +0.028 (0.001) |
+
+At n = 14 the advantage is significant at every budget. At n = 10 it is not significant at any budget in this
+20-instance replication: 128 shots already cover an eighth of the 1024-state space, so random sampling is
+near-optimal and there is little room to improve. The 30-instance sweep above found a significant n = 10 effect,
+so the n = 10 advantage is small and sensitive to the instance set; we do not claim it. Note that all of this
+compares QAOA to random sampling, a weak baseline; the stronger classical comparisons are in 5.3.
 
 ### 5.2 Latency and integration mode (RQ2)
 
@@ -292,8 +310,8 @@ seed), and compared both angle sets on fresh seeds (5 repeats x 128 shots), obje
 | 14 | best-of-128 AR | 0.963 | 0.966 | +0.0031 | 0.59 |
 
 Noise-aware tuning recovers none of the gap at either size, so the degradation is not a tuning artefact within
-this budget. This does not rule out better tuning methods (more evaluations, noise-aware ansatz or error
-mitigation), which we leave open.
+this budget. This does not rule out better tuning methods (more evaluations or a noise-aware ansatz), which we
+leave open; error mitigation is tested separately in 5.8, where it does recover part of the expected-energy gap.
 
 ### 5.5 Long-task stream with lookahead (RQ2, second scenario)
 
@@ -350,7 +368,25 @@ difference -0.009 to -0.023, Holm p <= 0.007). Against random sampling, best-of-
 not significantly better at any size after Holm correction (n = 10: p = 0.056; n = 12, 14: p >= 0.18), while
 the generic x1 model was significant. The generic noise model is therefore, if anything, optimistic; the
 conclusion that QAOA's advantage over even random sampling is fragile under realistic noise holds.
-Limitations: one device snapshot, no pulse-level or error-mitigated runs.
+To check that this is not specific to one chip, we ran the same circuits on five offline snapshots of IBM
+127-qubit backends (Sherbrooke, Brisbane, Kyoto, Osaka, Cusco; `experiments/device_multi.py`,
+`results/device_multi.csv`, 20 instances, 128 shots, Holm over the 15 size-by-device comparisons against
+random sampling). Median best-of-128 AR (random in brackets: n = 10 0.985, n = 12 0.941, n = 14 0.922):
+
+| Backend | n = 10 | n = 12 | n = 14 |
+|---|---|---|---|
+| Sherbrooke | 1.000 | 0.961 | 0.947 |
+| Brisbane | 1.000 | 0.967 | 0.945 |
+| Osaka | 0.996 | 0.946 | 0.929 |
+| Kyoto | 0.979 | 0.936 | 0.928 |
+| Cusco | 0.967 | 0.932 | 0.925 |
+
+Only one of the 15 comparisons is significant (Brisbane at n = 12, mean gain +0.030, Holm p = 0.047); Kyoto and
+Cusco are not distinguishable from random sampling and sometimes fall below it. All five give the same
+circuit sizes after routing (417, 626 and 872 two-qubit gates), so the differences are due to the snapshots'
+error rates, not to routing. The fragility of QAOA's advantage over random sampling is therefore not a property
+of one snapshot, and its size depends on which device's calibration is used.
+Limitations: five snapshots of one device family, no pulse-level runs; error mitigation is studied separately in 5.8.
 
 ### 5.7 Lookahead depth and QPU queue model (RQ2)
 
@@ -381,34 +417,104 @@ synchronous planning is significantly worse and independent of D (1.648, 3.246, 
 60 s).
 
 Findings: (1) With a parallel queue, the lookahead needed to benefit is about ceil(L / batch duration)
-batches: 2 batches for 5 s, 4 for 10 s (3 was not tested). (2) The stream must also be longer than L: at
+batches: 2 batches for 5 s, 3 or 4 for 10 s (depth 3 gives 0.953 and depth 4 gives 0.932; see the extended run
+below). (2) The stream must also be longer than L: at
 L = 30 s a 16-batch stream (about 56 s) gains only 3.5% (not significant), and at 60 s nothing. (3) The achievable
 gain is modest (about 7%) because the first batches still run on the fallback. (4) Deep lookahead reduces but
 cannot remove the cost of blocking calls: at L = 60 s, D = 16, sync is still 2.1x slower than greedy.
 (5) Under a serial queue, lookahead is useless whenever L exceeds the batch duration, because plan k is ready
 at about (k + 1) L, later than batch k starts (about 3.5 k): the queue's service rate, not the lookahead, is the
-bottleneck. This implies a throughput condition L <= batch duration for serial queues; we only tested
-L >= 5 s, so the threshold itself is inferred, not measured. Shared cloud QPUs are accessed through queues
-(Section 2), so the serial model may be closer to reality than the parallel one, but we did not verify the
-service discipline of any provider.
+bottleneck. This implies a throughput condition L <= batch duration for serial queues, which we test next.
+Shared cloud QPUs are accessed through queues (Section 2), so the serial model may be closer to reality than
+the parallel one, but we did not verify the service discipline of any provider.
+
+**Extended run: the serial-queue threshold and depth 3.** We repeated the study on the same 12 streams with
+latencies 0.5, 1, 2, 3.5, 5 and 10 s and depths 1 to 4 (`results/lookahead_threshold.csv`, same protocol,
+Holm over 96 comparisons; the L = 5 s and 10 s rows reproduce the table above for the shared depths). Median
+ratio to greedy-only (* = significantly better, ! = significantly worse; unmarked = not significant):
+
+| Async, D = 1 / 2 / 3 / 4 | Parallel queue | Serial queue |
+|---|---|---|
+| L = 0.5 s | 0.914* all | 0.914* all |
+| L = 1 s | 0.915* all | 0.915* all |
+| L = 2 s | 0.919* all | 0.932 all |
+| L = 3.5 s | 0.940 / 0.921 / 0.921 / 0.921 | 1.000 all |
+| L = 5 s | 0.998 / 0.928* / 0.928* / 0.928* | 1.000 all |
+| L = 10 s | 1.000 / 1.000 / 0.953 / 0.932 | 1.000 all |
+
+| Sync, D = 1 / 2 / 3 / 4 | Parallel queue | Serial queue |
+|---|---|---|
+| L = 0.5 s | 0.924 all | 0.924 all |
+| L = 1 s | 0.934 all | 0.934 all |
+| L = 2 s | 0.953 all | 0.953 all |
+| L = 3.5 s | 1.083 / 0.983 / 0.983 / 0.983 | 1.170! / 1.168! / 1.168! / 1.168! |
+| L = 5 s | 1.323! / 1.017 / 1.013 / 1.013 | 1.648! all |
+| L = 10 s | 2.126! / 1.539! / 1.224! / 1.111 | 3.246! all |
+
+With a serial queue the benefit disappears between 2 s and 3.5 s, i.e. at the batch duration (about 3.5 s),
+as predicted: below it the QPU keeps ahead of the batches and the ratio matches the parallel case (the
+0.932 against 0.919 at 2 s is the delay of the first plans), above it the queue falls behind and no lookahead
+helps. The threshold is therefore measured to within the grid (2 s to 3.5 s), not just inferred. With a
+parallel queue, depth 3 at L = 10 s gives 0.953 and depth 4 gives 0.932; neither is significant against the
+larger family of 96 tests, although depth 4 was marked significant in the 80-test table above, so the gain at
+L = 10 s is borderline and we do not claim it. The zero-latency gain of about 9% (ratio 0.914) is the
+ceiling for the surrogate pick in this stream.
 
 ![Lookahead depth and queue model](../figures/fig5_lookahead.png)
+
+### 5.8 Error mitigation (RQ1, RQ3)
+
+A reviewer will ask whether standard error mitigation closes the gap between ideal and noisy QAOA. We tested two
+techniques on the expected cost (`experiments/mitigation.py`, `results/mitigation.csv`; objective A, p = 2,
+20 instances per size, 8192 shots per circuit; helpers in `quantum_poc/mitigation.py`): (i) readout mitigation,
+the exact inverse of the symmetric confusion matrix, assumed known; and (ii) zero-noise extrapolation (ZNE) of
+the readout-mitigated energy, from noise scales {1, 2} (linear) or {1, 2, 3} (Richardson, quadratic), where the
+scale multiplies the depolarising and readout rates. Mean AR of the expected energy (1 = optimal):
+
+| n | ideal | raw (x1) | readout-mit | ZNE {1,2} | ZNE {1,2,3} |
+|---|---|---|---|---|---|
+| 10 | 0.847 | 0.803 | 0.807 | 0.827 | 0.837 |
+| 12 | 0.846 | 0.799 | 0.802 | 0.822 | 0.832 |
+| 14 | 0.831 | 0.792 | 0.794 | 0.808 | 0.816 |
+
+All three improve on raw samples for every size (paired Wilcoxon, Holm over 9 tests, all p < 0.0001). Readout
+mitigation recovers 6 to 8% of the ideal-minus-raw gap; ZNE with two scales recovers 43 to 54% and with three
+scales 62 to 76%, with the recovered fraction falling as n grows (n = 10: 76%, n = 14: 62%).
+
+So mitigation does close much of the gap in the expected energy, which noise-aware tuning (5.4) did not. Three
+caveats limit this. First, it applies to expectation values, not to individual samples: the planner returns the
+best sampled bitstring, and mitigation cannot improve which bitstrings are sampled, so best-of-shots quality (the
+quantity behind 5.1 and 5.3) is unchanged. Second, ZNE needs 2 to 3 circuit executions per estimate, multiplying
+the quantum time and, under a serial queue, the effective latency by the same factor. Third, our noise model is
+depolarising plus symmetric readout error, which is the case ZNE handles best (the energy decays smoothly
+with the scale) and the confusion matrix is known exactly; on a real device with correlated, non-Markovian
+errors and an estimated confusion matrix, the recovered fraction is likely smaller. We therefore treat these
+numbers as an upper bound on what these two mitigation methods can recover here.
 
 ### Figures
 
 `figures/fig1_architecture.png` (framework), `figures/fig2_ar_vs_noise.png` (Section 5.1),
 `figures/fig3_latency_vs_ratio.png` (Sections 5.2 and 5.5), `figures/fig4_planner_quality.png` (Section 5.3),
-`figures/fig5_lookahead.png` (Section 5.7).
+`figures/fig5_lookahead.png` (Section 5.7), `figures/fig6_queue_threshold.png` (Section 5.7, extended run) and
+`figures/fig7_devices_mitigation.png` (Sections 5.6 and 5.8).
+
+![Serial versus parallel queue threshold](../figures/fig6_queue_threshold.png)
+
+![Device snapshots and error mitigation](../figures/fig7_devices_mitigation.png)
 
 ## 6. Discussion and Limitations
 
 - No evidence of quantum advantage; results are conditional and mostly negative for blocking use.
 - Scale: 6 to 14 qubits (at n = 10 the state space has 1024 elements and can be enumerated).
-- The main noise model is generic; one device calibration snapshot (5.6) was also tested. Angles are tuned noise-free; a limited noise-aware
-  refinement (60 evaluations) made no difference, but stronger tuning or error mitigation was not tested.
+- The main noise model is generic; five device calibration snapshots (5.6) were also tested. Angles are tuned
+  noise-free; a limited noise-aware refinement (60 evaluations) made no difference. Readout mitigation and ZNE
+  (5.8) recover part of the expected-energy gap in simulation, but cannot improve best-of-shots and were tested
+  only on a depolarising model, so they are an upper bound for real devices.
 - Two scenarios (2 robots; a single 3.5 s task and streams of 8 and 16 batches with 1 to 16 batches of lookahead);
-  latencies and the parallel/serial queue models are assumptions, not measurements, and the serial-queue
-  threshold was not tested below L = 5 s. Holm correction was applied in all studies; the shot sweep covers n = 12 only.
+  latencies and the parallel/serial queue models are assumptions, not measurements. The serial-queue
+  threshold was measured on a grid of 0.5 to 10 s. Holm correction was applied in all studies; significance
+  depends on the family of tests (the L = 10 s, depth-4 gain is significant in an 80-test family but not in 96).
+  The shot sweep now covers n = 10, 12 and 14.
 - The surrogate quality limits QAOA; non-Ising costs may need deeper encodings.
 - No real quantum hardware was used. Results with a calibration-snapshot device model (5.6) approximate but
   do not replace real-device behaviour, queue times or drift.
@@ -436,12 +542,15 @@ PyBullet. Exact versions are pinned in `requirements.txt`. Code release: tag `v0
    Research Square human-robot preprint (not found), and the 2026 JIUS survey; search
    ICRA/IROS/IEEE Quantum Week proceedings (IEEE Xplore) directly.
 2. Optional: real-hardware runs and measured queue latencies (needs an IBM Quantum account; not done).
-3. Optional: stronger noise mitigation or tuning than the 60-evaluation refinement in 5.4; a serial-queue
-   test below L = 5 s; a lookahead depth of 3 for L = 10 s.
-4. Put the figures into the venue template, tag a release of the code.
+3. Optional: stronger tuning than the 60-evaluation refinement in 5.4; mitigation on a non-depolarising noise
+   model or on hardware; a hardware backend exists (`quantum_poc/ibm_backend.py`, `experiments/hw_timing.py`,
+   budget-guarded) but has not been run.
+4. Regenerate the figures with the new studies (5.6 multi-device, 5.7 threshold, 5.8 mitigation); put the
+   figures into the venue template.
 5. Post to arXiv and submit to a workshop.
 
-Done: noise sweep with CIs and Holm correction, shot-budget sweep, classical re-rank comparison at n = 10, 12
-and 14, Holm correction of the latency study, noise-aware tuning, long-task stream scenario, device-model study,
-lookahead-depth and queue-model study, figures, related-work draft verified against the readable sources,
-proofreading pass, repository with pinned requirements.
+Done: noise sweep with CIs and Holm correction, shot-budget sweep at n = 10, 12 and 14, classical re-rank
+comparison at n = 10, 12 and 14, Holm correction of the latency study, noise-aware tuning, long-task stream
+scenario, device-model study on five snapshots, lookahead-depth and serial-queue-threshold study, error
+mitigation, figures, related-work draft verified against the readable sources, proofreading pass, repository
+with pinned requirements, unit tests (26), CI workflow, one-command rerun script.

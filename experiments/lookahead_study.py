@@ -2,6 +2,7 @@
 QPU queue limit it? Planner quality (noisy x1 QAOA, surrogate pick) is computed once per batch; only
 timing varies. Totals are compared with the greedy-only fallback, per stream.
 Usage: python experiments/lookahead_study.py [streams=12] [K=16] [n=10] [out=results/lookahead.csv]
+       [latencies=5,10,30,60] [depths=1,2,4,8,16]
 """
 import csv
 import os
@@ -21,8 +22,8 @@ K = int(sys.argv[2]) if len(sys.argv) > 2 else 16
 N = int(sys.argv[3]) if len(sys.argv) > 3 else 10
 OUT = sys.argv[4] if len(sys.argv) > 4 else "results/lookahead.csv"
 RATE, SHOTS = 50, 128
-LATENCIES = [5.0, 10.0, 30.0, 60.0]
-DEPTHS = [1, 2, 4, 8, 16]
+LATENCIES = [float(x) for x in sys.argv[5].split(",")] if len(sys.argv) > 5 else [5.0, 10.0, 30.0, 60.0]
+DEPTHS = [int(x) for x in sys.argv[6].split(",")] if len(sys.argv) > 6 else [1, 2, 4, 8, 16]
 backend = AerNoisyBackend(1.0)
 
 rows, t0 = [], time.time()

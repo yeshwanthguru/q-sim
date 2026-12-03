@@ -1,0 +1,48 @@
+pybullet build time: Dec  2 2026 16:51:30
+stream 1/12 (18s)
+stream 2/12 (45s)
+stream 3/12 (75s)
+stream 4/12 (104s)
+stream 5/12 (132s)
+stream 6/12 (163s)
+stream 7/12 (203s)
+stream 8/12 (235s)
+stream 9/12 (268s)
+stream 10/12 (302s)
+stream 11/12 (334s)
+stream 12/12 (369s)
+
+median total time / greedy-only, 12 streams x 16 batches (n=10); '*' = Holm-significantly BETTER than greedy, '!' = significantly WORSE (Holm over 96 tests)
+
+[parallel QPU queue, async]   lookahead (batches) ->        1        2        3        4
+  latency     0 s                          0.914*   0.914*   0.914*   0.914*
+  latency     1 s                          0.915*   0.915*   0.915*   0.915*
+  latency     2 s                          0.919*   0.919*   0.919*   0.919*
+  latency     4 s                          0.940    0.921    0.921    0.921 
+  latency     5 s                          0.998    0.928*   0.928*   0.928*
+  latency    10 s                          1.000    1.000    0.953    0.932 
+
+[parallel QPU queue, sync]   lookahead (batches) ->        1        2        3        4
+  latency     0 s                          0.924    0.924    0.924    0.924 
+  latency     1 s                          0.934    0.934    0.934    0.934 
+  latency     2 s                          0.953    0.953    0.953    0.953 
+  latency     4 s                          1.083    0.983    0.983    0.983 
+  latency     5 s                          1.323!   1.017    1.013    1.013 
+  latency    10 s                          2.126!   1.539!   1.224!   1.111 
+
+[serial QPU queue, async]   lookahead (batches) ->        1        2        3        4
+  latency     0 s                          0.914*   0.914*   0.914*   0.914*
+  latency     1 s                          0.915*   0.915*   0.915*   0.915*
+  latency     2 s                          0.932    0.932    0.932    0.932 
+  latency     4 s                          1.000    1.000    1.000    1.000 
+  latency     5 s                          1.000    1.000    1.000    1.000 
+  latency    10 s                          1.000    1.000    1.000    1.000 
+
+[serial QPU queue, sync]   lookahead (batches) ->        1        2        3        4
+  latency     0 s                          0.924    0.924    0.924    0.924 
+  latency     1 s                          0.934    0.934    0.934    0.934 
+  latency     2 s                          0.953    0.953    0.953    0.953 
+  latency     4 s                          1.170!   1.168!   1.168!   1.168!
+  latency     5 s                          1.648!   1.648!   1.648!   1.648!
+  latency    10 s                          3.246!   3.246!   3.246!   3.246!
+saved results/lookahead_threshold.csv

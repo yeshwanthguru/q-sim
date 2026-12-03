@@ -1,0 +1,41 @@
+instance 1/20
+instance 2/20
+instance 3/20
+instance 4/20
+instance 5/20
+instance 6/20
+instance 7/20
+instance 8/20
+instance 9/20
+instance 10/20
+instance 11/20
+instance 12/20
+instance 13/20
+instance 14/20
+instance 15/20
+instance 16/20
+instance 17/20
+instance 18/20
+instance 19/20
+instance 20/20
+
+n=10, p=2, 20 instances: best-of-shots AR (median) and paired Wilcoxon vs random
+ shots  random   ideal  noise-x1
+    32   0.962   0.984     0.980
+    64   0.969   0.998     0.982
+   128   0.985   1.000     1.000
+   256   1.000   1.000     1.000
+   512   1.000   1.000     1.000
+
+shots backend   median diff vs random   p     Holm p
+   32 ideal     +0.014                 0.085  0.342  
+   32 noise-x1  -0.001                 0.396  0.396  
+   64 ideal     +0.012                 0.053  0.263  
+   64 noise-x1  +0.005                 0.196  0.392  
+  128 ideal     +0.006                 0.019  0.186  
+  128 noise-x1  +0.001                 0.026  0.207  
+  256 ideal     +0.000                 0.026  0.207  
+  256 noise-x1  +0.000                 0.023  0.206  
+  512 ideal     +0.000                 0.116  0.348  
+  512 noise-x1  +0.000                 0.043  0.259  
+saved results/shot_sweep_n10.csv

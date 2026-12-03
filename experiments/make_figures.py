@@ -129,3 +129,45 @@ axes[0].set_ylabel("planner latency")
 fig.suptitle("Total time / greedy-only (blue < 1 = better, red > 1 = worse), batch duration about 3.5 s", fontsize=10)
 fig.tight_layout(); fig.savefig("figures/fig5_lookahead.png"); plt.close(fig)
 print("fig5 written")
+
+# ---- Fig 6: serial vs parallel queue threshold (async, D=4) ----
+th = pd.read_csv("results/lookahead_threshold.csv")
+tbase = th[th["mode"] == "greedy-only"].set_index("stream").total
+fig, ax = plt.subplots(figsize=(5.2, 3.5))
+TL = sorted(th[th["mode"] != "greedy-only"].latency.unique())
+for queue, col in [("parallel", C["quantum"]), ("serial", C["bad"])]:
+    for mode, ls in [("async", "-"), ("sync", "--")]:
+        v = [np.median(th[(th.queue == queue) & (th["mode"] == mode) & (th.latency == l) & (th.lookahead == 4)].total.values
+                       / tbase.loc[th[(th.queue == queue) & (th["mode"] == mode) & (th.latency == l) & (th.lookahead == 4)].stream].values)
+             for l in TL]
+        ax.plot(range(len(TL)), v, ls, marker="o", color=col, label=f"{queue}, {mode}")
+ax.axhline(1, color="k", lw=0.8); ax.set_yscale("log")
+ax.set_yticks([0.9, 1, 1.5, 2, 3]); ax.set_yticklabels(["0.9", "1", "1.5", "2", "3"]); ax.minorticks_off()
+ax.set_xticks(range(len(TL))); ax.set_xticklabels([f"{l:g}" for l in TL])
+ax.set_xlabel("planner latency (s); batch duration about 3.5 s"); ax.set_ylabel("total time / greedy-only (log)")
+ax.set_title("Lookahead 4: serial queue loses the benefit near L = batch duration", fontsize=8.5)
+ax.legend(frameon=False, fontsize=8)
+fig.tight_layout(); fig.savefig("figures/fig6_queue_threshold.png"); plt.close(fig)
+
+# ---- Fig 7: five device snapshots (best-of-128 AR) and mitigation recovery ----
+dm = pd.read_csv("results/device_multi.csv")
+mt = pd.read_csv("results/mitigation.csv")
+fig, axes = plt.subplots(1, 2, figsize=(10, 3.5))
+devs = ["random", "FakeSherbrooke", "FakeBrisbane", "FakeOsaka", "FakeKyoto", "FakeCusco"]
+w = 0.14
+for i, d in enumerate(devs):
+    meds = [dm[(dm.n == n) & (dm.backend == d)].ar_best.median() for n in [10, 12, 14]]
+    axes[0].bar(np.arange(3) + (i - 2.5) * w, meds, w, label=d.replace("Fake", ""),
+                color=C["random"] if d == "random" else None)
+axes[0].set_xticks(range(3)); axes[0].set_xticklabels(["n=10", "n=12", "n=14"]); axes[0].set_ylim(0.9, 1.01)
+axes[0].set_ylabel("median best-of-128 AR"); axes[0].set_title("Five device snapshots vs random", fontsize=9)
+axes[0].legend(frameon=False, fontsize=7, ncol=2)
+ms = ["raw", "readout-mit", "zne2", "zne3", "ideal"]
+for i, n in enumerate([10, 12, 14]):
+    means = [mt[(mt.n == n) & (mt.method == m)].ar.mean() for m in ms]
+    axes[1].bar(np.arange(len(ms)) + (i - 1) * 0.27, means, 0.27, label=f"n={n}")
+axes[1].set_xticks(range(len(ms))); axes[1].set_xticklabels(["raw", "readout", "ZNE{1,2}", "ZNE{1,2,3}", "ideal"], fontsize=8)
+axes[1].set_ylim(0.77, 0.86); axes[1].set_ylabel("mean AR of expected energy")
+axes[1].set_title("Mitigation (expected energy, not best-of-shots)", fontsize=9); axes[1].legend(frameon=False, fontsize=8)
+fig.tight_layout(); fig.savefig("figures/fig7_devices_mitigation.png"); plt.close(fig)
+print("fig6, fig7 written")

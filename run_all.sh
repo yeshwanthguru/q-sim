@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Regenerate every result and figure from scratch (several hours on one machine). Run from the repo root
+# inside the virtual environment. Pass --quick for a tiny smoke run that writes to results/quick/.
+set -euo pipefail
+cd "$(dirname "$0")"
+python -m pytest -q tests
+
+if [ "${1:-}" = "--quick" ]; then
+  R=results/quick; mkdir -p "$R"
+  python experiments/qaoa_sweep.py 2 6,8 "$R/qaoa_sweep.csv" 64
+  python experiments/shot_sweep.py 2 8 32,64 "$R/shot_sweep.csv"
+  python experiments/mitigation.py 2 8 2048 "$R/mitigation.csv"
+  python experiments/device_multi.py 1 8 "$R/device_multi.csv"
+  python experiments/lookahead_study.py 2 4 8 "$R/lookahead.csv" 5,10 1,2
+  exit 0
+fi
+
+python experiments/qaoa_sweep.py 30 6,8,10,12,14 results/qaoa_sweep30.csv 128
+python experiments/summarize_sweep.py results/qaoa_sweep30.csv
+python experiments/latency_study.py 40 10 results/latency_v3.csv
+python experiments/classical_rerank.py 40 10,12 results/classical_rerank.csv
+python experiments/classical_rerank.py 40 14 results/classical_rerank14.csv
+python experiments/shot_sweep.py 20 12 32,64,128,256,512 results/shot_sweep_n12.csv
+python experiments/shot_sweep.py 20 10 32,64,128,256,512 results/shot_sweep_n10.csv
+python experiments/shot_sweep.py 20 14 32,64,128,256,512 results/shot_sweep_n14.csv
+python experiments/noise_aware_tuning.py 20 12 1.0 60
+python experiments/stream_study.py 20 8 10 results/stream.csv
+python experiments/device_noise.py 20 10,12,14 results/device_noise.csv
+python experiments/device_multi.py 20 10,12,14 results/device_multi.csv
+python experiments/lookahead_study.py 12 16 10 results/lookahead.csv
+python experiments/lookahead_study.py 12 16 10 results/lookahead_threshold.csv 0.5,1,2,3.5,5,10 1,2,3,4
+python experiments/mitigation.py 20 10,12,14 8192 results/mitigation.csv
+python experiments/holm_corrections.py
+python experiments/make_figures.py
