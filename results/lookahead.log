@@ -1,0 +1,40 @@
+pybullet build time: Dec  2 2026 16:51:30
+stream 1/12 (23s)
+stream 2/12 (47s)
+stream 3/12 (68s)
+stream 4/12 (86s)
+stream 5/12 (103s)
+stream 6/12 (120s)
+stream 7/12 (138s)
+stream 8/12 (158s)
+stream 9/12 (175s)
+stream 10/12 (193s)
+stream 11/12 (210s)
+stream 12/12 (227s)
+
+median total time / greedy-only, 12 streams x 16 batches (n=10); '*' = Holm-significantly BETTER than greedy, '!' = significantly WORSE (Holm over 80 tests)
+
+[parallel QPU queue, async]   lookahead (batches) ->        1        2        4        8       16
+  latency     5 s                          0.998    0.928*   0.928*   0.928*   0.928*
+  latency    10 s                          1.000    1.000    0.932*   0.932*   0.932*
+  latency    30 s                          1.000    1.000    1.000    1.000    0.965 
+  latency    60 s                          1.000    1.000    1.000    1.000    1.000 
+
+[parallel QPU queue, sync]   lookahead (batches) ->        1        2        4        8       16
+  latency     5 s                          1.323!   1.017    1.013    1.013    1.013 
+  latency    10 s                          2.126!   1.539!   1.111    1.111    1.111 
+  latency    30 s                          5.314!   3.938!   2.634!   1.667!   1.509!
+  latency    60 s                         10.095!   7.533!   5.029!   2.866!   2.113!
+
+[serial QPU queue, async]   lookahead (batches) ->        1        2        4        8       16
+  latency     5 s                          1.000    1.000    1.000    1.000    1.000 
+  latency    10 s                          1.000    1.000    1.000    1.000    1.000 
+  latency    30 s                          1.000    1.000    1.000    1.000    1.000 
+  latency    60 s                          1.000    1.000    1.000    1.000    1.000 
+
+[serial QPU queue, sync]   lookahead (batches) ->        1        2        4        8       16
+  latency     5 s                          1.648!   1.648!   1.648!   1.648!   1.648!
+  latency    10 s                          3.246!   3.246!   3.246!   3.246!   3.246!
+  latency    30 s                          9.622!   9.622!   9.622!   9.622!   9.622!
+  latency    60 s                         19.184!  19.184!  19.184!  19.184!  19.184!
+saved results/lookahead.csv

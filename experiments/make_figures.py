@@ -107,3 +107,25 @@ for ax, n in zip(axes, [10, 12, 14]):
 axes[0].set_ylabel("true cost / optimum (mean, 95% CI)")
 fig.tight_layout(); fig.savefig("figures/fig4_planner_quality.png"); plt.close(fig)
 print("figures written:", sorted(os.listdir("figures")))
+
+# ---- Fig 5: lookahead depth x latency heatmaps ----
+la = pd.read_csv("results/lookahead.csv")
+lbase = la[la["mode"] == "greedy-only"].set_index("stream").total
+LL, DD = sorted(la[la["mode"] != "greedy-only"].latency.unique()), sorted(la[la["mode"] != "greedy-only"].lookahead.unique())
+fig, axes = plt.subplots(1, 4, figsize=(13, 3.3), sharey=True)
+for ax, (queue, mode) in zip(axes, [("parallel", "async"), ("parallel", "sync"), ("serial", "async"), ("serial", "sync")]):
+    M = np.zeros((len(LL), len(DD)))
+    for i, l in enumerate(LL):
+        for j, d in enumerate(DD):
+            g = la[(la.queue == queue) & (la["mode"] == mode) & (la.latency == l) & (la.lookahead == d)]
+            M[i, j] = np.median(g.total.values / lbase.loc[g.stream].values)
+    im = ax.imshow(np.log2(M), cmap="RdBu_r", vmin=-1.5, vmax=1.5, aspect="auto", origin="lower")
+    for i in range(len(LL)):
+        for j in range(len(DD)):
+            ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=7.5, color="white" if abs(np.log2(M[i, j])) > 1.0 else "black")
+    ax.set_xticks(range(len(DD))); ax.set_xticklabels(DD); ax.set_yticks(range(len(LL))); ax.set_yticklabels([f"{int(l)} s" for l in LL])
+    ax.set_title(f"{queue} queue, {mode}", fontsize=9.5); ax.set_xlabel("lookahead (batches)")
+axes[0].set_ylabel("planner latency")
+fig.suptitle("Total time / greedy-only (blue < 1 = better, red > 1 = worse), batch duration about 3.5 s", fontsize=10)
+fig.tight_layout(); fig.savefig("figures/fig5_lookahead.png"); plt.close(fig)
+print("fig5 written")

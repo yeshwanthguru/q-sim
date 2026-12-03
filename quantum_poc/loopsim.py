@@ -84,3 +84,24 @@ def run_episode(pts, assign_x, latency_s, mode, rate_hz, speed=0.5, radius=0.04,
         tick += 1
         t += dt
     return {"makespan": t, "plan_used": bool(group is not None and tick > ready_ticks), "stall": stall}
+
+
+def stream_total_time(pts_list, xs, latency_s, lookahead, mode, rate_hz, serial_queue=False):
+    """Total time to finish a stream of batches with plan lookahead.
+
+    Batch k is announced `lookahead` batches ahead, so its plan request is sent when batch
+    (k - lookahead) starts (at t = 0 for k < lookahead). A plan takes `latency_s`. With
+    serial_queue=True the QPU serves one request at a time (ready_k = max(request_k, ready_{k-1}) + L);
+    otherwise requests are served in parallel. Batch k then pays only the remaining latency
+    max(0, ready_k - start_k) in sync mode, or runs on the greedy fallback until ready in async mode.
+    Each batch restarts the robots from their start positions (a simplification)."""
+    starts, ready_prev, t = [], 0.0, 0.0
+    for k, (pts, x) in enumerate(zip(pts_list, xs)):
+        req = 0.0 if k < lookahead else starts[k - lookahead]
+        base = max(req, ready_prev) if serial_queue else req
+        ready = base + latency_s
+        ready_prev = ready
+        starts.append(t)
+        r = run_episode(pts, x, max(0.0, ready - t), mode, rate_hz)
+        t += r["makespan"]
+    return t
