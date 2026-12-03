@@ -34,8 +34,10 @@ best-of-shots. (ii)~Blocking quantum calls slow the loop once latency exceeds ab
 asynchronous planner hides latency shorter than the lookahead window, but with a serial QPU queue no lookahead helps
 once the service time exceeds the task duration (measured between 2~s and 3.5~s for 3.5~s tasks). Fifteen jobs on an
 IBM device had a median round trip of 10~s (5 to 28~s), and QAOA's best-of-128 beat random sampling in 11 of them
-(pooled $p=0.035$, uncorrected). (iii)~Classical neighbourhood and local search match or beat
-noisy QAOA at 12 and 14 qubits. Almost all experiments are simulations. We report the results as negative or
+(pooled $p=0.035$, uncorrected). In a live closed loop on \texttt{ibm\_marrakesh} (10 instances, 20 real calls, median
+8.9~s), the asynchronous planner never received its plan within a 2 to 5~s episode and the blocking planner was
+3.5 times slower than greedy. (iii)~Classical neighbourhood and local search match or beat
+noisy QAOA at 12 and 14 qubits. Apart from this validation, all experiments are simulations. We report the results as negative or
 conditional, and release code and data.
 \end{abstract}
 
@@ -627,6 +629,68 @@ jobs per size no per-size test can reach significance, one device and one sessio
 sampling is a weak baseline: the classical comparison still applies, and we did not run the classical methods on
 hardware (they need none).
 
+\subsection{Live closed loop on real hardware (RQ2, RQ3)}\label{sec:live}
+The studies above inject latency. To close the loop we also ran the control loop against a real device, with no
+injected delay: at $t=0$ of each episode the planner submits the makespan-objective QAOA circuit ($n=10$, $p=2$,
+angles tuned offline on the exact simulator, 128 shots, true-cost re-ranking of the samples) to
+\texttt{ibm\_marrakesh} from a background thread, and the PyBullet loop runs at 50~Hz in wall-clock time. In
+\emph{async} mode the robots follow the greedy fallback and switch to the plan on the first tick after the result
+arrives; in \emph{sync} mode they stand still until it arrives. We used 10 instances (seeds 777 to 786, the first of
+the latency study), each run once as greedy-only (virtual clock) and once each in async and sync mode, with a
+separate real call per live episode: 20 calls in total, 2~s of charged QPU time each (40~s), on 2026-12-03. The
+instances are the first ten, not selected. The first submission, to \texttt{ibm\_fez}, was still queued after more
+than four minutes with 8 jobs ahead of it, and we cancelled it (no QPU time charged) and restarted on
+\texttt{ibm\_marrakesh}, which had an empty queue; the 15 jobs of Section~\ref{sec:hw} ran on \texttt{ibm\_fez}, so the
+two device studies are not on the same device. The full log is \texttt{results/live\_ibm.log}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+ & greedy-only & async & sync\\
+\midrule
+makespan, median (s) & 3.47 & 3.47 & 11.41\\
+makespan / greedy, median (range) & 1 & 1.00 (1.00--1.00) & 3.54 (2.86--5.07)\\
+plan applied before the episode ended & --- & 0 of 10 & 10 of 10\\
+\bottomrule
+\end{tabular}
+\caption{Live closed loop on \texttt{ibm\_marrakesh}, 10 instances. Measured call latency (submission to result,
+client side): median 8.9~s (7.9 to 12.1~s), of which queue 1.5~s (1.1 to 2.3), execution 4.5~s (3.8 to 7.0). The
+sync ratio differs from 1 with paired Wilcoxon $p=0.002$ (uncorrected, 10 pairs); async is exactly 1 in all pairs.}
+\end{table}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=0.75\linewidth]{fig10_live.png}
+\caption{Live closed loop: makespan relative to greedy-only against the measured latency of the call in the same
+episode, for async and sync mode (10 instances).}\label{fig:live}
+\end{figure}
+Greedy episodes last 2.2 to 4.8~s (median 3.5~s) while a call takes 8 to 12~s, a median of 2.6 episode lengths. The
+asynchronous planner therefore never received its plan in time (0 of 10): its trajectory is the greedy one, ratio
+exactly 1. The blocking planner stood still for a median 8.7~s and finished 3.5 times later than greedy. Once
+applied, the hardware-sampled plan itself was good: the time after the stall was 0.77 of the greedy makespan
+(median), so the plan itself shortened the task, but the call cost far more than it saved. This
+agrees with the model and with the 15-job latency measurement; it does not test the lookahead designs, which need
+a stream of tasks, and with 10 instances on one device in one session it shows what happened here rather than a
+general rate. The charged QPU time was 2~s per call, so the delay is service overhead, not circuit execution.
+
+\subsection{Single-qubit states on hardware}\label{sec:bloch}
+As a more direct view of the noise we measured the single-qubit reduced states (Bloch vectors) of the $n=10$,
+$p=2$ objective-A circuit of instance 0 of Section~\ref{sec:hw}, by measuring in the $X$, $Y$ and $Z$ bases (3 jobs, 2048
+shots each, \texttt{ibm\_marrakesh}, 9~s charged). Because the qubits are entangled, the single-qubit states of the
+ideal circuit are already mixed (mean vector length 0.557), so the length alone does not separate noise from
+entanglement; the distance to the exact vector does.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{fig9_bloch.png}
+\caption{Bloch vectors of the 10 qubits after the QAOA circuit: exact statevector, ideal and noisy (noise $\times1$)
+simulation (2048 shots per basis) and \texttt{ibm\_marrakesh}. Left: 3D Bloch sphere; right: length of each qubit's
+Bloch vector.}\label{fig:bloch}
+\end{figure}
+Mean distance to the exact vectors is 0.039 for the ideal simulator (sampling noise), 0.231 for the noisy simulator
+and 0.302 for the hardware; mean vector length is 0.539, 0.334 and 0.364. The real device is thus about as mixed as
+the noisy simulator, but its states are further from the exact ones, i.e.\ part of its error rotates the states and
+is not captured by the depolarising model. This is one circuit on one device.
+
 \section{Discussion and Limitations}
 \begin{itemize}
 \item No evidence of quantum advantage; results are conditional and mostly negative for blocking use.
@@ -640,8 +704,10 @@ lookahead); latencies and the parallel/serial queue models in the simulations ar
 Holm correction was applied in all simulation studies; significance depends on the family of tests (the $L=10$~s,
 depth-4 gain is significant in an 80-test family but not in 96). The shot sweep covers $n=10$, 12 and 14.
 \item The surrogate quality limits QAOA; non-Ising costs may need deeper encodings.
-\item Real hardware was used only in Section~\ref{sec:hw}: 15 jobs, one device, one session, 5 jobs per size, so
-per-size tests are impossible and queue times are a single sample from a lightly loaded free plan. The device-model
+\item Real hardware was used only in Sections~\ref{sec:hw}, \ref{sec:live} and \ref{sec:bloch}: 15 sample jobs on
+\texttt{ibm\_fez}, 20 live-loop calls and 3 tomography jobs on \texttt{ibm\_marrakesh}, one session on one day, so
+per-size tests are impossible and queue times are a small sample from a free plan (one submission waited over four
+minutes). The live loop covers a single task per episode, not the lookahead streams. The device-model
 results approximate but do not replace real-device behaviour, queue times or drift.
 \item The literature search was limited (Section~\ref{sec:related}); the novelty claim should be read in that light.
 \end{itemize}
@@ -653,15 +719,16 @@ duration, the stream must outlast $L$, and with a serial queue no lookahead help
 Blocking calls are harmful beyond about 1~s on a single task and beyond about 5~s with lookahead. The
 solution-quality benefit is small and matched or beaten by simple classical samplers and local search, and it shrinks
 with problem size as noise grows. A small hardware validation measured a median 10~s round trip per job, well above
-the blocking threshold, and a sample quality consistent with the device model. The framework makes these trade-offs
+the blocking threshold, and a sample quality consistent with the device model. In a live closed loop on a real
+device the asynchronous planner never got its plan in time and the blocking planner was 3.5 times slower than greedy. The framework makes these trade-offs
 measurable for other simulators and backends.
 
 \section*{Reproducibility}
-Code and data: \url{https://github.com/yeshwanthguru/q-sim} (tag \texttt{v0.9.1}). The commands for every study are
+Code and data: \url{https://github.com/yeshwanthguru/q-sim} (tag \texttt{v0.10}). The commands for every study are
 in \texttt{README.md}, and \texttt{run\_all.sh} reruns them. Seeds are fixed per instance. Environment: WSL2 Ubuntu,
 Python 3.14, Qiskit 2.6.2, Qiskit Aer 0.18.4, PyBullet 3.2.7; exact versions are pinned in \texttt{requirements.txt}.
-Hardware runs need an IBM Quantum account and a token in the environment; the raw job log is
-\texttt{results/hw\_ledger.json}.
+Hardware runs need an IBM Quantum account and a token in the environment; the raw job logs are
+\texttt{results/hw\_ledger.json}, \texttt{results/live\_ibm.log} and \texttt{results/live\_ledger.json}.
 
 \begin{thebibliography}{99}\small
 \bibitem{schuetz} M.~J.~A.~Schuetz, J.~K.~Brubaker, H.~Montagu, Y.~van~Dijk, J.~Klepsch, P.~Ross, A.~Luckow, M.~G.~C.~Resende, H.~G.~Katzgraber, Optimization of robot trajectory planning with nature-inspired and hybrid quantum algorithms, \emph{Phys.\ Rev.\ Applied} 18, 054045 (2022), arXiv:2206.03651.

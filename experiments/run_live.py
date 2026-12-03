@@ -43,6 +43,7 @@ class LivePlanner:
         threading.Thread(target=self._work, daemon=True).start()
 
     def _work(self):
+        print(f"    [{time.strftime('%H:%M:%S')}] call submitted to {self.backend.name}", flush=True)
         try:
             self.result = self.backend.run(self.circuit, self.shots, self.seed)
             self.x = best_by_true_cost(self.inst, self.result.counts)
@@ -50,6 +51,10 @@ class LivePlanner:
             self.error = repr(e)
             self.x = None
         self.latency_s = time.time() - self._t0
+        tm = (self.result.timing if self.result else {}) or {}
+        print(f"    [{time.strftime('%H:%M:%S')}] call returned after {self.latency_s:.1f} s "
+              f"(queue {tm.get('queue_s', float('nan')):.1f} s, exec {tm.get('exec_s', float('nan')):.1f} s)"
+              + (f" ERROR {self.error}" if self.error else ""), flush=True)
         self._done.set()
 
     def poll(self):

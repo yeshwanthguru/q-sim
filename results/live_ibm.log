@@ -1,0 +1,63 @@
+pybullet build time: Dec  2 2026 16:51:30
+device: ibm_marrakesh | budget 60.0 s | already charged 0 s
+    [17:42:59] call submitted to ibm:ibm_marrakesh
+    [17:43:11] call returned after 12.1 s (queue 1.8 s, exec 4.9 s)
+seed 777 async makespan 3.98s (greedy 3.98s, ratio 1.00) plan_used=False call 12.1s
+    [17:43:11] call submitted to ibm:ibm_marrakesh
+    [17:43:20] call returned after 9.4 s (queue 2.0 s, exec 4.5 s)
+seed 777 sync  makespan 12.45s (greedy 3.98s, ratio 3.13) plan_used=True call 9.4s
+    [17:43:24] call submitted to ibm:ibm_marrakesh
+    [17:43:32] call returned after 8.2 s (queue 1.6 s, exec 4.0 s)
+seed 778 async makespan 3.08s (greedy 3.08s, ratio 1.00) plan_used=False call 8.2s
+    [17:43:32] call submitted to ibm:ibm_marrakesh
+    [17:43:42] call returned after 9.3 s (queue 1.5 s, exec 4.8 s)
+seed 778 sync  makespan 11.46s (greedy 3.08s, ratio 3.72) plan_used=True call 9.3s
+    [17:43:45] call submitted to ibm:ibm_marrakesh
+    [17:43:54] call returned after 9.0 s (queue 1.4 s, exec 4.3 s)
+seed 779 async makespan 2.62s (greedy 2.62s, ratio 1.00) plan_used=False call 9.0s
+    [17:43:54] call submitted to ibm:ibm_marrakesh
+    [17:44:02] call returned after 8.4 s (queue 1.4 s, exec 3.8 s)
+seed 779 sync  makespan 11.08s (greedy 2.62s, ratio 4.23) plan_used=True call 8.4s
+    [17:44:06] call submitted to ibm:ibm_marrakesh
+    [17:44:16] call returned after 9.6 s (queue 1.5 s, exec 4.6 s)
+seed 780 async makespan 3.76s (greedy 3.76s, ratio 1.00) plan_used=False call 9.6s
+    [17:44:16] call submitted to ibm:ibm_marrakesh
+    [17:44:24] call returned after 7.9 s (queue 1.1 s, exec 4.1 s)
+seed 780 sync  makespan 10.76s (greedy 3.76s, ratio 2.86) plan_used=True call 7.9s
+    [17:44:28] call submitted to ibm:ibm_marrakesh
+    [17:44:38] call returned after 10.0 s (queue 2.3 s, exec 4.6 s)
+seed 781 async makespan 2.24s (greedy 2.24s, ratio 1.00) plan_used=False call 10.0s
+    [17:44:38] call submitted to ibm:ibm_marrakesh
+    [17:44:47] call returned after 8.6 s (queue 1.2 s, exec 4.5 s)
+seed 781 sync  makespan 11.36s (greedy 2.24s, ratio 5.07) plan_used=True call 8.6s
+    [17:44:51] call submitted to ibm:ibm_marrakesh
+    [17:45:00] call returned after 9.3 s (queue 1.5 s, exec 4.5 s)
+seed 782 async makespan 3.74s (greedy 3.74s, ratio 1.00) plan_used=False call 9.3s
+    [17:45:00] call submitted to ibm:ibm_marrakesh
+    [17:45:09] call returned after 8.8 s (queue 1.8 s, exec 4.3 s)
+seed 782 sync  makespan 11.53s (greedy 3.74s, ratio 3.08) plan_used=True call 8.8s
+    [17:45:13] call submitted to ibm:ibm_marrakesh
+    [17:45:22] call returned after 8.7 s (queue 1.4 s, exec 4.3 s)
+seed 783 async makespan 3.94s (greedy 3.94s, ratio 1.00) plan_used=False call 8.7s
+    [17:45:22] call submitted to ibm:ibm_marrakesh
+    [17:45:33] call returned after 11.7 s (queue 1.9 s, exec 6.5 s)
+seed 783 sync  makespan 14.29s (greedy 3.94s, ratio 3.63) plan_used=True call 11.7s
+    [17:45:37] call submitted to ibm:ibm_marrakesh
+    [17:45:46] call returned after 8.3 s (queue 1.4 s, exec 4.2 s)
+seed 784 async makespan 2.38s (greedy 2.38s, ratio 1.00) plan_used=False call 8.3s
+    [17:45:46] call submitted to ibm:ibm_marrakesh
+    [17:45:54] call returned after 8.3 s (queue 1.1 s, exec 4.2 s)
+seed 784 sync  makespan 10.74s (greedy 2.38s, ratio 4.51) plan_used=True call 8.3s
+    [17:45:57] call submitted to ibm:ibm_marrakesh
+    [17:46:06] call returned after 8.3 s (queue 1.2 s, exec 4.8 s)
+seed 785 async makespan 3.20s (greedy 3.20s, ratio 1.00) plan_used=False call 8.3s
+    [17:46:06] call submitted to ibm:ibm_marrakesh
+    [17:46:14] call returned after 8.2 s (queue 1.3 s, exec 3.8 s)
+seed 785 sync  makespan 11.05s (greedy 3.20s, ratio 3.45) plan_used=True call 8.2s
+    [17:46:18] call submitted to ibm:ibm_marrakesh
+    [17:46:29] call returned after 11.5 s (queue 1.5 s, exec 7.0 s)
+seed 786 async makespan 4.80s (greedy 4.80s, ratio 1.00) plan_used=False call 11.5s
+    [17:46:29] call submitted to ibm:ibm_marrakesh
+    [17:46:41] call returned after 11.2 s (queue 1.8 s, exec 7.0 s)
+seed 786 sync  makespan 13.96s (greedy 4.80s, ratio 2.91) plan_used=True call 11.2s
+saved results/live_ibm.csv and results/live_ibm_plans.json

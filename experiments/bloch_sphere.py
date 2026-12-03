@@ -61,7 +61,7 @@ for name, vecs in series.items():
     ax.scatter(vecs[:, 0], vecs[:, 1], vecs[:, 2], color=c, marker=mk, s=s, label=name, depthshade=False)
 ax.set_box_aspect((1, 1, 1)); ax.set_axis_off(); ax.view_init(elev=42, azim=-62)
 ax.set_xlim(-1.1, 1.1); ax.set_ylim(-1.1, 1.1); ax.set_zlim(-1.1, 1.1)
-ax.legend(frameon=False, fontsize=8, loc="upper left")
+ax.legend(frameon=False, fontsize=8, loc="lower left", bbox_to_anchor=(-0.05, -0.02))
 ax.set_title("Single-qubit states (10 qubits)", fontsize=10)
 
 ax2 = fig.add_subplot(1, 2, 2)

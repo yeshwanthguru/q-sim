@@ -1,0 +1,47 @@
+{
+ "budget_s": 1000000000.0,
+ "jobs": [
+  {
+   "quantum_seconds": 3,
+   "job_id": "dc8qm5viuias73adrvbg",
+   "backend": "ibm_marrakesh",
+   "shots": 2048,
+   "tag": "bloch-x",
+   "submitted": 1796320023.167392,
+   "depth": 612,
+   "two_qubit_gates": 411,
+   "status": "DONE",
+   "queue_s": 1.2412610054016113,
+   "exec_s": 4.712313175201416,
+   "total_s": 5.953574180603027
+  },
+  {
+   "quantum_seconds": 3,
+   "job_id": "dc8qm6fiuias73adrvdg",
+   "backend": "ibm_marrakesh",
+   "shots": 2048,
+   "tag": "bloch-y",
+   "submitted": 1796320025.2163134,
+   "depth": 534,
+   "two_qubit_gates": 435,
+   "status": "DONE",
+   "queue_s": 1.0721359252929688,
+   "exec_s": 5.06879186630249,
+   "total_s": 6.140927791595459
+  },
+  {
+   "quantum_seconds": 3,
+   "job_id": "dc8qm6su51gc73d3o4gg",
+   "backend": "ibm_marrakesh",
+   "shots": 2048,
+   "tag": "bloch-z",
+   "submitted": 1796320027.0565135,
+   "depth": 569,
+   "two_qubit_gates": 414,
+   "status": "DONE",
+   "queue_s": 1.046043872833252,
+   "exec_s": 4.221379041671753,
+   "total_s": 5.267422914505005
+  }
+ ]
+}

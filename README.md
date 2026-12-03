@@ -95,3 +95,15 @@ model uses an offline calibration snapshot (`qiskit-ibm-runtime` fake backends);
 ## License
 
 Apache-2.0 (see `LICENSE`).
+
+### Live closed loop and Bloch tomography on real hardware
+
+```
+python experiments/run_live.py --backend ibm --device ibm_marrakesh --instances 10 --budget 60   # live episodes, real calls
+python experiments/make_fig_live.py results/live_ibm.csv                                         # table and fig10
+python experiments/hw_bloch.py submit 2048 30 ibm_marrakesh && python experiments/hw_bloch.py collect
+python experiments/bloch_sphere.py --hw results/hw_bloch.json                                    # fig9 with hardware states
+python experiments/watch_sim.py --plan results/live_ibm_plans.json --seed 777 --mode sync --latency 9.4 --out figures/sim_episode_hw_sync.gif
+```
+
+`--backend fake` runs the same live loop offline on the noisy simulator with a slept delay.
