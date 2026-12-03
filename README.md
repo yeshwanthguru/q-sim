@@ -75,6 +75,16 @@ python experiments/hw_plan.py collect              # writes results/hw_plan.json
 python experiments/render_frames.py --hw results/hw_plan.json --out figures/fig_frames_hw.png
 ```
 
+For the Bloch-sphere figure (single-qubit states of the hardware-study circuit: exact, ideal and noisy simulator,
+and, once collected, the real device), run three tomography jobs and plot:
+
+```
+python experiments/bloch_sphere.py                              # simulator-only version
+python experiments/hw_bloch.py submit 2048 30                   # X, Y, Z basis jobs, at most 30 QPU seconds
+python experiments/hw_bloch.py collect                          # writes results/hw_bloch.json
+python experiments/bloch_sphere.py --hw results/hw_bloch.json   # adds the hardware states
+```
+
 Credentials are read only from the environment (`QISKIT_IBM_TOKEN`, `QISKIT_IBM_INSTANCE`); nothing is stored
 in the repository. The paper's hardware section (15 jobs on one device, one session) uses
 `results/hw_timing.csv` and `results/hw_ledger.json`; every other result is simulation.
