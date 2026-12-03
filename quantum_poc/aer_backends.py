@@ -1,3 +1,4 @@
+import os
 import time
 from qiskit import transpile
 from qiskit_aer import AerSimulator
@@ -5,13 +6,15 @@ from qiskit_aer.noise import NoiseModel, depolarizing_error, ReadoutError
 from .backend import QuantumBackend, RunResult
 
 BASIS = ["rz", "sx", "x", "cx", "id"]
+# Optional GPU simulation (needs qiskit-aer-gpu): set AER_DEVICE=GPU. Default is unchanged (CPU, automatic method).
+_EXTRA = {"device": "GPU", "method": "statevector"} if os.environ.get("AER_DEVICE", "CPU").upper() == "GPU" else {}
 
 
 class AerIdealBackend(QuantumBackend):
     name = "aer-ideal"
 
     def __init__(self):
-        self.sim = AerSimulator()
+        self.sim = AerSimulator(**_EXTRA)
 
     def run(self, circuit, shots=1024, seed=None):
         t0 = time.perf_counter()
@@ -34,7 +37,7 @@ class AerNoisyBackend(QuantumBackend):
         nm.add_all_qubit_quantum_error(depolarizing_error(min(p2 * s, 0.9), 2), ["cx"])
         p = min(p_ro * s, 0.5)
         nm.add_all_qubit_readout_error(ReadoutError([[1 - p, p], [p, 1 - p]]))
-        self.sim = AerSimulator(noise_model=nm, basis_gates=BASIS)
+        self.sim = AerSimulator(noise_model=nm, basis_gates=BASIS, **_EXTRA)
 
     def run(self, circuit, shots=1024, seed=None):
         t0 = time.perf_counter()
