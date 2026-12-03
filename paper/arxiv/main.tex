@@ -155,7 +155,16 @@ tuning simulator agree.
 
 \textbf{Baselines and variants.} Greedy-only; exact optimum (oracle); classical 1-flip local search with 20 restarts
 on (a)~the true cost and (b)~the same surrogate QAOA sees; random sampling with the same shot budget with and
-without true-cost re-ranking; QAOA with true-cost re-ranking of its samples.
+without true-cost re-ranking; QAOA with true-cost re-ranking of its samples. Figure~\ref{fig:frames} shows one episode of the loop with a plan arriving after a 1~s latency.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{fig_frames.png}
+\caption{Frames from one episode of the PyBullet control loop ($n=10$, 50~Hz, asynchronous mode, plan latency 1~s).
+Grey discs are unvisited waypoints and light discs visited ones; the blue and orange robots start at opposite
+corners. Dotted trails are driven on the greedy fallback, solid trails after the QAOA plan (with true-cost
+re-ranking) is applied at $t\approx1.0$~s. The instance is the one with the median makespan ratio among the first
+12 instances of the latency study (seed 788; ratio 0.74).}\label{fig:frames}
+\end{figure}
 
 \section{Results}
 \subsection{Noise and size (RQ1)}

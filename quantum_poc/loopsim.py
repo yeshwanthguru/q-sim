@@ -24,9 +24,10 @@ def _init():
         _client = p.connect(p.DIRECT)
         p.setGravity(0, 0, 0)
         shape = p.createCollisionShape(p.GEOM_SPHERE, radius=0.02)
+        vis = p.createVisualShape(p.GEOM_SPHERE, radius=0.02)   # visual only; used when rendering frames
         _bodies = []
         for _ in range(2):
-            b = p.createMultiBody(0.1, shape, basePosition=[0, 0, 0.05])
+            b = p.createMultiBody(0.1, shape, vis, basePosition=[0, 0, 0.05])
             p.changeDynamics(b, -1, linearDamping=0.0, angularDamping=0.0)
             p.setCollisionFilterGroupMask(b, -1, 0, 0)  # robots ignore each other
             _bodies.append(b)
@@ -38,8 +39,9 @@ def _nearest(pos, cand, pts):
     return cand[int(np.argmin(d))]
 
 
-def run_episode(pts, assign_x, latency_s, mode, rate_hz, speed=0.5, radius=0.04, max_t=120.0):
-    """Returns dict(makespan, plan_used, stall)."""
+def run_episode(pts, assign_x, latency_s, mode, rate_hz, speed=0.5, radius=0.04, max_t=120.0, on_tick=None):
+    """Returns dict(makespan, plan_used, stall). on_tick(t, pos, unvisited, use_plan) is called after every
+    control tick (used only to record or render episodes)."""
     bodies = _init()
     n = len(pts)
     dt = 1.0 / rate_hz
@@ -83,6 +85,8 @@ def run_episode(pts, assign_x, latency_s, mode, rate_hz, speed=0.5, radius=0.04,
         unvisited[visited_now] = False
         tick += 1
         t += dt
+        if on_tick is not None:
+            on_tick(t, pos.copy(), unvisited.copy(), use_plan)
     return {"makespan": t, "plan_used": bool(group is not None and tick > ready_ticks), "stall": stall}
 
 

@@ -49,6 +49,7 @@ python experiments/lookahead_study.py 12 16 10 results/lookahead_threshold.csv 0
 python experiments/mitigation.py 20 10,12,14 8192 results/mitigation.csv
 python experiments/holm_corrections.py
 python experiments/make_figures.py
+python experiments/render_frames.py 1.0 figures/fig_frames.png
 ```
 
 `./run_all.sh` runs the tests and every command above (hours); `./run_all.sh --quick` is a tiny smoke run that
