@@ -23,28 +23,19 @@ A Latency- and Noise-Aware Simulation Study with a Small Hardware Validation}
 \maketitle
 
 \begin{abstract}
-Quantum optimisation is often proposed for robot task planning, but evaluations usually ignore the two costs a
-control loop actually pays: hardware noise and call latency. We present an open framework in which a PyBullet
-control loop calls a swappable quantum backend (ideal simulator, noise-scaled simulator, calibration-snapshot
-device model, or an IBM Quantum device) through one interface, with a latency injector and an asynchronous planner
-with a greedy fallback. Almost all experiments are simulations; a small hardware validation (15 jobs on one
-device) measured round-trip times and sample quality. On a two-robot waypoint-assignment task solved with QAOA, we
-find that (i)~solution quality degrades smoothly with noise, and QAOA's best-of-shots advantage over random
-sampling (significant at 12 and 14 qubits at baseline noise, Holm-corrected, and not reliably at 10) mostly
-disappears at $2\times$ to $4\times$ baseline noise and is significant in only 1 of 15 size-by-device comparisons
-across five calibration-snapshot device models with routing; zero-noise extrapolation recovers 43 to 76\% of the
-expected-energy gap in simulation but cannot improve best-of-shots; (ii)~blocking quantum calls make the system
-slower than having no planner once latency reaches about 1~s (ratio 1.16 to 1.21 vs.\ greedy) and about
-$4\times$ slower at 10~s, while an asynchronous design with a greedy fallback protects the loop but the plan arrives
-too late to matter at 10~s on a 3.5~s task; with lookahead on a longer task stream, latency is hidden when it is
-shorter than the lookahead window (about 1~s with one batch, more with deeper lookahead and a parallel QPU queue),
-but with a serial queue no lookahead helps once the service time exceeds the task duration (measured between 2~s and
-3.5~s for 3.5~s tasks); on the IBM device we measured a median round trip of 10~s (5 to 28~s) for a single
-128-shot job, longer than the blocking threshold, and QAOA's best-of-128 beat random sampling in 11 of 15 jobs
-(pooled $p=0.035$, uncorrected); and (iii)~QAOA-proposed assignments re-ranked by the true cost beat an equal
-budget of random proposals, but a classical sampler matched to QAOA's surrogate-energy distribution performs the
-same ($n=10$), simple classical neighbourhood search beats noisy QAOA significantly ($n=12$ and 14), and classical
-local search on the true cost is better still and runs in milliseconds. We report the results as negative or
+Quantum optimisation is often proposed for robot task planning, but evaluations usually ignore two costs that a
+control loop pays: hardware noise and call latency. We present an open framework in which a PyBullet control loop
+calls a swappable quantum backend (ideal simulator, noisy simulator, calibration-snapshot device model, or an IBM
+Quantum device) through one interface, with a latency injector and an asynchronous planner with a greedy fallback,
+and use it to study QAOA for two-robot waypoint assignment. (i)~QAOA's best-of-shots advantage over random sampling
+shrinks with noise and is significant in only 1 of 15 size-by-device comparisons across five device-calibration
+models; zero-noise extrapolation recovers 43 to 76\% of the expected-energy gap in simulation but cannot improve
+best-of-shots. (ii)~Blocking quantum calls slow the loop once latency exceeds about 1~s. With lookahead, an
+asynchronous planner hides latency shorter than the lookahead window, but with a serial QPU queue no lookahead helps
+once the service time exceeds the task duration (measured between 2~s and 3.5~s for 3.5~s tasks). Fifteen jobs on an
+IBM device had a median round trip of 10~s (5 to 28~s), and QAOA's best-of-128 beat random sampling in 11 of them
+(pooled $p=0.035$, uncorrected). (iii)~Classical neighbourhood and local search match or beat
+noisy QAOA at 12 and 14 qubits. Almost all experiments are simulations. We report the results as negative or
 conditional, and release code and data.
 \end{abstract}
 
@@ -451,7 +442,8 @@ Cusco & 0.967 & 0.932 & 0.925\\
 \end{table}
 Only one of the 15 comparisons is significant (Brisbane at $n=12$, mean gain $+0.030$, Holm $p=0.047$); Kyoto and
 Cusco are not distinguishable from random sampling and sometimes fall below it. All five give the same circuit sizes
-after routing (417, 626 and 872 two-qubit gates), so the differences are due to the snapshots' error rates, not to
+after routing (median 417, 625 and 872 two-qubit gates at $n=10,12,14$; the single-device run above gave 626 at
+$n=12$ from a separate run), so the differences are due to the snapshots' error rates, not to
 routing. The fragility of QAOA's advantage over random sampling is therefore not a property of one snapshot, and its
 size depends on which device's calibration is used. Limitations: five snapshots of one device family; no
 pulse-level runs.

@@ -11,3 +11,7 @@ paper/arxiv/*.toc
 paper/arxiv/*.fls
 paper/arxiv/*.fdb_latexmk
 paper/arxiv/*.synctex.gz
+paper/arxiv_submission/*.aux
+paper/arxiv_submission/*.log
+paper/arxiv_submission/*.out
+paper/arxiv_submission/main.pdf

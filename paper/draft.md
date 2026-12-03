@@ -1,5 +1,7 @@
 # When Does a Quantum Planner Pay Off in a Robot Control Loop? A Latency- and Noise-Aware Simulation Study
 
+> **SUPERSEDED: the maintained paper is `paper/arxiv/main.tex` (compiled `main.pdf`); this Markdown draft is kept
+> only as an earlier working copy and may be out of date.**
 > DRAFT v0.4. Numbers come from the CSV files in `results/`; figures are produced by `experiments/make_figures.py`.
 > Items marked **[TODO]** are missing work. Related-work statements were checked against the cited pages
 > (see the verification note in Section 2); several full texts were unreadable and are flagged there.

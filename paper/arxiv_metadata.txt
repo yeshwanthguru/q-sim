@@ -1,0 +1,31 @@
+arXiv submission metadata (copy into the arXiv form)
+=====================================================
+
+Title:
+When Does a Quantum Planner Pay Off in a Robot Control Loop? A Latency- and Noise-Aware Simulation Study with a Small Hardware Validation
+
+Authors:
+[Author name]            <- fill in
+
+Abstract (plain text, under 1920 characters):
+Quantum optimisation is often proposed for robot task planning, but evaluations usually ignore two costs that a control loop pays: hardware noise and call latency. We present an open framework in which a PyBullet control loop calls a swappable quantum backend (ideal simulator, noisy simulator, calibration-snapshot device model, or an IBM Quantum device) through one interface, with a latency injector and an asynchronous planner with a greedy fallback, and use it to study QAOA for two-robot waypoint assignment. (i) QAOA's best-of-shots advantage over random sampling shrinks with noise and is significant in only 1 of 15 size-by-device comparisons across five device-calibration models; zero-noise extrapolation recovers 43 to 76% of the expected-energy gap in simulation but cannot improve best-of-shots. (ii) Blocking quantum calls slow the loop once latency exceeds about 1 s. With lookahead, an asynchronous planner hides latency shorter than the lookahead window, but with a serial QPU queue no lookahead helps once the service time exceeds the task duration (measured between 2 s and 3.5 s for 3.5 s tasks). Fifteen jobs on an IBM device had a median round trip of 10 s (5 to 28 s), and QAOA's best-of-128 beat random sampling in 11 of them (pooled p=0.035, uncorrected). (iii) Classical neighbourhood and local search match or beat noisy QAOA at 12 and 14 qubits. Almost all experiments are simulations. We report the results as negative or conditional, and release code and data.
+
+Primary category: cs.RO (Robotics)
+Cross-list:       quant-ph (Quantum Physics)
+
+Comments:
+15 pages, 7 figures, 14 tables. Code and data: https://github.com/yeshwanthguru/q-sim (tag v0.5)
+
+License: choose at upload (arXiv non-exclusive licence is the default; CC BY 4.0 if you want reuse).
+
+Files to upload:
+paper/arxiv_submission.zip   (main.tex + 7 PNG figures; compiles with pdflatex, two passes)
+Do NOT include main.pdf; arXiv builds it from the source.
+
+Before uploading (your decisions):
+- Fill in the author name, affiliation and e-mail in main.tex (the three bracketed lines in \author{...}).
+- Make the GitHub repository public, otherwise the code link in the paper is a 404.
+- Check arXiv's and your target venue's policy on disclosing AI assistance in writing, code and analysis,
+  and add a statement if required.
+- Read the paper once yourself; the numbers were checked against results/*.csv, but the prose has only been
+  checked by the person/tool that wrote it.

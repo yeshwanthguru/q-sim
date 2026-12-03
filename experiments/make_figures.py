@@ -23,7 +23,7 @@ def ci(v):
 fig, ax = plt.subplots(figsize=(8, 3.2))
 ax.axis("off")
 boxes = [(0.02, "PyBullet\ncontrol loop\n(2 robots)", "#e8f1fa"), (0.27, "Async planner\n+ greedy fallback", "#fdf0e3"),
-         (0.52, "Latency injector\n(queue + shots)", "#f3e8fa"), (0.77, "QuantumBackend\n(ideal | noisy |\ndevice model)", "#e6f4ea")]
+         (0.52, "Latency injector\n(queue + shots)", "#f3e8fa"), (0.77, "QuantumBackend\n(ideal | noisy |\ndevice model |\nIBM QPU)", "#e6f4ea")]
 for x, t, col in boxes:
     ax.add_patch(FancyBboxPatch((x, 0.3), 0.2, 0.4, boxstyle="round,pad=0.01", fc=col, ec="#444"))
     ax.text(x + 0.1, 0.5, t, ha="center", va="center", fontsize=9)
