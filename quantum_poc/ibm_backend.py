@@ -84,7 +84,7 @@ def parse_metrics(m):
     return dict(queue_s=(running - created) if created and running else None,
                 exec_s=(finished - running) if running and finished else None,
                 total_s=(finished - created) if created and finished else None,
-                quantum_seconds=usage.get("quantum_seconds"))
+                quantum_seconds=usage.get("qpu_charge_time_seconds", usage.get("quantum_seconds")))
 
 
 def collect(ledger, service):

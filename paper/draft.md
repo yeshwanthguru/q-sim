@@ -3,15 +3,16 @@
 > DRAFT v0.4. Numbers come from the CSV files in `results/`; figures are produced by `experiments/make_figures.py`.
 > Items marked **[TODO]** are missing work. Related-work statements were checked against the cited pages
 > (see the verification note in Section 2); several full texts were unreadable and are flagged there.
-> No real quantum hardware was used.
+> Real hardware was used only for a small validation (Section 5.9: 15 jobs on one IBM device); everything else is simulation.
 
 ## Abstract
 
 Quantum optimisation is often proposed for robot task planning, but evaluations usually ignore the two
 costs a control loop actually pays: hardware noise and call latency. We present an open framework in which
 a PyBullet control loop calls a swappable quantum backend (ideal simulator, noise-scaled simulator, or a
-calibration-snapshot device model; no real hardware is used) through one interface, with a latency injector
-and an asynchronous planner with a greedy fallback. On a two-robot waypoint-assignment task solved with QAOA,
+calibration-snapshot device model, or an IBM Quantum device) through one interface, with a latency injector
+and an asynchronous planner with a greedy fallback. Almost all experiments are simulations; a small hardware
+validation (15 jobs on one device) measured round-trip times and sample quality. On a two-robot waypoint-assignment task solved with QAOA,
 we find that (i) solution quality degrades smoothly with noise, and QAOA's best-of-shots advantage over random
 sampling (significant at 12 and 14 qubits at baseline noise, Holm-corrected, and not reliably at 10) mostly
 disappears at 2x to 4x baseline noise and is significant in only 1 of 15 size-by-device comparisons across five
@@ -22,7 +23,9 @@ expected-energy gap in simulation but cannot improve best-of-shots;
 fallback protects the loop but the plan arrives too late to matter at 10 s on a 3.5 s task; with lookahead on a
 longer task stream, latency is hidden when it is shorter than the lookahead window (about 1 s with one batch,
 more with deeper lookahead and a parallel QPU queue), but with a serial queue no lookahead helps once the
-service time exceeds the task duration (measured between 2 s and 3.5 s for 3.5 s tasks); and (iii) QAOA-proposed assignments re-ranked by the true cost beat an
+service time exceeds the task duration (measured between 2 s and 3.5 s for 3.5 s tasks); on the IBM device we
+measured a median round trip of 10 s (5 to 28 s) for a single 128-shot job, longer than the blocking threshold,
+and QAOA's best-of-128 beat random sampling in 11 of 15 jobs (pooled p = 0.035, uncorrected); and (iii) QAOA-proposed assignments re-ranked by the true cost beat an
 equal budget of random proposals, but a classical sampler matched to QAOA's surrogate-energy distribution
 performs the same (n = 10), simple classical neighbourhood search beats noisy QAOA significantly (n = 12 and 14),
 and classical local search on the true cost is better still and runs in milliseconds. We report the results as
@@ -38,8 +41,8 @@ negative or conditional, and release code and data.
   - **RQ1** How do noise and circuit depth affect QAOA solution quality as problem size grows?
   - **RQ2** What latency budget does a control loop impose, and how do blocking and asynchronous
     integration compare?
-  - **RQ3** Is the conclusion robust to a calibration-snapshot device model with routing? (Real hardware is
-    left to future work.)
+  - **RQ3** Is the conclusion robust to a calibration-snapshot device model with routing, and does a small
+    real-hardware validation agree with it?
 - Contributions
   1. An open simulation framework (backend interface, latency injector, async planner, PyBullet loop).
   2. A controlled study of noise and latency effects with classical baselines and fairness variants.
@@ -130,7 +133,8 @@ unverified, so we do not rely on it. **[TODO: search proceedings and GitHub for 
   (baseline: 1q 3e-4, 2q 1e-2, readout 2%); a `LatencyInjector` wrapper that adds modelled queue and
   per-shot delay; and an offline device model (`FakeDeviceBackend`) that routes circuits onto an IBM
   device's coupling map and simulates that calibration snapshot's noise (no account or network access).
-  Real-hardware execution is not implemented.
+  An `IBMRuntimeBackend`-style path (`quantum_poc/ibm_backend.py`) submits jobs to IBM Quantum asynchronously
+  with a hard QPU-time budget and later collects queue, execution and usage times (used in Section 5.9).
 - **Control loop.** Two velocity-controlled point robots in PyBullet (zero gravity). A virtual clock is used
   so that latencies of seconds can be swept quickly. A plan returned after latency L is applied on the next
   control tick, so the loop rate quantises the effective latency to ceil(L/dt)*dt.
@@ -243,7 +247,7 @@ significantly better for latencies up to 0.1 s (Holm p <= 0.002) but not at 1 s 
 Findings: blocking calls become harmful at about 1 s and are about 4x slower at 10 s. Asynchronous use
 protects the loop but the plan is useless once latency exceeds the task duration (about 3.5 s here). The loop
 rate matters: at 10 Hz a 10 ms call costs a full 100 ms tick. The injected latencies are assumed values, not
-measurements from real devices (future work).
+measurements from real devices; Section 5.9 reports one measured sample.
 
 ### 5.3 Fairness variants
 
@@ -491,6 +495,44 @@ with the scale) and the confusion matrix is known exactly; on a real device with
 errors and an estimated confusion matrix, the recovered fraction is likely smaller. We therefore treat these
 numbers as an upper bound on what these two mitigation methods can recover here.
 
+### 5.9 Real-hardware validation (RQ3)
+
+To check the models against a real device we ran 15 jobs on an IBM Quantum Open Plan device
+(`ibm_fez`, 156 qubits; `experiments/hw_timing.py`, `results/hw_timing.csv`, `results/hw_ledger.json`): the
+same objective-A, p = 2 QAOA circuits and instances as in 5.6 (5 instances at each of n = 10, 12, 14),
+128 shots each, transpiled to the device at optimisation level 1, all submitted in one session on 2026-12-03
+with a hard budget of 150 QPU seconds (30 s were charged). Timings are from the service's job timestamps and
+exclude local transpilation and client network time.
+
+| | n = 10 | n = 12 | n = 14 | all 15 |
+|---|---|---|---|---|
+| two-qubit gates after routing | 411 to 423 | 609 to 651 | 847 to 895 | |
+| queue wait (s), median | 1.3 | 6.0 | 1.2 | 1.4 (mean 3.8, max 14.0) |
+| execution (s), median | 16.7 | 4.2 | 4.4 | 4.3 (max 26.8) |
+| round trip (s), median | 18.4 | 10.1 | 5.6 | 10.1 (range 5.1 to 28.2) |
+| mean-sample AR, median (device model Sherbrooke) | 0.763 (0.799) | 0.784 (0.780) | 0.776 (0.784) | |
+| best-of-128 AR, median (random sampling) | 1.000 (0.963) | 0.996 (0.952) | 0.956 (0.936) | |
+| best-of-128 minus random, mean | +0.036 | +0.031 | +0.024 | +0.030 (11 of 15 positive) |
+
+Three observations. (1) *Latency.* A single 128-shot job took a median 10 s end to end, between 5 s and 28 s,
+which is longer than our 3.5 s tasks and above the blocking threshold of about 1 s found in 5.2. Charged QPU
+time was 2 s per job, so almost all of the round trip is overhead, not circuit execution. Queue waits were
+short here (median 1.4 s, at most 14 s), but this is one session on a free plan; busier periods are likely to
+be much longer (Section 2 cites queue waits of minutes to a day) and we did not measure them. Under the model
+of 5.2 and 5.7, a 10 s latency means blocking would be about 2x slower than greedy on a stream with one batch
+of lookahead, and an asynchronous planner would need a lookahead of 3 to 4 batches on a parallel queue to gain
+anything (ratio 0.95 to 0.93, not significant); our injected latencies are constant, while the measured ones
+vary by a factor of 5. (2) *Noise.* Mean-sample quality on hardware (0.763, 0.784, 0.776) is within about 0.04 of
+the Sherbrooke snapshot (0.799, 0.780, 0.784), so the device model of 5.6 is a reasonable predictor for this
+device and the generic noise results are not an artefact of the simulator. (3) *Advantage over random sampling.*
+Best-of-128 was higher than random sampling in 11 of 15 jobs (mean +0.030, median +0.020; paired Wilcoxon on
+the 15 paired differences p = 0.035, a single pooled test not corrected against the rest of the paper). This is
+more favourable than the five fake backends of 5.6, where only 1 of 15 comparisons was significant. We did
+not investigate why; one candidate is that `ibm_fez` is a newer, lower-error device than the older
+127-qubit snapshots, which we did not verify. With 5 jobs per size no per-size test can reach significance, one
+device and one session cannot show generality, and random sampling is a weak baseline: the classical
+comparison of 5.3 still applies, and we did not run the classical methods on hardware (they need none).
+
 ### Figures
 
 `figures/fig1_architecture.png` (framework), `figures/fig2_ar_vs_noise.png` (Section 5.1),
@@ -516,8 +558,9 @@ numbers as an upper bound on what these two mitigation methods can recover here.
   depends on the family of tests (the L = 10 s, depth-4 gain is significant in an 80-test family but not in 96).
   The shot sweep now covers n = 10, 12 and 14.
 - The surrogate quality limits QAOA; non-Ising costs may need deeper encodings.
-- No real quantum hardware was used. Results with a calibration-snapshot device model (5.6) approximate but
-  do not replace real-device behaviour, queue times or drift.
+- Real hardware was used only in Section 5.9: 15 jobs, one device (`ibm_fez`), one session, 5 jobs per size,
+  so per-size tests are impossible and queue times are a single sample from a lightly loaded free plan. The
+  device-model results (5.6) approximate but do not replace real-device behaviour, queue times or drift.
 
 ## 7. Conclusion
 
@@ -527,24 +570,28 @@ task duration, the stream must outlast L, and with a serial queue no lookahead h
 duration. Blocking
 calls are harmful beyond about 1 s on a single task and beyond about 5 s with lookahead. The solution-quality
 benefit is small and matched or beaten by simple classical samplers and local search, and it shrinks with
-problem size as noise grows. The framework makes these trade-offs measurable for other simulators and backends.
+problem size as noise grows. A small hardware validation measured a median 10 s round trip per job, well above
+the blocking threshold, and a sample quality consistent with the device model. The framework makes these
+trade-offs measurable for other simulators and backends.
 
 ## Reproducibility
 
 Code: `quantum_poc/`, `experiments/`. The full list of commands is in `README.md`; for example
 `python experiments/qaoa_sweep.py 30 6,8,10,12,14 results/qaoa_sweep30.csv 128` and
 `python experiments/latency_study.py 40 10 results/latency_v3.csv`. Seeds are fixed per instance. Environment: WSL2 Ubuntu, Python 3.14, Qiskit 2.6.2, Qiskit Aer 0.18.4,
-PyBullet. Exact versions are pinned in `requirements.txt`. Code release: tag `v0.3`.
+PyBullet. Exact versions are pinned in `requirements.txt`. Hardware runs need an IBM Quantum account and
+`QISKIT_IBM_TOKEN` in the environment; the raw hardware job log is `results/hw_ledger.json`. Code release: tag `v0.5`.
 
 ## Remaining work before submission
 
 1. Read the sources that are still unreadable: the Springer multi-robot QAOA chapter (login needed), the
    Research Square human-robot preprint (not found), and the 2026 JIUS survey; search
    ICRA/IROS/IEEE Quantum Week proceedings (IEEE Xplore) directly.
-2. Optional: real-hardware runs and measured queue latencies (needs an IBM Quantum account; not done).
+2. Optional: more hardware data (about 570 of the 600 free QPU seconds per 28 days remain): jobs at different
+   times of day for queue-time variability, a second device, and more jobs per size so that per-size tests are
+   possible.
 3. Optional: stronger tuning than the 60-evaluation refinement in 5.4; mitigation on a non-depolarising noise
-   model or on hardware; a hardware backend exists (`quantum_poc/ibm_backend.py`, `experiments/hw_timing.py`,
-   budget-guarded) but has not been run.
+   model or on hardware.
 4. Regenerate the figures with the new studies (5.6 multi-device, 5.7 threshold, 5.8 mitigation); put the
    figures into the venue template.
 5. Post to arXiv and submit to a workshop.
@@ -552,5 +599,5 @@ PyBullet. Exact versions are pinned in `requirements.txt`. Code release: tag `v0
 Done: noise sweep with CIs and Holm correction, shot-budget sweep at n = 10, 12 and 14, classical re-rank
 comparison at n = 10, 12 and 14, Holm correction of the latency study, noise-aware tuning, long-task stream
 scenario, device-model study on five snapshots, lookahead-depth and serial-queue-threshold study, error
-mitigation, figures, related-work draft verified against the readable sources, proofreading pass, repository
+mitigation, hardware validation on one IBM device (15 jobs), figures, related-work draft verified against the readable sources, proofreading pass, repository
 with pinned requirements, unit tests (26), CI workflow, one-command rerun script.

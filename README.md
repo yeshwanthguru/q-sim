@@ -54,14 +54,21 @@ python experiments/make_figures.py
 `./run_all.sh` runs the tests and every command above (hours); `./run_all.sh --quick` is a tiny smoke run that
 writes to `results/quick/`.
 
-## Real hardware (optional, not yet run)
+## Real hardware (small validation)
 
 `quantum_poc/ibm_backend.py` and `experiments/hw_timing.py` submit the same QAOA circuits to an IBM Quantum
-Open Plan backend with a hard QPU-time budget and later collect queue/execution times and sample quality.
-Credentials are read only from the environment (`QISKIT_IBM_TOKEN`, optional `QISKIT_IBM_INSTANCE`); nothing
-is stored in the repository. No result in the paper uses real hardware.
+Open Plan backend with a hard QPU-time budget and later collect queue/execution times and sample quality:
 
-Seeds are fixed per instance. The latency values are modelled, not measured on real hardware. The device
+```
+python experiments/hw_timing.py submit 5 10,12,14 150     # 15 jobs, at most 150 QPU seconds
+python experiments/hw_timing.py collect                   # writes results/hw_timing.csv
+```
+
+Credentials are read only from the environment (`QISKIT_IBM_TOKEN`, `QISKIT_IBM_INSTANCE`); nothing is stored
+in the repository. The paper's hardware section (15 jobs on one device, one session) uses
+`results/hw_timing.csv` and `results/hw_ledger.json`; every other result is simulation.
+
+Seeds are fixed per instance. The latency values in the simulation studies are modelled; the hardware section reports one measured sample. The device
 model uses an offline calibration snapshot (`qiskit-ibm-runtime` fake backends); no account or network is needed.
 
 ## License

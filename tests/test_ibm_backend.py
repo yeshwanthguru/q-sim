@@ -26,7 +26,8 @@ def test_ledger_persists(tmp_path):
 
 def test_parse_metrics():
     m = {"timestamps": {"created": "2026-12-03T10:00:00Z", "running": "2026-12-03T10:10:00Z",
-                        "finished": "2026-12-03T10:10:04Z"}, "usage": {"quantum_seconds": 3}}
+                        "finished": "2026-12-03T10:10:04Z"}, "usage": {"qpu_charge_time_seconds": 3}}
     r = parse_metrics(m)
     assert r["queue_s"] == 600 and r["exec_s"] == 4 and r["total_s"] == 604 and r["quantum_seconds"] == 3
+    assert parse_metrics({"usage": {"quantum_seconds": 5}})["quantum_seconds"] == 5
     assert parse_metrics(None)["queue_s"] is None
