@@ -48,8 +48,8 @@ negative or conditional, and release code and data.
 *Verification note (2026-12-03): each statement below was checked against the cited page by reading the
 abstract and as much body text as was retrievable (arXiv HTML or abstract pages; some pages were truncated and
 the remainder was seen only through machine summaries, flagged "per summary"). The Research Square preprint
-and the lablab.ai page could not be read and are not relied on. Full-paper checks are still needed for the
-items marked **[TODO]**, and ICRA/IROS/IEEE Quantum Week proceedings have not been searched directly.*
+(a second search attempt returned nothing) and the lablab.ai page could not be read and are not relied on.
+Full-paper checks are still needed for the items marked **[TODO]**, and ICRA/IROS/IEEE Quantum Week proceedings have not been searched directly.*
 
 **Quantum planning for robots.** Schuetz et al. study robot trajectory planning with a classical biased
 random-key genetic algorithm and, as a standalone comparison, a QUBO solved with QBSolv on annealing hardware
@@ -58,9 +58,12 @@ route is about on par with a greedy baseline at much longer run times, does not 
 and embedding overhead means industrial-scale instances would need far more qubits than available hardware
 provides. qRobot is a hybrid CPU/QPU proof of concept for mobile-robot order picking and batching in
 warehouses, with no classical baseline ([arXiv 2105.04865](https://arxiv.org/abs/2105.04865)). A 2026 preprint
-applies QAOA with decomposition to natural-language-guided multi-drone assignment
-([arXiv 2606.14252](https://arxiv.org/pdf/2606.14252); only the title and metadata were read, **[TODO: read
-body]**). A 2026 Springer chapter benchmarks QAOA for capacity-constrained multi-robot task allocation on a
+(Bang et al., [arXiv 2606.14252](https://arxiv.org/abs/2606.14252)) applies CVaR-QAOA to multi-drone zone
+assignment, with an LLM front-end that turns natural-language instructions into constraints and a graph
+partitioner that splits the QUBO under a qubit budget. It runs on a noiseless Qiskit Aer statevector simulator
+(physical hardware is left to future work), compares only against exhaustive search, reports 289 of 300
+instances at the global optimum, and has no robot simulator, loop rate or queue-time model (read from the arXiv
+HTML version; the PDF text and the plotted runtime values were not readable). A 2026 Springer chapter benchmarks QAOA for capacity-constrained multi-robot task allocation on a
 16-qubit instance derived from a Solomon VRPTW instance
 ([DOI 10.1007/978-3-032-42348-1_2](https://doi.org/10.1007/978-3-032-42348-1_2); title and search snippet only,
 the full text is behind a login **[TODO: obtain and read; check overlap with our QAOA task]**). These address
@@ -425,12 +428,12 @@ problem size as noise grows. The framework makes these trade-offs measurable for
 Code: `quantum_poc/`, `experiments/`. The full list of commands is in `README.md`; for example
 `python experiments/qaoa_sweep.py 30 6,8,10,12,14 results/qaoa_sweep30.csv 128` and
 `python experiments/latency_study.py 40 10 results/latency_v3.csv`. Seeds are fixed per instance. Environment: WSL2 Ubuntu, Python 3.14, Qiskit 2.6.2, Qiskit Aer 0.18.4,
-PyBullet. Exact versions are pinned in `requirements.txt`. **[TODO: tag the final code release.]**
+PyBullet. Exact versions are pinned in `requirements.txt`. Code release: tag `v0.3`.
 
 ## Remaining work before submission
 
-1. Read the sources that were unreadable: the multi-drone QAOA preprint (arXiv 2606.14252), the Springer
-   multi-robot QAOA chapter, the Research Square human-robot preprint, and the 2026 JIUS survey; search
+1. Read the sources that are still unreadable: the Springer multi-robot QAOA chapter (login needed), the
+   Research Square human-robot preprint (not found), and the 2026 JIUS survey; search
    ICRA/IROS/IEEE Quantum Week proceedings (IEEE Xplore) directly.
 2. Optional: real-hardware runs and measured queue latencies (needs an IBM Quantum account; not done).
 3. Optional: stronger noise mitigation or tuning than the 60-evaluation refinement in 5.4; a serial-queue
