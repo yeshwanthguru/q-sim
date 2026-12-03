@@ -151,3 +151,8 @@ def score_counts(inst, counts):
 
 def best_bitstring(inst, counts):
     return min(counts, key=lambda k: inst.C[int(k, 2)])
+
+
+def best_by_true_cost(inst, counts):
+    """Sampled assignment (as an int) with the lowest TRUE makespan, for a makespan instance."""
+    return int(min(counts, key=lambda k: inst.T[int(k, 2)]), 2)

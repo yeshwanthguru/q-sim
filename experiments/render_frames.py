@@ -3,9 +3,19 @@
 The plan is QAOA (noise x1, 128 shots) with true-cost re-ranking, applied in async mode after a latency L.
 The instance is the one with the median makespan ratio (async plan / greedy-only) among the first N_TRY
 instances of the latency study (seeds 777+k, n=10), so it is not hand-picked for a good-looking result.
-Frames are PyBullet camera images (software renderer, top-down orthographic view); trails are the recorded
-robot positions. Usage: python experiments/render_frames.py [latency_s=1.0] [out=figures/fig_frames.png]
+Frames are PyBullet camera images (software renderer, top-down view); trails are the recorded robot
+positions.
+
+  python experiments/render_frames.py [--latency 1.0] [--out figures/fig_frames.png]
+  python experiments/render_frames.py --hw results/hw_plan.json [--job TAG] [--out figures/fig_frames_hw.png]
+
+With --hw, the plan is the best true-cost sample from a real-hardware run saved by experiments/hw_plan.py
+(same instance seed, same tuned angles) and the latency is that job's measured round trip, unless --latency
+is given. Robots and loop stay simulated; if the measured latency exceeds the episode length the plan is
+never applied and the frames show only the fallback, which is reported.
 """
+import argparse
+import json
 import os
 import sys
 
@@ -17,11 +27,16 @@ import pybullet as p
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from quantum_poc import AerNoisyBackend
-from quantum_poc.qaoa import make_makespan_instance, tune, qaoa_circuit, STARTS
+from quantum_poc.qaoa import make_makespan_instance, tune, qaoa_circuit, best_by_true_cost, STARTS
 from quantum_poc import loopsim
 
-L = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
-OUT = sys.argv[2] if len(sys.argv) > 2 else "figures/fig_frames.png"
+ap = argparse.ArgumentParser()
+ap.add_argument("--latency", type=float, default=None, help="plan latency in s (default 1.0, or measured with --hw)")
+ap.add_argument("--out", default="figures/fig_frames.png")
+ap.add_argument("--hw", default=None, help="JSON written by experiments/hw_plan.py collect")
+ap.add_argument("--job", default=None, help="tag of the hardware job to use (default: first)")
+args = ap.parse_args()
+OUT = args.out
 N, N_TRY, RATE, SHOTS = 10, 12, 50, 128
 backend = AerNoisyBackend(1.0)
 RC = ["#1b6ca8", "#d95f02"]
@@ -31,19 +46,28 @@ def plan_for(k):
     inst = make_makespan_instance(N, seed=777 + k)
     g, b, _ = tune(inst, 2, seed=k)
     counts = backend.run(qaoa_circuit(inst, g, b), SHOTS, seed=k).counts
-    return inst, int(min(counts, key=lambda s: inst.T[int(s, 2)]), 2)
+    return inst, best_by_true_cost(inst, counts)
 
 
-cands = []
-for k in range(N_TRY):
-    inst, x = plan_for(k)
-    g = loopsim.run_episode(inst.pts, None, 0.0, "none", RATE)["makespan"]
-    a = loopsim.run_episode(inst.pts, x, L, "async", RATE)["makespan"]
-    cands.append((a / g, k, inst, x))
-cands.sort(key=lambda c: c[0])
-ratio, k, inst, x = cands[len(cands) // 2]
+if args.hw:
+    jobs = json.load(open(args.hw))
+    job = next(j for j in jobs if args.job in (None, j["tag"]))
+    inst = make_makespan_instance(job["n"], seed=job["seed"])
+    x = best_by_true_cost(inst, job["counts"])
+    L = args.latency if args.latency is not None else float(job["total_s"])
+    print(f"hardware plan from {job['backend']} job {job['tag']} (seed {job['seed']}), latency {L:.1f} s")
+else:
+    L = args.latency if args.latency is not None else 1.0
+    cands = []
+    for k in range(N_TRY):
+        inst, x = plan_for(k)
+        g = loopsim.run_episode(inst.pts, None, 0.0, "none", RATE)["makespan"]
+        a = loopsim.run_episode(inst.pts, x, L, "async", RATE)["makespan"]
+        cands.append((a / g, k, inst, x))
+    cands.sort(key=lambda c: c[0])
+    ratio, k, inst, x = cands[len(cands) // 2]
+    print(f"instance seed {777 + k}, async/greedy ratio {ratio:.3f} (median of {N_TRY})")
 pts = inst.pts
-print(f"instance seed {777 + k}, async/greedy ratio {ratio:.3f} (median of {N_TRY})")
 
 # ---- record the episode, rendering frames from the PyBullet scene ----
 bodies = loopsim._init()
@@ -61,9 +85,13 @@ EXT = (-0.1, 1.1, -0.1, 1.1)   # world extent seen by the camera at z = 0 (persp
 
 rec = []   # (t, pos, unvisited, use_plan)
 loopsim.run_episode(pts, x, L, "async", RATE, on_tick=lambda t, pos, unv, up: rec.append((t, pos, unv, up)))
-t_switch = next(t for t, _, _, up in rec if up)
 t_end = rec[-1][0]
-picks = [rec[0][0], 0.9 * t_switch, t_switch + 0.4, 0.5 * (t_switch + t_end), t_end]
+t_switch = next((t for t, _, _, up in rec if up), None)
+if t_switch is None:
+    print(f"WARNING: latency {L:.1f} s exceeds the episode ({t_end:.2f} s); the plan is never applied")
+    picks = [rec[0][0], t_end / 4, t_end / 2, 3 * t_end / 4, t_end]
+else:
+    picks = [rec[0][0], 0.9 * t_switch, t_switch + 0.4, 0.5 * (t_switch + t_end), t_end]
 idx = [int(np.argmin([abs(r[0] - tp) for r in rec])) for tp in picks]
 
 
@@ -92,4 +120,4 @@ for ax, i in zip(axes, idx):
 fig.tight_layout()
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 fig.savefig(OUT, dpi=200, bbox_inches="tight")
-print("saved", OUT, "| t_switch", round(t_switch, 2), "t_end", round(t_end, 2))
+print("saved", OUT, "| t_switch", None if t_switch is None else round(t_switch, 2), "t_end", round(t_end, 2))

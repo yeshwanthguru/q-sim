@@ -49,7 +49,7 @@ python experiments/lookahead_study.py 12 16 10 results/lookahead_threshold.csv 0
 python experiments/mitigation.py 20 10,12,14 8192 results/mitigation.csv
 python experiments/holm_corrections.py
 python experiments/make_figures.py
-python experiments/render_frames.py 1.0 figures/fig_frames.png
+python experiments/render_frames.py --latency 1.0 --out figures/fig_frames.png
 ```
 
 `./run_all.sh` runs the tests and every command above (hours); `./run_all.sh --quick` is a tiny smoke run that
@@ -63,6 +63,15 @@ Open Plan backend with a hard QPU-time budget and later collect queue/execution 
 ```
 python experiments/hw_timing.py submit 5 10,12,14 150     # 15 jobs, at most 150 QPU seconds
 python experiments/hw_timing.py collect                   # writes results/hw_timing.csv
+```
+
+To drive the simulated robots with a plan sampled on the real device (frame-sequence figure), run the makespan
+planner's circuit and render:
+
+```
+python experiments/hw_plan.py submit 788 20        # seed 788, at most 20 QPU seconds
+python experiments/hw_plan.py collect              # writes results/hw_plan.json (counts and measured times)
+python experiments/render_frames.py --hw results/hw_plan.json --out figures/fig_frames_hw.png
 ```
 
 Credentials are read only from the environment (`QISKIT_IBM_TOKEN`, `QISKIT_IBM_INSTANCE`); nothing is stored
