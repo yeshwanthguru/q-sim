@@ -109,3 +109,64 @@ def stream_total_time(pts_list, xs, latency_s, lookahead, mode, rate_hz, serial_
         r = run_episode(pts, x, max(0.0, ready - t), mode, rate_hz)
         t += r["makespan"]
     return t
+
+
+def run_episode_live(pts, planner, mode, rate_hz, speed=0.5, radius=0.04, max_t=120.0, realtime=True):
+    """Closed-loop episode in which the plan comes from a LIVE planner call (wall-clock latency).
+
+    `planner.start()` is called once at t = 0 and must return immediately; `planner.poll()` returns the
+    assignment (an int) once the call has finished, else None; `planner.wait()` blocks until it has.
+    async : robots follow the greedy fallback and switch to the plan on the first tick after it arrives.
+    sync  : robots stand still until the plan arrives (the blocking call is the stall).
+    With realtime=True the loop is paced at rate_hz in wall-clock time, so the simulated clock and the
+    planner's real latency are the same clock. Returns dict(makespan, plan_used, stall, switch_t)."""
+    import time
+    bodies = _init()
+    n = len(pts)
+    dt = 1.0 / rate_hz
+    p.setTimeStep(dt)
+    pos = ARENA_STARTS.copy()
+    for b, q in zip(bodies, pos):
+        p.resetBasePositionAndOrientation(b, [q[0], q[1], 0.05], [0, 0, 0, 1])
+        p.resetBaseVelocity(b, [0, 0, 0], [0, 0, 0])
+    unvisited = np.ones(n, dtype=bool)
+    wall0 = time.time()
+    planner.start()
+    group, switch_t, stall = None, None, 0.0
+    if mode == "sync":
+        x = planner.wait()
+        stall = time.time() - wall0
+        group, switch_t = np.array([(x >> i) & 1 for i in range(n)]), stall
+    t = stall
+    while unvisited.any() and t < max_t:
+        tick_start = time.time()
+        if group is None:
+            x = planner.poll()
+            if x is not None:
+                group, switch_t = np.array([(x >> i) & 1 for i in range(n)]), t
+        use_plan = group is not None
+        cand_all = np.flatnonzero(unvisited)
+        targets = [None, None]
+        for r in (0, 1):
+            if use_plan:
+                cand = cand_all[group[cand_all] == r]
+            else:
+                cand = np.array([c for c in cand_all if c != targets[1 - r]], dtype=int)
+            if len(cand):
+                targets[r] = _nearest(pos[r], cand, pts)
+        for r in (0, 1):
+            if targets[r] is None:
+                v = np.zeros(2)
+            else:
+                d = pts[targets[r]] - pos[r]
+                v = d / (np.linalg.norm(d) + 1e-12) * speed
+            p.resetBaseVelocity(bodies[r], [v[0], v[1], 0], [0, 0, 0])
+        p.stepSimulation()
+        for r in (0, 1):
+            pos[r] = p.getBasePositionAndOrientation(bodies[r])[0][:2]
+        unvisited[[c for c in cand_all
+                   if min(np.linalg.norm(pts[c] - pos[0]), np.linalg.norm(pts[c] - pos[1])) < radius]] = False
+        t += dt
+        if realtime:
+            time.sleep(max(0.0, dt - (time.time() - tick_start)))
+    return {"makespan": t, "plan_used": switch_t is not None, "stall": stall, "switch_t": switch_t}

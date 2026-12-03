@@ -103,3 +103,31 @@ def collect(ledger, service):
         out[j["job_id"]] = (counts, tm)
     ledger.save()
     return out
+
+
+class IBMLiveBackend:
+    """QuantumBackend-compatible wrapper that makes a blocking call to a real IBM device and waits for the
+    result (one SamplerV2 job per run). Used by the live closed-loop study (experiments/run_live.py); every
+    job goes through the budget ledger. timing holds the measured queue, execution and round-trip seconds."""
+
+    def __init__(self, ledger, service, backend, tag_prefix="live"):
+        self.ledger, self.service, self.backend, self.tag_prefix = ledger, service, backend, tag_prefix
+        self.name = f"ibm:{backend.name}"
+        self._n = 0
+
+    def run(self, circuit, shots=128, seed=None):
+        from .backend import RunResult
+        self._n += 1
+        t0 = time.time()
+        jid = submit(self.ledger, self.backend, circuit, shots, f"{self.tag_prefix}-{self._n}")
+        job = self.service.job(jid)
+        res = job.result()
+        wall = time.time() - t0
+        counts = res[0].data.c.get_counts()
+        tm = parse_metrics(job.metrics())
+        for j in self.ledger.jobs:
+            if j["job_id"] == jid:
+                j.update(status="DONE", **tm)
+        self.ledger.save()
+        return RunResult(counts=counts, shots=shots, backend=self.name,
+                         timing=dict(wall_s=wall, **{k: v for k, v in tm.items() if v is not None}))
