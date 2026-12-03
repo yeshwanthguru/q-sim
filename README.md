@@ -5,7 +5,7 @@ control loop once hardware noise and call latency are counted?**
 
 A PyBullet control loop calls a swappable quantum backend (ideal simulator, noise-scaled simulator, latency
 injector) through one interface. The study uses QAOA for two-robot waypoint assignment and compares it with
-classical baselines. Results so far are negative or conditional; see `paper/draft.md` (work in progress).
+classical baselines. Results so far are negative or conditional; see `paper/arxiv/main.tex` (compiled `main.pdf`).
 
 ## Layout
 
@@ -14,7 +14,7 @@ classical baselines. Results so far are negative or conditional; see `paper/draf
 - `results/` – CSV outputs and logs from the runs
 - `figures/` – paper figures generated from `results/`
 - `tests/` – unit tests
-- `paper/draft.md` – paper draft with open TODOs
+- `paper/arxiv/` – the paper (LaTeX source and compiled PDF); `paper/arxiv_submission/` is the arXiv upload copy; `paper/draft.md` is a superseded earlier Markdown draft
 
 ## Setup
 

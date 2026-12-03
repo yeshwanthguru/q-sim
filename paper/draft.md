@@ -594,8 +594,7 @@ PyBullet. Exact versions are pinned in `requirements.txt`. Hardware runs need an
    possible.
 3. Optional: stronger tuning than the 60-evaluation refinement in 5.4; mitigation on a non-depolarising noise
    model or on hardware.
-4. Regenerate the figures with the new studies (5.6 multi-device, 5.7 threshold, 5.8 mitigation); put the
-   figures into the venue template.
+4. Put the figures (already regenerated, `figures/fig1`-`fig7`) into the venue template.
 5. Post to arXiv and submit to a workshop.
 
 Done: noise sweep with CIs and Holm correction, shot-budget sweep at n = 10, 12 and 14, classical re-rank
