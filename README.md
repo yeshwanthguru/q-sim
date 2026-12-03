@@ -41,6 +41,7 @@ python experiments/classical_rerank.py 40 14 results/classical_rerank14.csv
 python experiments/noise_aware_tuning.py 20 12 1.0 60
 python experiments/stream_study.py 20 8 10 results/stream.csv
 python experiments/device_noise.py 20 10,12,14 results/device_noise.csv
+python experiments/lookahead_study.py 12 16 10 results/lookahead.csv
 python experiments/holm_corrections.py
 python experiments/make_figures.py
 ```

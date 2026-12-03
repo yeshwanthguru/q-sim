@@ -279,8 +279,8 @@ max(0, L - duration of batch k) delays it. Ratio = total time / greedy-only tota
 Findings: with one batch of lookahead, latency up to about 1 s is almost completely hidden and QAOA
 (surrogate pick) is significantly better than greedy, which the single-task study could not show. The benefit
 disappears once latency approaches or exceeds one batch duration (5 s: not significant; 10 s or more: none),
-because a one-batch lookahead cannot hide more than one batch of delay; hiding a 60 s queue would need a
-lookahead of about 17 batches. Blocking calls become harmful above about 5 s, and the penalty grows linearly
+because a one-batch lookahead cannot hide more than one batch of delay (deeper lookahead is studied in 5.7).
+Blocking calls become harmful above about 5 s, and the penalty grows linearly
 with latency. Blocking at 0.1 s to 1 s looks beneficial here only because the latency is paid once, for the
 first batch, and hidden afterwards. Classical search remains better than QAOA at every latency.
 Limitation: robots restart from the corner positions for each batch.
@@ -311,10 +311,52 @@ the generic x1 model was significant. The generic noise model is therefore, if a
 conclusion that QAOA's advantage over even random sampling is fragile under realistic noise holds.
 Limitations: one device snapshot, no pulse-level or error-mitigated runs.
 
+### 5.7 Lookahead depth and QPU queue model (RQ2)
+
+The stream study (5.5) used one batch of lookahead. We varied the lookahead depth D in {1, 2, 4, 8, 16}
+batches and the latency in {5, 10, 30, 60} s, under two QPU service models (`experiments/lookahead_study.py`,
+`results/lookahead.csv`; 12 streams of 16 batches, n = 10, 50 Hz, batch duration about 3.5 s, Holm over 80
+comparisons against greedy-only). In the *parallel* model every plan request takes L regardless of other
+requests; in the *serial* model the QPU serves one request at a time (ready_k = max(request_k, ready_{k-1}) + L).
+Plan k is requested when batch k - D starts. Median ratio to greedy-only (lower is better; * = significantly
+better, ! = significantly worse after Holm):
+
+| Parallel queue, async | D = 1 | D = 2 | D = 4 | D = 8 | D = 16 |
+|---|---|---|---|---|---|
+| L = 5 s | 0.998 | 0.928* | 0.928* | 0.928* | 0.928* |
+| L = 10 s | 1.000 | 1.000 | 0.932* | 0.932* | 0.932* |
+| L = 30 s | 1.000 | 1.000 | 1.000 | 1.000 | 0.965 |
+| L = 60 s | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+| Parallel queue, sync | D = 1 | D = 2 | D = 4 | D = 8 | D = 16 |
+|---|---|---|---|---|---|
+| L = 5 s | 1.323! | 1.017 | 1.013 | 1.013 | 1.013 |
+| L = 10 s | 2.126! | 1.539! | 1.111 | 1.111 | 1.111 |
+| L = 30 s | 5.314! | 3.938! | 2.634! | 1.667! | 1.509! |
+| L = 60 s | 10.095! | 7.533! | 5.029! | 2.866! | 2.113! |
+
+Serial queue: asynchronous planning gives ratio 1.000 (the plan is never ready in time) for every L and D, and
+synchronous planning is significantly worse and independent of D (1.648, 3.246, 9.622, 19.184 for L = 5, 10, 30,
+60 s).
+
+Findings: (1) With a parallel queue, the lookahead needed to benefit is about ceil(L / batch duration)
+batches: 2 batches for 5 s, 4 for 10 s (3 was not tested). (2) The stream must also be longer than L: at
+L = 30 s a 16-batch stream (about 56 s) gains only 3.5% (not significant), and at 60 s nothing. (3) The achievable
+gain is modest (about 7%) because the first batches still run on the fallback. (4) Deep lookahead reduces but
+cannot remove the cost of blocking calls: at L = 60 s, D = 16, sync is still 2.1x slower than greedy.
+(5) Under a serial queue, lookahead is useless whenever L exceeds the batch duration, because plan k is ready
+at about (k + 1) L, later than batch k starts (about 3.5 k): the queue's service rate, not the lookahead, is the
+bottleneck. This implies a throughput condition L <= batch duration for serial queues; we only tested
+L >= 5 s, so the threshold itself is inferred, not measured. The parallel model is optimistic for shared cloud
+QPUs, which are described as FIFO queues in the literature we found (Section 2, unverified).
+
+![Lookahead depth and queue model](../figures/fig5_lookahead.png)
+
 ### Figures
 
 `figures/fig1_architecture.png` (framework), `figures/fig2_ar_vs_noise.png` (Section 5.1),
-`figures/fig3_latency_vs_ratio.png` (Sections 5.2 and 5.5), `figures/fig4_planner_quality.png` (Section 5.3).
+`figures/fig3_latency_vs_ratio.png` (Sections 5.2 and 5.5), `figures/fig4_planner_quality.png` (Section 5.3),
+`figures/fig5_lookahead.png` (Section 5.7).
 
 ## 6. Discussion and Limitations
 
@@ -322,8 +364,9 @@ Limitations: one device snapshot, no pulse-level or error-mitigated runs.
 - Scale: 6 to 14 qubits (at n = 10 the state space has 1024 elements and can be enumerated).
 - The main noise model is generic; one device calibration snapshot (5.6) was also tested. Angles are tuned noise-free; a limited noise-aware
   refinement (60 evaluations) made no difference, but stronger tuning or error mitigation was not tested.
-- Two scenarios (2 robots; a single 3.5 s task and an 8-batch stream with one-batch lookahead); latencies are
-  assumed values, not measurements. Holm correction was applied in all studies; the shot sweep covers n = 12 only.
+- Two scenarios (2 robots; a single 3.5 s task and streams of 8 and 16 batches with 1 to 16 batches of lookahead);
+  latencies and the parallel/serial queue models are assumptions, not measurements, and the serial-queue
+  threshold was not tested below L = 5 s. Holm correction was applied in all studies; the shot sweep covers n = 12 only.
 - The surrogate quality limits QAOA; non-Ising costs may need deeper encodings.
 - No real quantum hardware was used. Results with a calibration-snapshot device model (5.6) approximate but
   do not replace real-device behaviour, queue times or drift.
@@ -331,7 +374,9 @@ Limitations: one device snapshot, no pulse-level or error-mitigated runs.
 ## 7. Conclusion
 
 A quantum planner can be integrated safely only asynchronously with a fallback, and only helps when its
-latency is hidden behind earlier work (here, below about one task duration, with one-batch lookahead). Blocking
+latency is hidden behind earlier work: with a parallel QPU queue the lookahead must span about L divided by the
+task duration, the stream must outlast L, and with a serial queue no lookahead helps once L exceeds the task
+duration. Blocking
 calls are harmful beyond about 1 s on a single task and beyond about 5 s with lookahead. The solution-quality
 benefit is small and matched or beaten by simple classical samplers and local search, and it shrinks with
 problem size as noise grows. The framework makes these trade-offs measurable for other simulators and backends.
