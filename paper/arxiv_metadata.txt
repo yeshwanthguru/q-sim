@@ -14,12 +14,12 @@ Primary category: cs.RO (Robotics)
 Cross-list:       quant-ph (Quantum Physics)
 
 Comments:
-15 pages, 8 figures, 14 tables. Code and data: https://github.com/yeshwanthguru/q-sim (tag v0.5)
+16 pages, 9 figures, 14 tables. Code and data: https://github.com/yeshwanthguru/q-sim (tag v0.5)
 
 License: choose at upload (arXiv non-exclusive licence is the default; CC BY 4.0 if you want reuse).
 
 Files to upload:
-paper/arxiv_submission.zip   (main.tex + 8 PNG figures; compiles with pdflatex, two passes)
+paper/arxiv_submission.zip   (main.tex + 9 PNG figures; compiles with pdflatex, two passes)
 Do NOT include main.pdf; arXiv builds it from the source.
 
 Before uploading (your decisions):

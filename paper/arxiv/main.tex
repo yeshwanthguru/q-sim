@@ -601,6 +601,13 @@ best-of-128 minus random, mean & $+0.036$ & $+0.031$ & $+0.024$ & $+0.030$ (11 o
 \end{tabularx}
 \caption{Real-hardware validation on \texttt{ibm\_fez}: 15 jobs, 128 shots each; routing size, timings, and sample quality against the Sherbrooke model and random sampling.}
 \end{table}
+Figure~\ref{fig:simhw} compares the two circuit by circuit: mean-sample AR agrees closely (mean difference $-0.003$, Pearson $r=0.87$), whereas best-of-128 AR, which depends on a single extreme sample out of 128, scatters more ($r=0.63$) and is on average $0.016$ higher on hardware.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{fig8_sim_vs_hardware.png}
+\caption{Simulation versus hardware on the same 15 circuits (5 instances at each $n=10,12,14$): offline Sherbrooke
+device model against \texttt{ibm\_fez}. Left: mean-sample AR; right: best-of-128 AR. Dashed line: equal values.}\label{fig:simhw}
+\end{figure}
 Three observations. (1)~\emph{Latency.} A single 128-shot job took a median 10~s end to end, between 5~s and 28~s,
 longer than our 3.5~s tasks and above the blocking threshold of about 1~s found earlier. Charged QPU time was 2~s per
 job, so almost all of the round trip is overhead, not circuit execution. Queue waits were short here (median 1.4~s,
