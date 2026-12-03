@@ -57,7 +57,11 @@ provides. qRobot is a hybrid CPU/QPU proof of concept for mobile-robot order pic
 warehouses, with no classical baseline ([arXiv 2105.04865](https://arxiv.org/abs/2105.04865)). A 2026 preprint
 applies QAOA with decomposition to natural-language-guided multi-drone assignment
 ([arXiv 2606.14252](https://arxiv.org/pdf/2606.14252); only the title and metadata were read, **[TODO: read
-body]**). These address offline or batch planning rather than closed-loop timing.
+body]**). A 2026 Springer chapter benchmarks QAOA for capacity-constrained multi-robot task allocation on a
+16-qubit instance derived from a Solomon VRPTW instance
+([DOI 10.1007/978-3-032-42348-1_2](https://doi.org/10.1007/978-3-032-42348-1_2); title and search snippet only,
+the full text is behind a login **[TODO: obtain and read; check overlap with our QAOA task]**). These address
+offline or batch planning rather than closed-loop timing.
 
 **Quantum latency in control loops.** A study of simulated variational quantum policies for cart-pole control
 reports about 3 s per quantum step on a cloud QPU (over 3.7 s per action) and concludes cloud hardware is
@@ -77,7 +81,14 @@ with Qiskit fake backends patched to keep their own queues
 ([arXiv 2408.04312](https://arxiv.org/abs/2408.04312)). HybridQC is a hardware-grounded simulator whose target
 is physical QPU occupancy, with a host-to-QPU link model and an optional cloud queue/orchestration proxy
 ([arXiv 2607.13352](https://arxiv.org/html/2607.13352)). None of the three couples its model to a robot, plant
-or control-loop simulator (checked in the text read).
+or control-loop simulator (checked in the text read). Closest in spirit to our asynchronous and lookahead
+designs, EFaaS (arXiv preprint, 2026) proposes a non-blocking dispatch handle for hybrid variational loops so
+that result-independent classical work (for example transpiling the next circuit) overlaps the QPU call; it
+explicitly does not speculate on the optimiser step, which depends on the pending measurement
+([arXiv 2605.27540](https://arxiv.org/abs/2605.27540)). Per summary of the parts not read verbatim, it is
+evaluated in a discrete-event simulation with assumed lognormal queue times and involves no robotics or
+real-time deadlines. Our setting differs: the overlapped work is the robot's own execution of earlier tasks,
+and the quantity measured is task completion time under blocking, asynchronous and lookahead integration.
 
 **Design guidance.** A web chapter on quantum computing for robotics (not peer reviewed, no cited
 measurements) recommends applying quantum computation to selected optimisation windows when enough time is
