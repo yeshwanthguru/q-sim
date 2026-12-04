@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.2)  4 DEC 2026 20:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.2)  4 DEC 2026 22:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -544,20 +544,20 @@ om-put-ing for robotics [[]]
  []
 
 [4]
-<../arxiv_submission/fig1_architecture.png, id=180, 469.2732pt x 192.2382pt>
+<../arxiv_submission/fig1_architecture.png, id=184, 469.2732pt x 192.2382pt>
 File: ../arxiv_submission/fig1_architecture.png Graphic file (type png)
 <use ../arxiv_submission/fig1_architecture.png>
 Package pdftex.def Info: ../arxiv_submission/fig1_architecture.png  used on inp
 ut line 128.
 (pdftex.def)             Requested size: 370.49881pt x 151.78143pt.
  [5 <../arxiv_submission/fig1_architecture.png>]
-<../arxiv_submission/fig_frames.png, id=189, 896.148pt x 196.5744pt>
+<../arxiv_submission/fig_frames.png, id=193, 896.148pt x 196.5744pt>
 File: ../arxiv_submission/fig_frames.png Graphic file (type png)
 <use ../arxiv_submission/fig_frames.png>
 Package pdftex.def Info: ../arxiv_submission/fig_frames.png  used on input line
  153.
 (pdftex.def)             Requested size: 390.0pt x 85.54816pt.
-<../arxiv_submission/fig2_ar_vs_noise.png, id=190, 650.43pt x 245.718pt>
+<../arxiv_submission/fig2_ar_vs_noise.png, id=194, 650.43pt x 245.718pt>
 File: ../arxiv_submission/fig2_ar_vs_noise.png Graphic file (type png)
 <use ../arxiv_submission/fig2_ar_vs_noise.png>
 Package pdftex.def Info: ../arxiv_submission/fig2_ar_vs_noise.png  used on inpu
@@ -577,7 +577,7 @@ Underfull \hbox (badness 1874) in paragraph at lines 313--313
 []|\T1/lmr/m/n/10.95 Boltzmann sam-pler matched
  []
 
-<../arxiv_submission/fig4_planner_quality.png, id=216, 794.97pt x 245.718pt>
+<../arxiv_submission/fig4_planner_quality.png, id=220, 794.97pt x 245.718pt>
 File: ../arxiv_submission/fig4_planner_quality.png Graphic file (type png)
 <use ../arxiv_submission/fig4_planner_quality.png>
 Package pdftex.def Info: ../arxiv_submission/fig4_planner_quality.png  used on 
@@ -588,7 +588,7 @@ Overfull \hbox (69.95345pt too wide) in paragraph at lines 365--382
  [][] 
  []
 
-<../arxiv_submission/fig3_latency_vs_ratio.png, id=237, 686.565pt x 260.172pt>
+<../arxiv_submission/fig3_latency_vs_ratio.png, id=241, 686.565pt x 260.172pt>
 File: ../arxiv_submission/fig3_latency_vs_ratio.png Graphic file (type png)
 <use ../arxiv_submission/fig3_latency_vs_ratio.png>
 Package pdftex.def Info: ../arxiv_submission/fig3_latency_vs_ratio.png  used on
@@ -599,20 +599,20 @@ Overfull \hbox (46.12526pt too wide) in paragraph at lines 495--516
  [][] 
  []
 
-<../arxiv_submission/fig5_lookahead.png, id=257, 939.51pt x 238.491pt>
+<../arxiv_submission/fig5_lookahead.png, id=261, 939.51pt x 238.491pt>
 File: ../arxiv_submission/fig5_lookahead.png Graphic file (type png)
 <use ../arxiv_submission/fig5_lookahead.png>
 Package pdftex.def Info: ../arxiv_submission/fig5_lookahead.png  used on input 
 line 526.
 (pdftex.def)             Requested size: 390.0pt x 98.99738pt.
-<../arxiv_submission/fig6_queue_threshold.png, id=258, 375.804pt x 252.945pt>
+<../arxiv_submission/fig6_queue_threshold.png, id=262, 375.804pt x 252.945pt>
 File: ../arxiv_submission/fig6_queue_threshold.png Graphic file (type png)
 <use ../arxiv_submission/fig6_queue_threshold.png>
 Package pdftex.def Info: ../arxiv_submission/fig6_queue_threshold.png  used on 
 input line 530.
 (pdftex.def)             Requested size: 272.99881pt x 183.75674pt.
 [15] [16]
-<../arxiv_submission/fig7_devices_mitigation.png, id=271, 722.7pt x 252.945pt>
+<../arxiv_submission/fig7_devices_mitigation.png, id=275, 722.7pt x 252.945pt>
 File: ../arxiv_submission/fig7_devices_mitigation.png Graphic file (type png)
 <use ../arxiv_submission/fig7_devices_mitigation.png>
 Package pdftex.def Info: ../arxiv_submission/fig7_devices_mitigation.png  used 
@@ -842,7 +842,7 @@ Overfull \hbox (5.86142pt too wide) in paragraph at lines 593--593
 
 LaTeX Warning: Float too large for page by 122.24747pt on input line 595.
 
-<../arxiv_submission/fig8_sim_vs_hardware.png, id=281, 564.06735pt x 252.945pt>
+<../arxiv_submission/fig8_sim_vs_hardware.png, id=285, 564.06735pt x 252.945pt>
 
 File: ../arxiv_submission/fig8_sim_vs_hardware.png Graphic file (type png)
 <use ../arxiv_submission/fig8_sim_vs_hardware.png>
@@ -855,14 +855,14 @@ Overfull \hbox (46.54253pt too wide) in paragraph at lines 638--649
  [][] 
  []
 
-<../arxiv_submission/fig10_live.png, id=299, 368.577pt x 252.2223pt>
+<../arxiv_submission/fig10_live.png, id=303, 368.577pt x 252.2223pt>
 File: ../arxiv_submission/fig10_live.png Graphic file (type png)
 <use ../arxiv_submission/fig10_live.png>
 Package pdftex.def Info: ../arxiv_submission/fig10_live.png  used on input line
  653.
 (pdftex.def)             Requested size: 292.5pt x 200.16554pt.
 [20 <../arxiv_submission/fig10_live.png>]
-<../arxiv_submission/fig9_bloch.png, id=307, 717.27975pt x 324.4923pt>
+<../arxiv_submission/fig9_bloch.png, id=311, 717.27975pt x 324.4923pt>
 File: ../arxiv_submission/fig9_bloch.png Graphic file (type png)
 <use ../arxiv_submission/fig9_bloch.png>
 Package pdftex.def Info: ../arxiv_submission/fig9_bloch.png  used on input line
@@ -879,73 +879,72 @@ Overfull \hbox (76.44121pt too wide) in paragraph at lines 723--734
  []
 
 [22] [23] [24] [25] [26]
-<../arxiv_submission/fig12_analytic_model.png, id=346, 650.43pt x 245.718pt>
+<../arxiv_submission/fig12_analytic_model.png, id=350, 650.43pt x 245.718pt>
 File: ../arxiv_submission/fig12_analytic_model.png Graphic file (type png)
 <use ../arxiv_submission/fig12_analytic_model.png>
 Package pdftex.def Info: ../arxiv_submission/fig12_analytic_model.png  used on 
-input line 932.
+input line 941.
 (pdftex.def)             Requested size: 390.0pt x 147.3382pt.
  [27{C:/Users/yeshw/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.
-enc} <../arxiv_submission/fig12_analytic_model.png>]
-<../arxiv_submission/fig11_decision_rule.png, id=361, 650.43pt x 404.712pt>
+enc}] [28 <../arxiv_submission/fig12_analytic_model.png>]
+<../arxiv_submission/fig11_decision_rule.png, id=371, 650.43pt x 404.712pt>
 File: ../arxiv_submission/fig11_decision_rule.png Graphic file (type png)
 <use ../arxiv_submission/fig11_decision_rule.png>
 Package pdftex.def Info: ../arxiv_submission/fig11_decision_rule.png  used on i
-nput line 962.
+nput line 972.
 (pdftex.def)             Requested size: 331.50238pt x 206.2707pt.
-
-[28 <../arxiv_submission/fig11_decision_rule.png>] [29]
-Overfull \hbox (0.92125pt too wide) in paragraph at lines 1001--1006
+ [29 <../arxiv_submission/fig11_decision_rule.png>] [30]
+Overfull \hbox (0.92125pt too wide) in paragraph at lines 1011--1016
 \T1/lmr/m/n/12 on Zen-odo: []$\T1/lmtt/m/n/12 https : / / doi . org / 10 . 5281
  / zenodo . 24807474$[]\T1/lmr/m/n/12 ). The com-mands
  []
 
 
-Overfull \hbox (22.09564pt too wide) in paragraph at lines 1001--1006
+Overfull \hbox (22.09564pt too wide) in paragraph at lines 1011--1016
 \T1/lmr/m/n/12 Qiskit Aer 0.18.4, Py-Bul-let 3.2.7; ex-act ver-sions are pinned
  in \T1/lmtt/m/n/12 requirements.txt\T1/lmr/m/n/12 .
  []
 
 
-Overfull \hbox (6.86815pt too wide) in paragraph at lines 1001--1006
+Overfull \hbox (6.86815pt too wide) in paragraph at lines 1011--1016
 \T1/lmr/m/n/12 ment; the raw job logs are \T1/lmtt/m/n/12 results/hw_ledger.jso
 n\T1/lmr/m/n/12 , \T1/lmtt/m/n/12 results/live_ibm.log
  []
 
-[30]
-Underfull \hbox (badness 1132) in paragraph at lines 1015--1016
+
+Underfull \hbox (badness 1132) in paragraph at lines 1025--1026
 \T1/lmr/m/n/10.95 for scal-able QAOA in natural-language-guided multi-drone as-
 sign-ment,
  []
 
-
-Underfull \hbox (badness 1845) in paragraph at lines 1022--1023
+[31]
+Underfull \hbox (badness 1845) in paragraph at lines 1032--1033
 \T1/lmr/m/n/10.95 ing for robotics [EN], DEV Com-mu-nity (posted 19 Nov, edited
  26
  []
 
 
-Overfull \hbox (38.85577pt too wide) in paragraph at lines 1022--1023
+Overfull \hbox (38.85577pt too wide) in paragraph at lines 1032--1033
 \T1/lmtt/m/n/10.95 future-[]ai-[]native-[]robotics-[]ch11-[]quantum-[]computing
 -[]for-[]robotics-[]en-[]5c6a$[]\T1/lmr/m/n/10.95 ,
  []
 
-[31] [32] [33] [34] [35] [36] (main_ras.aux)
+[32] [33] [34] [35] [36] [37] (main_ras.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `main_ras.out' has not changed.
-(rerunfilecheck)             Checksum: 2C93854FC209D3DD727C5D821536EF74;5085.
+(rerunfilecheck)             Checksum: EA46F914F4DB52CC3E397316BB6F9539;5225.
  ) 
 Here is how much of TeX's memory you used:
- 11472 strings out of 467871
- 178000 string characters out of 5418376
- 602134 words of memory out of 5000000
- 40044 multiletter control sequences out of 15000+600000
+ 11476 strings out of 467871
+ 178050 string characters out of 5418376
+ 603182 words of memory out of 5000000
+ 40046 multiletter control sequences out of 15000+600000
  702898 words of font info for 95 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,79p,1560b,633s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1560b,639s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/yeshw/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
 b><C:/Users/yeshw/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pf
 b><C:/Users/yeshw/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pf
@@ -967,9 +966,9 @@ s/yeshw/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users
 /yeshw/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users
 /yeshw/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10
 .pfb>
-Output written on main_ras.pdf (36 pages, 1484110 bytes).
+Output written on main_ras.pdf (37 pages, 1488536 bytes).
 PDF statistics:
- 557 PDF objects out of 1000 (max. 8388607)
- 122 named destinations out of 1000 (max. 500000)
- 274 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 568 PDF objects out of 1000 (max. 8388607)
+ 124 named destinations out of 1000 (max. 500000)
+ 282 words of extra memory for PDF output out of 10000 (max. 10000000)
 
