@@ -2,7 +2,7 @@ arXiv submission metadata (copy into the arXiv form)
 =====================================================
 
 Title:
-When Does a Quantum Planner Pay Off in a Robot Control Loop? A Latency- and Noise-Aware Simulation Study with a Small Hardware Validation
+Quantum Robotics in the Control Loop: When Does a Quantum Planner Pay Off? A Latency- and Noise-Aware Study with Hardware Validation
 
 Authors:
 Yeshwanth Guru (Amrita Vishwa Vidyapeetham; g_yeshwanth@ch.students.amrita.edu)
