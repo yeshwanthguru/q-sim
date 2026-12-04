@@ -14,7 +14,7 @@ Primary category: cs.RO (Robotics)
 Cross-list:       quant-ph (Quantum Physics)
 
 Comments:
-24 pages, 13 figures, 25 tables. Code and data: https://github.com/yeshwanthguru/q-sim (doi:10.5281/zenodo.24807474)
+24 pages, 13 figures, 23 tables. Code and data: https://github.com/yeshwanthguru/q-sim (doi:10.5281/zenodo.24807474)
 
 License: choose at upload (arXiv non-exclusive licence is the default; CC BY 4.0 if you want reuse).
 
