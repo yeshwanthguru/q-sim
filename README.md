@@ -63,6 +63,8 @@ virtual environment from `requirements.txt`, then runs `pytest -q tests` and `ba
 pass/fail per step (a few minutes). The full `run_all.sh` takes hours; `scale_study.py` benefits from a GPU Aer
 build (`AER_DEVICE=GPU`).
 
+`pytest -q tests` also works from the repository root (a `conftest.py` makes `quantum_poc` importable).
+
 ## Citing
 
 If you use this code or data, please cite it using `CITATION.cff` (GitHub's "Cite this repository" button reads it).
