@@ -8,7 +8,8 @@ authors:
     affiliation: Amrita Vishwa Vidyapeetham
 repository-code: "https://github.com/yeshwanthguru/q-sim"
 license: Apache-2.0
-version: v0.11
+version: v0.11.1
+doi: 10.5281/zenodo.24807474
 date-released: 2026-12-04
 keywords:
   - quantum computing

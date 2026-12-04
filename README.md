@@ -67,6 +67,8 @@ build (`AER_DEVICE=GPU`).
 
 ## Citing
 
+Archived on Zenodo: [10.5281/zenodo.24807474](https://doi.org/10.5281/zenodo.24807474) (concept DOI, always the latest version).
+
 If you use this code or data, please cite it using `CITATION.cff` (GitHub's "Cite this repository" button reads it).
 
 ## Real hardware (small validation)
