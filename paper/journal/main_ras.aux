@@ -1,0 +1,128 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\emailauthor{TODO@example.com}{Yeshwanth Guru\corref {cor1}}
+\Newlabel{cor1}{1}
+\Newlabel{a}{a}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{schuetz}
+\citation{ohzeki}
+\citation{qrobot}
+\citation{bang}
+\citation{gupta}
+\citation{leib,smier}
+\citation{efe}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{2}{Related Work}{section.2}{}}
+\citation{vqcpole}
+\citation{iqm}
+\citation{qurator}
+\citation{qonductor}
+\citation{hybridqc}
+\citation{efaas}
+\citation{devto}
+\citation{arch}
+\citation{hpc}
+\citation{quark}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Framework}{4}{section.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Framework architecture.}}{5}{figure.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Problems and Methods}{5}{section.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Frames from one episode of the PyBullet control loop ($n=10$, 50~Hz, asynchronous mode, plan latency 1~s). Grey discs are unvisited waypoints and light discs visited ones; the blue and orange robots start at opposite corners. Dotted trails are driven on the greedy fallback, solid trails after the QAOA plan (with true-cost re-ranking) is applied at $t\approx 1.0$~s. The instance is the one with the median makespan ratio among the first 12 instances of the latency study (seed 788; ratio 0.74).}}{6}{figure.2}\protected@file@percent }
+\newlabel{fig:frames}{{2}{6}{Frames from one episode of the PyBullet control loop ($n=10$, 50~Hz, asynchronous mode, plan latency 1~s). Grey discs are unvisited waypoints and light discs visited ones; the blue and orange robots start at opposite corners. Dotted trails are driven on the greedy fallback, solid trails after the QAOA plan (with true-cost re-ranking) is applied at $t\approx 1.0$~s. The instance is the one with the median makespan ratio among the first 12 instances of the latency study (seed 788; ratio 0.74)}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{6}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Noise and size (RQ1)}{6}{subsection.5.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Approximation ratio (AR) versus noise scale; medians with 95\% bootstrap CIs; dotted lines show random sampling.}}{7}{figure.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Noise sweep at $n=14$, $p=2$ (30 instances): AR of the mean sample and of the best of 128 shots, medians with 95\% bootstrap CIs.}}{7}{table.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Shot-budget sweep at $n=12$, $p=2$ (20 instances): median best-of-shots AR and the noise-$\times 1$ advantage over random sampling (Holm $p$).}}{8}{table.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Shot-budget sweeps at $n=10$ and $n=14$ (20 instances each): random versus noisy QAOA and the difference with Holm $p$.}}{8}{table.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Latency and integration mode (RQ2)}{8}{subsection.5.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Single-task latency study ($n=10$, 40 instances, 50~Hz, objective B): makespan ratio to greedy-only.}}{9}{table.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Fairness variants}{9}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:fair}{{5.3}{9}{Fairness variants}{subsection.5.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Planner quality at $n=10$, 40 instances: true cost relative to optimum (medians) and 50~Hz loop ratio.}}{10}{table.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Classical proposers with true-cost re-ranking versus QAOA: mean cost ratio to optimum and probability of hitting the optimum (in brackets).}}{10}{table.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Planner quality: true cost over optimum (mean, 95\% CI).}}{11}{figure.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Noise-aware angle tuning}{11}{subsection.5.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Noise-aware angle tuning: ideal-tuned versus noise-tuned angles (20 instances per size, paired Wilcoxon).}}{11}{table.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Long-task stream with lookahead (RQ2)}{11}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:stream}{{5.5}{11}{Long-task stream with lookahead (RQ2)}{subsection.5.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Stream of 8 batches with one batch of lookahead (20 streams, 50~Hz): total time ratio to greedy-only and Holm verdict.}}{12}{table.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Calibration-snapshot device models (RQ3)}{12}{subsection.5.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Makespan ratio versus planner latency, single task (left) and stream with lookahead (right).}}{13}{figure.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Generic noise model versus the Sherbrooke device-model snapshot (medians, 20 instances).}}{13}{table.9}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Median best-of-128 AR on five offline device snapshots (20 instances, 128 shots).}}{14}{table.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Lookahead depth and QPU queue model (RQ2)}{14}{subsection.5.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Lookahead depth and queue model, parallel queue: median total-time ratio to greedy-only ($^*$ significantly better, $^!$ significantly worse after Holm over 80 tests).}}{15}{table.11}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Extended run (latencies 0.5 to 10~s, depths 1 to 4, Holm over 96 tests): parallel versus serial QPU queue; entries for $D=1/2/3/4$.}}{16}{table.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.8}Error mitigation (RQ1, RQ3)}{16}{subsection.5.8}\protected@file@percent }
+\newlabel{sec:mit}{{5.8}{16}{Error mitigation (RQ1, RQ3)}{subsection.5.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Error mitigation: mean AR of the expected energy for raw, readout-mitigated and ZNE estimates (20 instances, 8192 shots).}}{16}{table.13}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Total time over greedy-only by lookahead depth, latency, queue model and mode.}}{17}{figure.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Serial versus parallel queue near the batch duration (lookahead 4).}}{17}{figure.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Left: five device snapshots versus random sampling (median best-of-128 AR). Right: mean AR of the expected energy with readout mitigation and ZNE.}}{18}{figure.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.9}Real-hardware validation (RQ3)}{18}{subsection.5.9}\protected@file@percent }
+\newlabel{sec:hw}{{5.9}{18}{Real-hardware validation (RQ3)}{subsection.5.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Simulation versus hardware on the same 15 circuits (5 instances at each $n=10,12,14$): offline Sherbrooke device model against \texttt  {ibm\_fez}. Left: mean-sample AR; right: best-of-128 AR. Dashed line: equal values.}}{19}{figure.9}\protected@file@percent }
+\newlabel{fig:simhw}{{9}{19}{Simulation versus hardware on the same 15 circuits (5 instances at each $n=10,12,14$): offline Sherbrooke device model against \texttt {ibm\_fez}. Left: mean-sample AR; right: best-of-128 AR. Dashed line: equal values}{figure.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.10}Live closed loop on real hardware (RQ2, RQ3)}{20}{subsection.5.10}\protected@file@percent }
+\newlabel{sec:live}{{5.10}{20}{Live closed loop on real hardware (RQ2, RQ3)}{subsection.5.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Live closed loop: makespan relative to greedy-only against the measured latency of the call in the same episode, for async and sync mode (10 instances).}}{20}{figure.10}\protected@file@percent }
+\newlabel{fig:live}{{10}{20}{Live closed loop: makespan relative to greedy-only against the measured latency of the call in the same episode, for async and sync mode (10 instances)}{figure.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Bloch vectors of the 10 qubits after the QAOA circuit: exact statevector, ideal and noisy (noise $\times 1$) simulation (2048 shots per basis) and \texttt  {ibm\_marrakesh}. Left: 3D Bloch sphere; right: length of each qubit's Bloch vector.}}{21}{figure.11}\protected@file@percent }
+\newlabel{fig:bloch}{{11}{21}{Bloch vectors of the 10 qubits after the QAOA circuit: exact statevector, ideal and noisy (noise $\times 1$) simulation (2048 shots per basis) and \texttt {ibm\_marrakesh}. Left: 3D Bloch sphere; right: length of each qubit's Bloch vector}{figure.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.11}Single-qubit states on hardware}{21}{subsection.5.11}\protected@file@percent }
+\newlabel{sec:bloch}{{5.11}{21}{Single-qubit states on hardware}{subsection.5.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.12}Stronger classical baselines}{22}{subsection.5.12}\protected@file@percent }
+\newlabel{sec:strong}{{5.12}{22}{Stronger classical baselines}{subsection.5.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.13}Replay with the measured latency distribution}{23}{subsection.5.13}\protected@file@percent }
+\newlabel{sec:replay}{{5.13}{23}{Replay with the measured latency distribution}{subsection.5.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.14}Sensitivity of the thresholds}{24}{subsection.5.14}\protected@file@percent }
+\newlabel{sec:sens}{{5.14}{24}{Sensitivity of the thresholds}{subsection.5.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.15}Parallel queue: where lookahead stops helping}{24}{subsection.5.15}\protected@file@percent }
+\newlabel{sec:pq}{{5.15}{24}{Parallel queue: where lookahead stops helping}{subsection.5.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.16}Scaling to 16, 18 and 20 qubits}{25}{subsection.5.16}\protected@file@percent }
+\newlabel{sec:scale}{{5.16}{25}{Scaling to 16, 18 and 20 qubits}{subsection.5.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.17}Three robots}{25}{subsection.5.17}\protected@file@percent }
+\newlabel{sec:three}{{5.17}{25}{Three robots}{subsection.5.17}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.18}A scheduling model of the thresholds}{26}{subsection.5.18}\protected@file@percent }
+\newlabel{sec:model}{{5.18}{26}{A scheduling model of the thresholds}{subsection.5.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Scheduling model against simulation. Left: parallel queue, asynchronous mode, speed 0.5 (48 streams, median ratio; lines are the model with $\alpha =0.127$). Right: blocking call on a single task for the three robot speeds (lines are the model with $\alpha $ fitted per speed on $L\le 3$~s).}}{27}{figure.12}\protected@file@percent }
+\newlabel{fig:model}{{12}{27}{Scheduling model against simulation. Left: parallel queue, asynchronous mode, speed 0.5 (48 streams, median ratio; lines are the model with $\alpha =0.127$). Right: blocking call on a single task for the three robot speeds (lines are the model with $\alpha $ fitted per speed on $L\le 3$~s)}{figure.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.19}A decision rule}{28}{subsection.5.19}\protected@file@percent }
+\newlabel{sec:rule}{{5.19}{28}{A decision rule}{subsection.5.19}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Decision rule for calling a quantum planner in the control loop, summarising Sections~\ref {sec:sens}--\ref {sec:pq}.}}{28}{figure.13}\protected@file@percent }
+\newlabel{fig:rule}{{13}{28}{Decision rule for calling a quantum planner in the control loop, summarising Sections~\ref {sec:sens}--\ref {sec:pq}}{figure.13}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and Limitations}{28}{section.6}\protected@file@percent }
+\bibcite{schuetz}{{1}{}{{}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{30}{section.7}\protected@file@percent }
+\bibcite{ohzeki}{{2}{}{{}}{{}}}
+\bibcite{qrobot}{{3}{}{{}}{{}}}
+\bibcite{bang}{{4}{}{{}}{{}}}
+\bibcite{vqcpole}{{5}{}{{}}{{}}}
+\bibcite{iqm}{{6}{}{{}}{{}}}
+\bibcite{qurator}{{7}{}{{}}{{}}}
+\bibcite{qonductor}{{8}{}{{}}{{}}}
+\bibcite{hybridqc}{{9}{}{{}}{{}}}
+\bibcite{efaas}{{10}{}{{}}{{}}}
+\bibcite{devto}{{11}{}{{}}{{}}}
+\bibcite{arch}{{12}{}{{}}{{}}}
+\bibcite{hpc}{{13}{}{{}}{{}}}
+\bibcite{quark}{{14}{}{{}}{{}}}
+\bibcite{gupta}{{15}{}{{}}{{}}}
+\bibcite{leib}{{16}{}{{}}{{}}}
+\bibcite{smier}{{17}{}{{}}{{}}}
+\bibcite{efe}{{18}{}{{}}{{}}}
+\providecommand\NAT@force@numbers{}\NAT@force@numbers
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Real-hardware validation on \texttt  {ibm\_fez}: 15 jobs, 128 shots each; routing size, timings, and sample quality against the Sherbrooke model and random sampling.}}{33}{table.14}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Live closed loop on \texttt  {ibm\_marrakesh}, 10 instances. Measured call latency (submission to result, client side): median 8.9~s (7.9 to 12.1~s), of which queue 1.5~s (1.1 to 2.3), execution 4.5~s (3.8 to 7.0). The sync ratio differs from 1 with paired Wilcoxon $p=0.002$ (uncorrected, 10 pairs); async is exactly 1 in all pairs.}}{34}{table.15}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Annealing baselines against noisy QAOA with re-ranking (40 instances per size, seeds of Section~\ref {sec:fair}).}}{34}{table.16}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Tuned annealing baselines against noisy QAOA with re-ranking (same instances as the previous table).}}{34}{table.17}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Total time over greedy-only (median over stream$\times $draw rows) with constant and sampled latency; median greedy-only stream time 26.2~s.}}{34}{table.18}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {19}{\ignorespaces Threshold latencies at 50~Hz and $n=10$. $T$: batch duration. Blocking: first latency on the grid $\{0.1,0.3,1,3,10\}$~s at which the single-task blocking ratio to greedy-only exceeds 1.1. Serial async: latency interval, on the grid $\{0.5,1,2,3.5,5,10\}$~s, in which the serial-queue asynchronous stream ratio reaches 1.00.}}{35}{table.19}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {20}{\ignorespaces Parallel queue, asynchronous mode, robot speed 0.5 ($T=3.2$~s): median total time over greedy-only (48 streams). $*$: significantly below 1 after Holm correction over 135 cells.}}{35}{table.20}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {21}{\ignorespaces Scaling study (10 instances at $n=16$ and 18, 5 at $n=20$).}}{35}{table.21}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {22}{\ignorespaces Three-robot assignment: instances for which the best of 128 candidates is the true optimum.}}{35}{table.22}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {23}{\ignorespaces Three-robot study, noise scale and depth variants of QAOA with 128 shots. For comparison, random sampling finds the optimum in 9 and 3 instances and local search in 16 and 19 instances at $m=6$ and $m=7$.}}{36}{table.23}\protected@file@percent }
+\newlabel{tab:extras}{{23}{36}{Three-robot study, noise scale and depth variants of QAOA with 128 shots. For comparison, random sampling finds the optimum in 9 and 3 instances and local search in 16 and 19 instances at $m=6$ and $m=7$}{table.23}{}}
+\gdef \@abspage@last{36}

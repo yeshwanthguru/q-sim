@@ -9,7 +9,7 @@ authors:
     orcid: "https://orcid.org/0009-0007-6353-4033"
 repository-code: "https://github.com/yeshwanthguru/q-sim"
 license: Apache-2.0
-version: v0.11.1
+version: v0.12
 doi: 10.5281/zenodo.24807474
 date-released: 2026-12-04
 keywords:

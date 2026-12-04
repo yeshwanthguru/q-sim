@@ -65,6 +65,15 @@ build (`AER_DEVICE=GPU`).
 
 `pytest -q tests` also works from the repository root (a `conftest.py` makes `quantum_poc` importable).
 
+## Added in v0.12 (scheduling model, extras)
+
+```
+python experiments/analytic_model.py        # scheduling model vs the simulations (writes results/analytic_model_*.csv, fig12)
+python experiments/replay_bootstrap.py      # bootstrap intervals for the latency replay
+python experiments/exact_baseline.py 5 12,16,20,24,28,32,40 results/exact_baseline.csv 300   # exact MIP baseline
+python experiments/three_robot_extras.py 20 6,7 results/three_robot_extras.csv 128 6          # depth and noise variants
+```
+
 ## Citing
 
 Archived on Zenodo: [10.5281/zenodo.24807474](https://doi.org/10.5281/zenodo.24807474) (concept DOI, always the latest version).

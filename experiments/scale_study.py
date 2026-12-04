@@ -17,6 +17,9 @@ from scipy.stats import wilcoxon
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from quantum_poc import AerIdealBackend, AerNoisyBackend
 from quantum_poc.qaoa import make_instance, tune, qaoa_circuit, score_counts
+if os.environ.get("TUNE_DEVICE", "CPU").upper() == "GPU":      # GPU angle tuning (CuPy), same algorithm
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from gpu_tune import tune                                   # noqa: F811
 from quantum_poc.classical import random_sampling, local_search
 
 N_INST = int(sys.argv[1]) if len(sys.argv) > 1 else 10

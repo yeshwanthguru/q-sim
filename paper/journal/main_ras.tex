@@ -1,0 +1,1042 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{hyperref}
+\graphicspath{{../arxiv_submission/}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\journal{Robotics and Autonomous Systems}
+
+\begin{document}
+\begin{frontmatter}
+\title{Quantum robotics in the control loop: when does a quantum planner pay off? A latency- and noise-aware study with a small hardware validation}
+\author[a]{Yeshwanth Guru\corref{cor1}}
+\cortext[cor1]{Corresponding author}
+% TODO: put the e-mail address you can actually read in the next line (it is published with the article)
+\ead{TODO@example.com}
+\affiliation[a]{organization={Amrita Vishwa Vidyapeetham},
+            country={India}}  % TODO: add city (and department) before submitting
+\begin{abstract}
+Quantum optimisation is often proposed for robot task planning, but evaluations usually ignore two costs that a control loop pays: hardware noise and call latency. We present an open framework in which a PyBullet control loop calls a swappable quantum backend (ideal simulator, noisy simulator, calibration-snapshot device model, or an IBM Quantum device) through one interface, with a latency injector and an asynchronous planner with a greedy fallback, and use it to study QAOA for multi-robot waypoint assignment. QAOA's best-of-shots advantage over random sampling shrinks with noise and is significant in only 1 of 15 size-by-device comparisons. Blocking quantum calls slow the loop once latency exceeds roughly 15% of the task duration (about 0.2 to 1 s here). With lookahead, an asynchronous planner hides latency shorter than the lookahead window, but with a serial QPU queue no lookahead helps once the service time exceeds the task duration. A simple scheduling model reproduces these thresholds. Fifteen jobs on an IBM device had a median round trip of 10 s. In a live closed loop on ibm_marrakesh, the asynchronous planner never received its plan within the episode and the blocking planner was 3.5 times slower than greedy. Classical local search matches or beats noisy QAOA from 12 to 20 qubits, and tuned annealers do not change this. We condense the latency results into a decision rule. Apart from the hardware validation, all results are simulations, and we report them as negative or conditional. Code and data are released.
+\end{abstract}
+\begin{keyword}
+Quantum robotics \sep QAOA \sep Latency \sep Robot task planning \sep Cloud quantum computing
+\end{keyword}
+\end{frontmatter}
+\section{Introduction}
+Interest in quantum optimisation for robotics (task allocation, routing) is growing (Section~\ref{sec:related}).
+To our knowledge, and based on a limited literature search, the studies we found treat quantum planning offline, as a standalone solver, or
+study quantum policies in the inner control loop; we found no measured comparison of how a quantum \emph{planner}
+should be integrated into a robot control loop (blocking, asynchronous, lookahead). We ask:
+\begin{itemize}
+\item \textbf{RQ1} How do noise and circuit depth affect QAOA solution quality as problem size grows?
+\item \textbf{RQ2} What latency budget does a control loop impose, and how do blocking and asynchronous
+integration compare?
+\item \textbf{RQ3} Is the conclusion robust to a calibration-snapshot device model with routing, and does a small
+real-hardware validation agree with it?
+\end{itemize}
+Our contributions are (1)~an open simulation framework (backend interface, latency injector, asynchronous planner,
+PyBullet loop); (2)~a controlled study of noise and latency effects with classical baselines and fairness
+variants; and (3)~a measured account of when the quantum planner helps and when it does not.
+
+\section{Related Work}\label{sec:related}
+\emph{Scope of the literature search.} Each statement below was checked against the cited page by reading the
+abstract and as much body text as was retrievable (arXiv HTML or abstract pages). Where only part of a page was
+available, the text says so. A Research Square human-robot preprint and a 2026 survey could not be found
+or read and are not relied on; a search hit titled ``Towards real time multi-robot routing using quantum computing
+technologies'' could not be opened and is likewise not relied on. A web search aimed at ICRA, IROS, RA-L and IEEE Quantum Week papers returned
+nothing that measures planner latency inside a control loop, but IEEE Xplore and those proceedings were not
+searched directly, so the novelty claim above is limited to what we found.
+
+\textbf{Quantum planning for robots.} Schuetz et al.~\cite{schuetz} study robot trajectory planning with a classical
+biased random-key genetic algorithm and, as a standalone comparison, a QUBO solved with QBSolv on annealing hardware.
+According to the available text, the annealing route is about on par with a greedy baseline at much longer run times, does not scale
+beyond about 30 seams, and embedding overhead means industrial-scale instances would need far more qubits than
+available hardware provides. Ohzeki et al.~\cite{ohzeki} formulate collision-free control of automated guided vehicles as a QUBO and, per the
+abstract, assess it on an actual plant with a D-Wave 2000Q and a Fujitsu digital annealer; the annealer was useful as a
+fast solver only for a small number of vehicles, and the abstract reports no timing figures or comparison of how the
+solver call is integrated into the control loop. qRobot~\cite{qrobot} is a hybrid CPU/QPU proof of concept for mobile-robot order
+picking and batching in warehouses, with no classical baseline. A 2026 preprint~\cite{bang} applies CVaR-QAOA to
+multi-drone zone assignment, with an LLM front-end that turns natural-language instructions into constraints and a
+graph partitioner that splits the QUBO under a qubit budget. It runs on a noiseless Qiskit Aer statevector
+simulator, compares only against exhaustive search, reports 289 of 300 instances at the global optimum, and has no
+robot simulator, loop rate or queue-time model (read from the arXiv HTML version; the PDF text and the plotted
+runtime values were not readable). A 2026 Springer chapter~\cite{gupta} benchmarks QAOA for capacity-constrained
+multi-robot task allocation on a 16-qubit instance derived from a Solomon VRPTW instance; per its abstract, QAOA satisfied the constraints in all runs and at $p=2$ reached an
+approximation ratio of about 1.005 against about 1.016 for greedy and 1.007 for random, with time windows and
+routing not modelled. Robot scheduling on annealing hardware has been compared with classical solvers on solution
+quality and end-to-end runtime~\cite{leib,smier}, and a 2026 preprint~\cite{efe} reports the end-to-end latency of an
+Ising-hardware pipeline for multi-robot multi-target planning against classical solvers (only a short summary of it was available to us, so we do not quote its numbers). None of these studies how the planner call should be
+integrated into a control loop; they address offline or batch planning or measure latency without a closed loop.
+
+\textbf{Quantum latency in control loops.} A study of simulated variational quantum policies for cart-pole
+control~\cite{vqcpole} reports about 3~s per quantum step on a cloud QPU (over 3.7~s per action) and concludes
+cloud hardware is infeasible for closed-loop control, with a target below 15~ms. A separate 2026 study~\cite{iqm}
+runs a hybrid actor-critic cart-pole policy on a 5-qubit superconducting QPU and varies the shot count (128 to 1024);
+control frequency was studied in emulation rather than on hardware. Both concern quantum policies in
+the inner loop; we study a quantum \emph{planner} in the outer loop and compare integration modes.
+
+\textbf{Hybrid workflows and queue latency.} Qurator~\cite{qurator} reports that a circuit executing in about 3~s
+can wait minutes to a day in a queue and cuts queue time by 30 to 75\% at high load with queue-aware scheduling,
+evaluated on a simulator driven by four months of real queue data. Qonductor~\cite{qonductor} (SC~'25) is a cloud
+orchestrator evaluated with Qiskit fake backends patched to keep their own queues. HybridQC~\cite{hybridqc} is a
+hardware-grounded simulator whose target is physical QPU occupancy, with a host-to-QPU link model and an optional
+cloud queue proxy. None of the three couples its model to a robot, plant or control-loop simulator (checked in the
+text read). Closest in spirit to our asynchronous and lookahead designs, EFaaS~\cite{efaas} (arXiv preprint, 2026)
+proposes a non-blocking dispatch handle for hybrid variational loops so that result-independent classical work (for
+example transpiling the next circuit) overlaps the QPU call; it explicitly does not speculate on the optimiser step,
+which depends on the pending measurement. From the parts we could read, it is evaluated in a
+discrete-event simulation with assumed lognormal queue times and involves no robotics or real-time deadlines. Our
+setting differs: the overlapped work is the robot's own execution of earlier tasks, and the quantity measured is
+task completion time under blocking, asynchronous and lookahead integration.
+
+\textbf{Design guidance.} A web chapter on quantum computing for robotics~\cite{devto} (not peer reviewed, no cited
+measurements) recommends applying quantum computation to selected optimisation windows when enough time is
+available, keeping classical scheduling for urgent replanning when quantum latency exceeds deadlines, and setting
+deadlines that reject late quantum results with a fallback. Our experiments quantify this advice.
+
+\textbf{QAOA versus classical heuristics.} Benchmarks on related problems find classical methods matching or beating
+quantum or quantum-inspired ones: for layered software-architecture recovery, monolithic QAOA reaches the optimum in
+6.7\% of runs on the largest instance and is competitive with but does not outperform Tabu search, with
+decomposition raising the rate to 93.3\% (preprint~\cite{arch}); for HPC workflow scheduling, quantum-inspired QUBO
+methods (classical annealing, not quantum hardware) are matched or beaten on makespan by the HEFT heuristic and a
+CP-SAT solver~\cite{hpc}; and in the QUARK application benchmark~\cite{quark}, quantum annealing beat random and
+reverse-greedy baselines on a (single-robot) robot-path problem but not simulated annealing, and greedy gave the
+shortest TSP paths on average (we had access only to a summary of its results section; the problem definitions and
+abstract were read in full). Our classical-comparison results are consistent with this body of work and are not
+claimed as novel.
+
+\section{Framework}
+\begin{itemize}
+\item \textbf{Backend interface.} Every backend returns measurement counts plus timing metadata. Implementations:
+ideal Aer; noisy Aer with depolarising and readout error scaled by a factor (baseline: 1-qubit $3\cdot10^{-4}$,
+2-qubit $10^{-2}$, readout 2\%); a latency-injector wrapper that adds modelled queue and per-shot delay; an offline
+device model that routes circuits onto an IBM device's coupling map and simulates that calibration snapshot's noise
+(no account or network access); and an asynchronous IBM Quantum path with a hard QPU-time budget that later collects
+queue, execution and usage times (Section~\ref{sec:hw}).
+\item \textbf{Control loop.} Two velocity-controlled point robots in PyBullet (zero gravity). A virtual clock lets
+latencies of seconds be swept quickly. A plan returned after latency $L$ is applied on the next control tick, so the
+loop rate quantises the effective latency to $\lceil L/\Delta t\rceil\,\Delta t$.
+\item \textbf{Integration modes.} \emph{none} (greedy fallback only), \emph{async} (greedy until the plan arrives,
+then follow it), \emph{sync} (robots wait for the plan).
+\end{itemize}
+\begin{figure}[ht]
+\centering\includegraphics[width=0.95\linewidth]{fig1_architecture.png}
+\caption{Framework architecture.}
+\end{figure}
+
+\section{Problems and Methods}
+\textbf{Task.} Assign $n$ waypoints to two robots (starts at opposite corners of the unit square) so all waypoints
+are visited as soon as possible. Each robot visits its group by nearest-neighbour order.
+
+\textbf{Objective A (proxy, noise sweeps).} Balanced clustering: minimise within-group distance plus a balance
+penalty. This is a native Ising problem ($n$ qubits for $n$ waypoints).
+
+\textbf{Objective B (makespan, latency studies).} The true cost $T(x)$ is the longer of the two robots'
+nearest-neighbour tour lengths. $T$ is not Ising-form, so QAOA uses a least-squares Ising surrogate (linear plus
+pairwise terms; rank correlation with $T$ about 0.91 at $n=10$).
+
+\textbf{QAOA.} $|+\rangle$ start, cost layer with RZ/RZZ gates, RX mixer, depth $p\in\{1,2\}$. Angles are tuned on
+an exact noise-free NumPy simulation, then the circuit runs on the noisy backend (``train ideal, execute noisy'').
+The planner returns the lowest-surrogate-energy sample of 128 shots. A test checks that the backend circuit and the
+tuning simulator agree.
+
+\textbf{Baselines and variants.} Greedy-only; exact optimum (oracle); classical 1-flip local search with 20 restarts
+on (a)~the true cost and (b)~the same surrogate QAOA sees; random sampling with the same shot budget with and
+without true-cost re-ranking; QAOA with true-cost re-ranking of its samples. Figure~\ref{fig:frames} shows one episode of the loop with a plan arriving after a 1~s latency.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{fig_frames.png}
+\caption{Frames from one episode of the PyBullet control loop ($n=10$, 50~Hz, asynchronous mode, plan latency 1~s).
+Grey discs are unvisited waypoints and light discs visited ones; the blue and orange robots start at opposite
+corners. Dotted trails are driven on the greedy fallback, solid trails after the QAOA plan (with true-cost
+re-ranking) is applied at $t\approx1.0$~s. The instance is the one with the median makespan ratio among the first
+12 instances of the latency study (seed 788; ratio 0.74).}\label{fig:frames}
+\end{figure}
+
+\section{Results}
+\subsection{Noise and size (RQ1)}
+\begin{figure}[ht]
+\centering\includegraphics[width=0.95\linewidth]{fig2_ar_vs_noise.png}
+\caption{Approximation ratio (AR) versus noise scale; medians with 95\% bootstrap CIs; dotted lines show random
+sampling.}
+\end{figure}
+Setup: $n\in\{6,8,10,12,14\}$, $p\in\{1,2\}$, 30 instances per cell, 128 shots. AR is the approximation ratio (1 is
+optimal, 0.5 is random guessing). Medians with 95\% bootstrap CIs; objective A.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Backend ($n=14$, $p=2$) & AR of mean sample & AR of best of 128\\
+\midrule
+ideal & 0.853 [0.824, 0.875] & 1.000 [0.989, 1.000]\\
+noise $\times0.5$ & 0.823 [0.802, 0.836] & 0.988 [0.967, 0.998]\\
+noise $\times1$ & 0.806 [0.781, 0.823] & 0.959 [0.944, 0.978]\\
+noise $\times2$ & 0.788 [0.768, 0.797] & 0.939 [0.923, 0.948]\\
+noise $\times4$ & 0.783 [0.771, 0.795] & 0.920 [0.902, 0.937]\\
+random sampling & 0.500 & 0.931 [0.924, 0.942]\\
+\bottomrule
+\end{tabular}
+\caption{Noise sweep at $n=14$, $p=2$ (30 instances): AR of the mean sample and of the best of 128 shots, medians with 95\% bootstrap CIs.}
+\end{table}
+Quality falls smoothly with noise. Paired Wilcoxon tests of best-of-128 against random sampling (Holm-corrected
+within each $n$): at $n=10$, 12 and 14, QAOA is significantly better for noise up to $\times1$ at both depths
+(median gain 0.02 to 0.06), while at $\times2$ and $\times4$ the advantage is mostly not significant ($n=10$,
+$p=2$ stays significant at $\times2$). At $n\le8$ the 128-shot budget covers most of the state space, so all
+methods tie. The median probability of sampling the exact optimum is about 0.03 at most, even for the ideal
+simulator at $n\ge10$, and about 0 under noise. Local search reaches 1.000 at every size.
+
+The first sweep used 1024 shots, where best-of-shots was trivially 1.0 for all methods, so we chose 128 shots after
+seeing this. To check that the conclusions are not an artefact of that choice we swept the budget at $n=12$,
+$p=2$, 20 instances:
+
+\begin{table}[ht]
+\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{rcccc}
+\toprule
+Shots & random & QAOA ideal & QAOA noise $\times1$ & $\times1$ minus random (Holm $p$)\\
+\midrule
+32 & 0.909 & 1.000 & 0.963 & $+0.042$ (0.019)\\
+64 & 0.917 & 1.000 & 0.977 & $+0.022$ (0.013)\\
+128 & 0.941 & 1.000 & 0.996 & $+0.034$ (0.002)\\
+256 & 0.947 & 1.000 & 1.000 & $+0.042$ (0.002)\\
+512 & 0.957 & 1.000 & 1.000 & $+0.031$ (0.002)\\
+\bottomrule
+\end{tabular}}
+\caption{Shot-budget sweep at $n=12$, $p=2$ (20 instances): median best-of-shots AR and the noise-$\times1$ advantage over random sampling (Holm $p$).}
+\end{table}
+QAOA's advantage over random sampling at baseline noise is significant at every budget
+from 32 to 512 shots at $n=12$. We repeated the sweep at the other two sizes (20 instances each, Holm over the
+10 tests of each size):
+
+\begin{table}[ht]
+\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{rcccc}
+\toprule
+Shots & $n=10$ rand./QAOA$\times1$ & $n=10$ diff (Holm $p$) & $n=14$ rand./QAOA$\times1$ & $n=14$ diff (Holm $p$)\\
+\midrule
+32 & 0.962 / 0.980 & $-0.001$ (0.40) & 0.865 / 0.935 & $+0.062$ (0.001)\\
+64 & 0.969 / 0.982 & $+0.005$ (0.39) & 0.907 / 0.956 & $+0.051$ (0.001)\\
+128 & 0.985 / 1.000 & $+0.001$ (0.21) & 0.922 / 0.968 & $+0.035$ (0.001)\\
+256 & 1.000 / 1.000 & $0.000$ (0.21) & 0.941 / 0.982 & $+0.034$ (0.001)\\
+512 & 1.000 / 1.000 & $0.000$ (0.26) & 0.959 / 0.995 & $+0.028$ (0.001)\\
+\bottomrule
+\end{tabular}}
+\caption{Shot-budget sweeps at $n=10$ and $n=14$ (20 instances each): random versus noisy QAOA and the difference with Holm $p$.}
+\end{table}
+At $n=14$ the advantage is significant at every budget. At $n=10$ it is not significant at any budget in this
+20-instance replication: 128 shots already cover an eighth of the 1024-state space, so random sampling is
+near-optimal and there is little room to improve. The 30-instance sweep found a significant $n=10$ effect, so the
+$n=10$ advantage is small and sensitive to the instance set; we do not claim it. All of this compares QAOA to random
+sampling, a weak baseline; the stronger classical comparisons are in Section~\ref{sec:fair}.
+
+\subsection{Latency and integration mode (RQ2)}
+Setup: $n=10$, 40 instances, loop rates 10, 50, 100~Hz, injected latency 0 to 10~s. Ratio is makespan divided by
+the greedy-only makespan (below 1 is better), with a 95\% bootstrap CI of the median. Objective B, 50~Hz.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llcc}
+\toprule
+Method & Latency & Ratio & 95\% CI\\
+\midrule
+oracle optimum & 0 & 0.76 & [0.71, 0.89]\\
+QAOA async & 10~ms & 0.87 & [0.81, 0.98]\\
+QAOA async & 1~s & 0.89 & [0.82, 0.96]\\
+QAOA async & 10~s & 1.00 & plan never used\\
+QAOA sync & 10~ms & 0.88 & [0.82, 0.98]\\
+QAOA sync & 1~s & 1.16 & [1.10, 1.32]\\
+QAOA sync & 10~s & 4.01 & [3.73, 4.47]\\
+\bottomrule
+\end{tabular}
+\caption{Single-task latency study ($n=10$, 40 instances, 50~Hz, objective B): makespan ratio to greedy-only.}
+\end{table}
+Multiple-comparison correction (Holm over all 57 method/rate/latency comparisons against greedy-only) changes the
+picture for the surrogate-pick planner: QAOA async is \emph{not} significantly better than greedy at any latency
+(Holm $p\ge0.51$ at 50~Hz), so the apparent 11 to 13\% gain is not established. What survives correction: blocking
+QAOA at 1~s and 10~s is significantly worse than greedy (Holm $p<0.0001$); classical search on the true cost is
+significantly better (Holm $p=0.0002$), as is classical search on the surrogate ($p=0.048$); and QAOA with
+true-cost re-ranking in async mode is significantly better for latencies up to 0.1~s (Holm $p\le0.002$) but not at
+1~s ($p=0.10$).
+
+Blocking calls become harmful at roughly 0.3 to 1~s (Section~\ref{sec:sens}) and are about $4\times$ slower at 10~s. Asynchronous use protects the
+loop but the plan is useless once latency exceeds the task duration (about 3.5~s here). The loop rate matters: at
+10~Hz a 10~ms call costs a full 100~ms tick. The injected latencies are assumed values; Section~\ref{sec:hw}
+reports one measured sample.
+
+\subsection{Fairness variants}\label{sec:fair}
+Planner quality is the true cost relative to the best possible (1.000 is optimal), $n=10$, 40 instances (the same
+instances as the previous subsection; values in the first table are \textbf{medians}). The second table uses a
+different, larger instance set and reports \textbf{means}, so its numbers differ slightly (for example random
+plus re-rank 1.142 here as a median against 1.150 there as a mean).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Planner & Cost ratio & 50~Hz loop ratio (low latency)\\
+\midrule
+random assignment & 1.627 & n/a\\
+classical, true cost & 1.000 & 0.77\\
+classical, surrogate only & 1.091 & 0.88\\
+QAOA, lowest surrogate energy & 1.128 & 0.87\\
+random 128 + true-cost re-rank & 1.142 & 0.88\\
+QAOA + true-cost re-rank & 1.000 & 0.80\\
+\bottomrule
+\end{tabular}
+\caption{Planner quality at $n=10$, 40 instances: true cost relative to optimum (medians) and 50~Hz loop ratio.}
+\end{table}
+With only the surrogate, classical search and QAOA perform alike. QAOA samples re-ranked by the true cost beat an
+equal budget of random samples. To test the source of that benefit we ran classical proposers with the same
+true-cost re-ranking (40 instances per size, mean ratio to optimum; probability of hitting the optimum in
+brackets):
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{Xccc}
+\toprule
+Proposer (+ true-cost re-rank) & $n=10$ & $n=12$ & $n=14$\\
+\midrule
+random 128 & 1.150 (0.12) & 1.187 (0.03) & 1.222 (0.00)\\
+bit-flip neighbourhood of surrogate optimum & 1.066 (0.38) & 1.053 (0.40) & 1.087 (0.20)\\
+all states within Hamming distance 2 & 1.059 (0.42) & 1.049 (0.45) & 1.079 (0.30)\\
+Boltzmann sampler matched to QAOA & 1.048 (0.47) & 1.101 (0.28) & 1.155 (0.05)\\
+QAOA, ideal simulator & 1.028 (0.70) & 1.044 (0.47) & 1.096 (0.20)\\
+\textbf{QAOA, noise $\times1$} & \textbf{1.044 (0.53)} & \textbf{1.094 (0.23)} & \textbf{1.163 (0.03)}\\
+local search on true cost (no re-rank) & 1.035 (0.68) & 1.025 (0.70) & 1.047 (0.45)\\
+\bottomrule
+\end{tabularx}
+\caption{Classical proposers with true-cost re-ranking versus QAOA: mean cost ratio to optimum and probability of hitting the optimum (in brackets).}
+\end{table}
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{fig4_planner_quality.png}
+\caption{Planner quality: true cost over optimum (mean, 95\% CI).}
+\end{figure}
+Paired Wilcoxon tests against noisy QAOA, Holm-corrected over the six comparison methods within each $n$:
+at $n=10$, noisy QAOA is statistically indistinguishable from every classical method except random sampling
+(Holm $p\ge0.54$), which it beats ($p=0.0001$). At $n=12$, the neighbourhood heuristics (Holm $p=0.017$ to 0.022),
+classical local search ($p=0.0002$) and ideal QAOA ($p=0.012$) are all significantly better than noisy QAOA; the
+matched Boltzmann sampler ties it. At $n=14$, all neighbourhood heuristics, local search and ideal QAOA are
+significantly better than noisy QAOA (Holm $p\le0.0002$); the matched Boltzmann sampler ties it ($p=0.48$). Noisy
+QAOA's mean ratio (1.163) is close to the random-128 baseline (1.222) and has an optimal-hit rate of 3\%.
+
+We therefore find no evidence that QAOA adds anything beyond concentrating samples near the surrogate optimum, which
+classical samplers do at no quantum cost, and the gap in favour of classical methods grows with $n$ as noise
+degrades the circuit. Ideal QAOA is competitive with the cheap neighbourhood heuristics but not better.
+
+\subsection{Noise-aware angle tuning}
+A natural objection is that the ideal-versus-noisy gap comes from tuning the angles noise-free. We refined the
+angles directly on the noisy backend: warm start from the noise-free angles, then 60 COBYLA evaluations of the
+sampled mean energy on the noise $\times1$ backend (256 shots, fixed seed), and compared both angle sets on fresh
+seeds (5 repeats $\times$ 128 shots), objective A, $p=2$, 20 instances per size, paired Wilcoxon.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{clcccc}
+\toprule
+$n$ & metric & ideal-tuned & noise-tuned & mean diff & $p$\\
+\midrule
+12 & mean-sample AR & 0.798 & 0.798 & $-0.0003$ & 0.78\\
+12 & best-of-128 AR & 0.981 & 0.979 & $-0.0013$ & 0.35\\
+14 & mean-sample AR & 0.790 & 0.790 & $+0.0008$ & 0.43\\
+14 & best-of-128 AR & 0.963 & 0.966 & $+0.0031$ & 0.59\\
+\bottomrule
+\end{tabular}
+\caption{Noise-aware angle tuning: ideal-tuned versus noise-tuned angles (20 instances per size, paired Wilcoxon).}
+\end{table}
+Noise-aware tuning recovers none of the gap at either size, so the degradation is not a tuning artefact within this
+budget. This does not rule out better tuning methods (more evaluations or a noise-aware ansatz); error mitigation is
+tested separately in Section~\ref{sec:mit}, where it does recover part of the expected-energy gap.
+
+\subsection{Long-task stream with lookahead (RQ2)}\label{sec:stream}
+The single-task study lasts only about 3.5~s, so any latency of that order is fatal. To test the case where latency
+can be hidden, we ran a stream of 8 waypoint batches ($n=10$ each, about 3.5~s per batch under the greedy fallback,
+20 streams, 50~Hz). Batch $k+1$ is announced when batch $k$ starts, so its plan request is sent then, and only the
+remaining latency $\max(0, L-\text{duration of batch }k)$ delays it. Ratio is total time divided by greedy-only
+total; Holm over 20 tests.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llccc}
+\toprule
+Method & Latency & Ratio & 95\% CI & Holm verdict\\
+\midrule
+oracle optimum & 0 & 0.752 & [0.728, 0.784] & better\\
+classical (sync) & $\sim$1~ms & 0.770 & [0.753, 0.823] & better\\
+QAOA async & 0.1~s & 0.869 & [0.847, 0.896] & better\\
+QAOA async & 1~s & 0.881 & [0.848, 0.895] & better\\
+QAOA async & 5~s & 0.966 & [0.938, 0.996] & n.s.\ ($p=0.097$)\\
+QAOA async & $\ge10$~s & 1.000 & & n.s.\\
+QAOA async + re-rank & 0.1~s / 1~s & 0.785 / 0.791 & [0.760, 0.813] & better\\
+QAOA async + re-rank & 5~s & 0.948 & [0.923, 1.029] & n.s.\\
+QAOA sync & 0.1~s / 1~s & 0.871 / 0.907 & [0.850, 0.934] & better\\
+QAOA sync & 5~s & 1.343 & [1.325, 1.369] & worse\\
+QAOA sync & 10 / 30 / 60~s & 2.13 / 5.24 / 9.91 & & worse\\
+\bottomrule
+\end{tabular}
+\caption{Stream of 8 batches with one batch of lookahead (20 streams, 50~Hz): total time ratio to greedy-only and Holm verdict.}
+\end{table}
+With one batch of lookahead, latency up to about 1~s is almost completely hidden and QAOA (surrogate pick) is
+significantly better than greedy, which the single-task study could not show. The benefit disappears once latency
+approaches or exceeds one batch duration (5~s: not significant; 10~s or more: none), because a one-batch lookahead
+cannot hide more than one batch of delay. Blocking calls become harmful above about 5~s, and the penalty grows
+linearly with latency. Blocking at 0.1 to 1~s looks beneficial here only because the latency is paid once, for the
+first batch, and hidden afterwards. Classical search remains better than QAOA at every latency. Limitation: robots
+restart from the corner positions for each batch.
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{fig3_latency_vs_ratio.png}
+\caption{Makespan ratio versus planner latency, single task (left) and stream with lookahead (right).}
+\end{figure}
+
+\subsection{Calibration-snapshot device models (RQ3)}
+To check robustness to realistic noise and connectivity we ran the QAOA circuits on a device model built from the
+calibration snapshot of an IBM 127-qubit backend shipped with the runtime package (routed onto the heavy-hex
+coupling map; offline; objective A, $p=2$, 128 shots, 20 instances). Medians:
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{clccc}
+\toprule
+$n$ & backend & mean-sample AR & best-of-128 AR & 2-qubit gates\\
+\midrule
+10 & generic noise $\times1$ & 0.806 & 1.000 & n/a\\
+10 & device model & 0.799 & 1.000 & 417\\
+12 & generic noise $\times1$ & 0.800 & 0.996 & n/a\\
+12 & device model & 0.780 & 0.961 & 626\\
+14 & generic noise $\times1$ & 0.791 & 0.968 & n/a\\
+14 & device model & 0.784 & 0.947 & 872\\
+\bottomrule
+\end{tabular}
+\caption{Generic noise model versus the Sherbrooke device-model snapshot (medians, 20 instances).}
+\end{table}
+Routing makes circuits about 7 to 8 times deeper (depth 668 to 1016 against 95 to 131 for the all-to-all generic
+model). The device model is significantly worse than the generic $\times1$ model in mean-sample quality (mean
+difference $-0.009$ to $-0.023$, Holm $p\le0.007$). Against random sampling, best-of-128 on the device model is not
+significantly better at any size after Holm correction ($n=10$: $p=0.056$; $n=12,14$: $p\ge0.18$), while the generic
+$\times1$ model was significant. The generic noise model is therefore, if anything, optimistic.
+
+To check that this is not specific to one chip, we ran the same circuits on five offline snapshots of IBM 127-qubit
+backends (20 instances, 128 shots, Holm over the 15 size-by-device comparisons against random sampling). Median
+best-of-128 AR (random: $n=10$ 0.985, $n=12$ 0.941, $n=14$ 0.922):
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Snapshot & $n=10$ & $n=12$ & $n=14$\\
+\midrule
+Sherbrooke & 1.000 & 0.961 & 0.947\\
+Brisbane & 1.000 & 0.967 & 0.945\\
+Osaka & 0.996 & 0.946 & 0.929\\
+Kyoto & 0.979 & 0.936 & 0.928\\
+Cusco & 0.967 & 0.932 & 0.925\\
+\bottomrule
+\end{tabular}
+\caption{Median best-of-128 AR on five offline device snapshots (20 instances, 128 shots).}
+\end{table}
+Only one of the 15 comparisons is significant (Brisbane at $n=12$, mean gain $+0.030$, Holm $p=0.047$); Kyoto and
+Cusco are not distinguishable from random sampling and sometimes fall below it. All five give the same circuit sizes
+after routing (median 417, 625 and 872 two-qubit gates at $n=10,12,14$; the single-device run above gave 626 at
+$n=12$ from a separate run), so the differences are due to the snapshots' error rates, not to
+routing. The fragility of QAOA's advantage over random sampling is therefore not a property of one snapshot, and its
+size depends on which device's calibration is used. Limitations: five snapshots of one device family; no
+pulse-level runs.
+
+\subsection{Lookahead depth and QPU queue model (RQ2)}
+The stream study used one batch of lookahead. We varied the lookahead depth $D\in\{1,2,4,8,16\}$ batches and the
+latency in $\{5,10,30,60\}$~s, under two QPU service models (12 streams of 16 batches, $n=10$, 50~Hz, batch duration
+about 3.5~s, Holm over 80 comparisons against greedy-only). In the \emph{parallel} model every plan request takes
+$L$ regardless of other requests; in the \emph{serial} model the QPU serves one request at a time
+($\text{ready}_k=\max(\text{request}_k,\text{ready}_{k-1})+L$). Plan $k$ is requested when batch $k-D$ starts.
+Median ratio to greedy-only (lower is better; $*$ significantly better, $!$ significantly worse after Holm):
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+Parallel, async & $D=1$ & $D=2$ & $D=4$ & $D=8$ & $D=16$\\
+\midrule
+$L=5$~s & 0.998 & 0.928$^*$ & 0.928$^*$ & 0.928$^*$ & 0.928$^*$\\
+$L=10$~s & 1.000 & 1.000 & 0.932$^*$ & 0.932$^*$ & 0.932$^*$\\
+$L=30$~s & 1.000 & 1.000 & 1.000 & 1.000 & 0.965\\
+$L=60$~s & 1.000 & 1.000 & 1.000 & 1.000 & 1.000\\
+\midrule
+Parallel, sync & $D=1$ & $D=2$ & $D=4$ & $D=8$ & $D=16$\\
+\midrule
+$L=5$~s & 1.323$^!$ & 1.017 & 1.013 & 1.013 & 1.013\\
+$L=10$~s & 2.126$^!$ & 1.539$^!$ & 1.111 & 1.111 & 1.111\\
+$L=30$~s & 5.314$^!$ & 3.938$^!$ & 2.634$^!$ & 1.667$^!$ & 1.509$^!$\\
+$L=60$~s & 10.095$^!$ & 7.533$^!$ & 5.029$^!$ & 2.866$^!$ & 2.113$^!$\\
+\bottomrule
+\end{tabular}
+\caption{Lookahead depth and queue model, parallel queue: median total-time ratio to greedy-only ($^*$ significantly better, $^!$ significantly worse after Holm over 80 tests).}
+\end{table}
+Serial queue: asynchronous planning gives ratio 1.000 (the plan is never ready in time) for every $L$ and $D$, and
+synchronous planning is significantly worse and independent of $D$ (1.648, 3.246, 9.622, 19.184 for $L=5,10,30,60$~s).
+
+Findings. (1)~With a parallel queue, the lookahead needed to benefit is about $\lceil L/\text{batch duration}\rceil$
+batches: 2 batches for 5~s, 3 or 4 for 10~s. (2)~The stream must also be longer than $L$: at $L=30$~s a 16-batch
+stream (about 56~s) gains only 3.5\% (not significant), and at 60~s nothing. (3)~The achievable gain is modest
+(about 7\%) because the first batches still run on the fallback. (4)~Deep lookahead reduces but cannot remove the
+cost of blocking calls: at $L=60$~s, $D=16$, sync is still $2.1\times$ slower than greedy. (5)~Under a serial queue,
+lookahead is useless whenever $L$ exceeds the batch duration, because plan $k$ is ready at about $(k+1)L$, later than
+batch $k$ starts (about $3.5k$): the queue's service rate, not the lookahead, is the bottleneck.
+
+\textbf{Extended run: the serial-queue threshold and depth 3.} We repeated the study on the same 12 streams with
+latencies 0.5, 1, 2, 3.5, 5 and 10~s and depths 1 to 4 (Holm over 96 comparisons). Median ratio to greedy-only:
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Async, $D=1/2/3/4$ & Parallel queue & Serial queue\\
+\midrule
+$L=0.5$~s & 0.914$^*$ all & 0.914$^*$ all\\
+$L=1$~s & 0.915$^*$ all & 0.915$^*$ all\\
+$L=2$~s & 0.919$^*$ all & 0.932 all\\
+$L=3.5$~s & 0.940 / 0.921 / 0.921 / 0.921 & 1.000 all\\
+$L=5$~s & 0.998 / 0.928$^*$ / 0.928$^*$ / 0.928$^*$ & 1.000 all\\
+$L=10$~s & 1.000 / 1.000 / 0.953 / 0.932 & 1.000 all\\
+\midrule
+Sync, $D=1/2/3/4$ & Parallel queue & Serial queue\\
+\midrule
+$L=0.5$~s & 0.924 all & 0.924 all\\
+$L=1$~s & 0.934 all & 0.934 all\\
+$L=2$~s & 0.953 all & 0.953 all\\
+$L=3.5$~s & 1.083 / 0.983 / 0.983 / 0.983 & 1.170$^!$ / 1.168$^!$ / 1.168$^!$ / 1.168$^!$\\
+$L=5$~s & 1.323$^!$ / 1.017 / 1.013 / 1.013 & 1.648$^!$ all\\
+$L=10$~s & 2.126$^!$ / 1.539$^!$ / 1.224$^!$ / 1.111 & 3.246$^!$ all\\
+\bottomrule
+\end{tabular}
+\caption{Extended run (latencies 0.5 to 10~s, depths 1 to 4, Holm over 96 tests): parallel versus serial QPU queue; entries for $D=1/2/3/4$.}
+\end{table}
+With a serial queue the benefit disappears between 2~s and 3.5~s, i.e.\ at the batch duration (about 3.5~s), as
+predicted: below it the QPU keeps ahead of the batches and the ratio matches the parallel case (the 0.932 against
+0.919 at 2~s is the delay of the first plans), above it the queue falls behind and no lookahead helps. The threshold
+is therefore measured to within the grid (2~s to 3.5~s). With a parallel queue, depth 3 at $L=10$~s gives 0.953 and
+depth 4 gives 0.932; neither is significant against the larger family of 96 tests, although depth 4 was marked
+significant in the 80-test table above, so the gain at $L=10$~s is borderline and we do not claim it. The
+zero-latency gain of about 9\% (ratio 0.914) is the ceiling for the surrogate pick in this stream.
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{fig5_lookahead.png}
+\caption{Total time over greedy-only by lookahead depth, latency, queue model and mode.}
+\end{figure}
+\begin{figure}[ht]
+\centering\includegraphics[width=0.7\linewidth]{fig6_queue_threshold.png}
+\caption{Serial versus parallel queue near the batch duration (lookahead 4).}
+\end{figure}
+
+\subsection{Error mitigation (RQ1, RQ3)}\label{sec:mit}
+We also ask whether standard error mitigation closes the gap between ideal and noisy QAOA. We tested two
+techniques on the expected cost (objective A, $p=2$, 20 instances per size, 8192 shots per circuit): (i)~readout
+mitigation, the exact inverse of the symmetric confusion matrix, assumed known; and (ii)~zero-noise extrapolation
+(ZNE) of the readout-mitigated energy, from noise scales $\{1,2\}$ (linear) or $\{1,2,3\}$ (Richardson, quadratic),
+where the scale multiplies the depolarising and readout rates. Mean AR of the expected energy (1 is optimal):
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rccccc}
+\toprule
+$n$ & ideal & raw ($\times1$) & readout-mit. & ZNE $\{1,2\}$ & ZNE $\{1,2,3\}$\\
+\midrule
+10 & 0.847 & 0.803 & 0.807 & 0.827 & 0.837\\
+12 & 0.846 & 0.799 & 0.802 & 0.822 & 0.832\\
+14 & 0.831 & 0.792 & 0.794 & 0.808 & 0.816\\
+\bottomrule
+\end{tabular}
+\caption{Error mitigation: mean AR of the expected energy for raw, readout-mitigated and ZNE estimates (20 instances, 8192 shots).}
+\end{table}
+All three improve on raw samples for every size (paired Wilcoxon, Holm over 9 tests, all $p<0.0001$). Readout
+mitigation recovers 6 to 8\% of the ideal-minus-raw gap; ZNE with two scales recovers 43 to 54\% and with three
+scales 62 to 76\%, with the recovered fraction falling as $n$ grows ($n=10$: 76\%, $n=14$: 62\%).
+
+So mitigation does close much of the gap in the expected energy, which noise-aware tuning did not. Three caveats
+limit this. First, it applies to expectation values, not to individual samples: the planner returns the best sampled
+bitstring, and mitigation cannot improve which bitstrings are sampled, so best-of-shots quality is unchanged.
+Second, ZNE needs 2 to 3 circuit executions per estimate, multiplying the quantum time and, under a serial queue, the
+effective latency by the same factor. Third, our noise model is depolarising plus symmetric readout error, which is
+the case ZNE handles best, and the confusion matrix is known exactly; on a real device with correlated errors and an
+estimated confusion matrix, the recovered fraction is likely smaller. We therefore treat these numbers as an upper
+bound on what these two mitigation methods can recover here.
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{fig7_devices_mitigation.png}
+\caption{Left: five device snapshots versus random sampling (median best-of-128 AR). Right: mean AR of the expected
+energy with readout mitigation and ZNE.}
+\end{figure}
+
+\subsection{Real-hardware validation (RQ3)}\label{sec:hw}
+To check the models against a real device we ran 15 jobs on an IBM Quantum Open Plan device (\texttt{ibm\_fez}, 156
+qubits): the same objective-A, $p=2$ QAOA circuits and instances as in the device-model study (5 instances at each of
+$n=10,12,14$), 128 shots each, transpiled to the device at optimisation level 1, all submitted in one session on
+2026-12-03 with a hard budget of 150 QPU seconds (30~s were charged). Timings are from the service's job timestamps
+and exclude local transpilation and client network time.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{Xcccc}
+\toprule
+ & $n=10$ & $n=12$ & $n=14$ & all 15\\
+\midrule
+two-qubit gates after routing & 411--423 & 609--651 & 847--895 & \\
+queue wait (s), median & 1.3 & 6.0 & 1.2 & 1.4 (mean 3.8, max 14.0)\\
+execution (s), median & 16.7 & 4.2 & 4.4 & 4.3 (max 26.8)\\
+round trip (s), median & 18.4 & 10.1 & 5.6 & 10.1 (5.1 to 28.2)\\
+mean-sample AR, median (Sherbrooke model) & 0.763 (0.799) & 0.784 (0.780) & 0.776 (0.784) & \\
+best-of-128 AR, median (random) & 1.000 (0.963) & 0.996 (0.952) & 0.956 (0.936) & \\
+best-of-128 minus random, mean & $+0.036$ & $+0.031$ & $+0.024$ & $+0.030$ (11 of 15 positive)\\
+\bottomrule
+\end{tabularx}
+\caption{Real-hardware validation on \texttt{ibm\_fez}: 15 jobs, 128 shots each; routing size, timings, and sample quality against the Sherbrooke model and random sampling.}
+\end{table}
+Figure~\ref{fig:simhw} compares the two circuit by circuit: mean-sample AR agrees closely (mean difference $-0.003$, Pearson $r=0.87$), whereas best-of-128 AR, which depends on a single extreme sample out of 128, scatters more ($r=0.63$) and is on average $0.016$ higher on hardware.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{fig8_sim_vs_hardware.png}
+\caption{Simulation versus hardware on the same 15 circuits (5 instances at each $n=10,12,14$): offline Sherbrooke
+device model against \texttt{ibm\_fez}. Left: mean-sample AR; right: best-of-128 AR. Dashed line: equal values.}\label{fig:simhw}
+\end{figure}
+Three observations. (1)~\emph{Latency.} A single 128-shot job took a median 10~s end to end, between 5~s and 28~s,
+longer than our 3.5~s tasks and above the blocking thresholds found earlier (about 0.3 to 1~s for a 3.5~s task, Section~\ref{sec:sens}). Charged QPU time was 2~s per
+job, so almost all of the round trip is overhead, not circuit execution. Queue waits were short here (median 1.4~s,
+at most 14~s), but this is one session on a free plan; busier periods are likely to be much longer (Section~\ref{sec:related}
+cites queue waits of minutes to a day) and we did not measure them. Under the model of the latency and lookahead
+studies, a 10~s latency means blocking would be about $2\times$ slower than greedy on a stream with one batch of
+lookahead, and an asynchronous planner would need a lookahead of 3 to 4 batches on a parallel queue to gain anything
+(ratio 0.95 to 0.93, not significant); our injected latencies are constant, while the measured ones vary by a factor
+of 5. (2)~\emph{Noise.} Mean-sample quality on hardware (0.763, 0.784, 0.776) is within about 0.04 of the Sherbrooke
+snapshot (0.799, 0.780, 0.784), so the device model is a reasonable predictor for this device and the generic noise
+results are not an artefact of the simulator. (3)~\emph{Advantage over random sampling.} Best-of-128 was higher than
+random sampling in 11 of 15 jobs (mean $+0.030$, median $+0.020$; paired Wilcoxon on the 15 paired differences
+$p=0.035$, a single pooled test not corrected against the rest of the paper). This is more favourable than the five
+fake backends, where only 1 of 15 comparisons was significant. We did not investigate why; one candidate is that
+\texttt{ibm\_fez} is a newer, lower-error device than the older 127-qubit snapshots, which we did not verify. With 5
+jobs per size no per-size test can reach significance, one device and one session cannot show generality, and random
+sampling is a weak baseline: the classical comparison still applies, and we did not run the classical methods on
+hardware (they need none).
+
+\subsection{Live closed loop on real hardware (RQ2, RQ3)}\label{sec:live}
+The studies above inject latency. To close the loop we also ran the control loop against a real device, with no
+injected delay: at $t=0$ of each episode the planner submits the makespan-objective QAOA circuit ($n=10$, $p=2$,
+angles tuned offline on the exact simulator, 128 shots, true-cost re-ranking of the samples) to
+\texttt{ibm\_marrakesh} from a background thread, and the PyBullet loop runs at 50~Hz in wall-clock time. In
+\emph{async} mode the robots follow the greedy fallback and switch to the plan on the first tick after the result
+arrives; in \emph{sync} mode they stand still until it arrives. We used 10 instances (seeds 777 to 786, the first of
+the latency study), each run once as greedy-only (virtual clock) and once each in async and sync mode, with a
+separate real call per live episode: 20 calls in total, 2~s of charged QPU time each (40~s), on 2026-12-03. The
+instances are the first ten, not selected. The first submission, to \texttt{ibm\_fez}, was still queued after more
+than four minutes with 8 jobs ahead of it, and we cancelled it (no QPU time charged) and restarted on
+\texttt{ibm\_marrakesh}, which had an empty queue; the 15 jobs of Section~\ref{sec:hw} ran on \texttt{ibm\_fez}, so the
+two device studies are not on the same device. The full log is \texttt{results/live\_ibm.log}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+ & greedy-only & async & sync\\
+\midrule
+makespan, median (s) & 3.47 & 3.47 & 11.41\\
+makespan / greedy, median (range) & 1 & 1.00 (1.00--1.00) & 3.54 (2.86--5.07)\\
+plan applied before the episode ended & --- & 0 of 10 & 10 of 10\\
+\bottomrule
+\end{tabular}
+\caption{Live closed loop on \texttt{ibm\_marrakesh}, 10 instances. Measured call latency (submission to result,
+client side): median 8.9~s (7.9 to 12.1~s), of which queue 1.5~s (1.1 to 2.3), execution 4.5~s (3.8 to 7.0). The
+sync ratio differs from 1 with paired Wilcoxon $p=0.002$ (uncorrected, 10 pairs); async is exactly 1 in all pairs.}
+\end{table}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=0.75\linewidth]{fig10_live.png}
+\caption{Live closed loop: makespan relative to greedy-only against the measured latency of the call in the same
+episode, for async and sync mode (10 instances).}\label{fig:live}
+\end{figure}
+Greedy episodes last 2.2 to 4.8~s (median 3.5~s) while a call takes 8 to 12~s, a median of 2.6 episode lengths. The
+asynchronous planner therefore never received its plan in time (0 of 10): its trajectory is the greedy one, ratio
+exactly 1. The blocking planner stood still for a median 8.7~s and finished 3.5 times later than greedy. Once
+applied, the hardware-sampled plan itself was good: the time after the stall was 0.77 of the greedy makespan
+(median), so the plan itself shortened the task, but the call cost far more than it saved. This
+agrees with the model and with the 15-job latency measurement; it does not test the lookahead designs, which need
+a stream of tasks, and with 10 instances on one device in one session it shows what happened here rather than a
+general rate. The charged QPU time was 2~s per call, so the delay is service overhead, not circuit execution.
+
+\subsection{Single-qubit states on hardware}\label{sec:bloch}
+As a more direct view of the noise we measured the single-qubit reduced states (Bloch vectors) of the $n=10$,
+$p=2$ objective-A circuit of instance 0 of Section~\ref{sec:hw}, by measuring in the $X$, $Y$ and $Z$ bases (3 jobs, 2048
+shots each, \texttt{ibm\_marrakesh}, 9~s charged). Because the qubits are entangled, the single-qubit states of the
+ideal circuit are already mixed (mean vector length 0.557), so the length alone does not separate noise from
+entanglement; the distance to the exact vector does.
+
+\begin{figure}[!t]
+\centering\includegraphics[width=\linewidth]{fig9_bloch.png}
+\caption{Bloch vectors of the 10 qubits after the QAOA circuit: exact statevector, ideal and noisy (noise $\times1$)
+simulation (2048 shots per basis) and \texttt{ibm\_marrakesh}. Left: 3D Bloch sphere; right: length of each qubit's
+Bloch vector.}\label{fig:bloch}
+\end{figure}
+Mean distance to the exact vectors is 0.039 for the ideal simulator (sampling noise), 0.231 for the noisy simulator
+and 0.302 for the hardware; mean vector length is 0.539, 0.334 and 0.364. The real device is thus about as mixed as
+the noisy simulator, but its states are further from the exact ones, i.e.\ part of its error rotates the states and
+is not captured by the depolarising model. This is one circuit on one device.
+
+\subsection{Stronger classical baselines}\label{sec:strong}
+Section~\ref{sec:fair} compared QAOA with local search and neighbourhood proposers. We added two annealing baselines on
+the same instances as that study (40 instances per size, objective B, 128 shots for QAOA): single-bit-flip simulated
+annealing on the true cost with a budget of 128 evaluations (SA-true), and the same annealer on the Ising surrogate for
+128 surrogate evaluations followed by true-cost re-ranking of the visited states (SA-surrogate). The annealers use one
+fixed geometric schedule without tuning. Exact enumeration of all $2^n$ states certifies the optimum and takes under
+0.1~ms per instance at these sizes (the true-cost table is already computed), so for $n\le14$ the instances are solved
+exactly by brute force.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+mean cost ratio to optimum (instances at optimum, of 40) & $n=10$ & $n=12$ & $n=14$\\
+\midrule
+SA-true (128 true evaluations) & 1.124 (8) & 1.111 (13) & 1.172 (4)\\
+SA-surrogate + true-cost re-rank & 1.089 (13) & 1.111 (11) & 1.124 (5)\\
+noisy QAOA $\times1$ + true-cost re-rank & 1.044 (21) & 1.094 (9) & 1.163 (1)\\
+exact enumeration & 1.000 (40) & 1.000 (40) & 1.000 (40)\\
+\bottomrule
+\end{tabular}
+\caption{Annealing baselines against noisy QAOA with re-ranking (40 instances per size, seeds of Section~\ref{sec:fair}).}
+\end{table}
+Paired Wilcoxon tests against noisy QAOA (Holm over the three comparisons within each $n$) show QAOA better than both
+annealers at $n=10$ (SA-true $p<0.001$, SA-surrogate $p=0.017$), no significant difference at $n=12$ ($p>0.3$), and
+SA-surrogate better than QAOA at $n=14$ ($p=0.014$; SA-true $p=0.85$). A light 128-evaluation annealer therefore
+does not clearly lose to noisy QAOA, in line with Section~\ref{sec:fair}. Caveats: budgets are matched only
+approximately (SA-surrogate re-ranks 56 to 80 states on average, QAOA 114 to 127 unique shots, and QAOA's tuning
+evaluations are not counted, which understates its cost); the annealers were not tuned; and optimum-hit counts are
+noisy at 40 instances.
+
+A reviewer can object that the annealers were not tuned. We therefore tuned each annealer on a separate set of 20
+instances per size (seeds disjoint from the evaluation instances, 3 repeats each) over a grid of 48 settings (final
+temperature fraction $\{0.02,0.1,0.3,1\}$, start-temperature multiplier $\{0.5,1,2,4\}$, and 1$\times$128, 2$\times$64 or
+4$\times$32 restarts at the same total budget of 128 evaluations), once pooled over sizes and once per size, and
+re-evaluated on the same 40 instances per size.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+mean cost ratio to optimum (instances at optimum, of 40) & $n=10$ & $n=12$ & $n=14$\\
+\midrule
+SA-true, tuned pooled & 1.092 (11) & 1.138 (11) & 1.161 (3)\\
+SA-true, tuned per size & 1.092 (11) & 1.138 (11) & 1.144 (4)\\
+SA-surrogate + re-rank, tuned pooled & 1.094 (10) & 1.082 (10) & 1.132 (3)\\
+SA-surrogate + re-rank, tuned per size & 1.094 (10) & 1.116 (7) & 1.127 (5)\\
+noisy QAOA $\times1$ + re-rank & 1.044 (21) & 1.094 (9) & 1.163 (1)\\
+\bottomrule
+\end{tabular}
+\caption{Tuned annealing baselines against noisy QAOA with re-ranking (same instances as the previous table).}
+\end{table}
+With Holm correction over the four annealer comparisons within each $n$, QAOA is better than all four tuned annealers at
+$n=10$ ($p=0.003$), none of the differences is significant at $n=12$ (smallest Holm $p=0.095$; the pooled
+SA-surrogate has a lower mean ratio than QAOA, 1.082 against 1.094), and at $n=14$ only the per-size SA-surrogate is
+significantly better than QAOA ($p=0.044$). Tuning leaves the $n=10$ advantage of QAOA intact and does not change the
+non-significant $n=12$ comparison, and we do not claim a QAOA advantage at $n=12$ or $n=14$. Tuning gains are noisy: the tuned SA-surrogate setting for
+$n=10$ scored better on the tuning set but worse on the evaluation instances (1.094) than the setting chosen from the
+smaller grid of an earlier run (1.075), which indicates selection noise with a 60-instance tuning set, and the
+pooled SA-surrogate and $n=10$ settings sit at the lower edge of the start-temperature grid. QAOA itself was not retuned.
+
+\subsection{Replay with the measured latency distribution}\label{sec:replay}
+The latency studies inject constant delays. We replayed the 8-batch stream study of Section~\ref{sec:stream} with each
+plan request drawing its latency from the 35 measured calls (the 15 jobs of Section~\ref{sec:hw} and the 20 live calls
+of Section~\ref{sec:live}: median 9.0~s, mean 10.7~s, range 5.1 to 28.2~s), either by seeded bootstrap or from a
+lognormal fitted to them ($\mu=2.28$, $\sigma=0.41$; KS statistic 0.15, optimistic because the parameters were fitted
+on the same data). Streams are the 12 streams of the stream study, with 5 latency draws each, the same draws being used
+across modes and depths. The constant-latency column uses the measured median (9.04~s).
+
+\begin{table}[ht]
+\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccc}
+\toprule
+queue & mode & $D$ & constant 9.04~s & empirical & lognormal\\
+\midrule
+parallel & async & 1 / 2 / 4 / 8 & 1.00 / 1.00 / 0.95 / 0.95 & 1.00 / 0.98 / 0.95 / 0.95 & 1.00 / 0.98 / 0.96 / 0.96\\
+parallel & sync & 1 / 2 / 4 / 8 & 1.96 / 1.49 / 1.25 / 1.25 & 2.53 / 1.96 / 1.50 / 1.42 & 2.34 / 1.84 / 1.44 / 1.34\\
+serial & async & any $D$ & 1.00 & 1.00 & 1.00\\
+serial & sync & any $D$ & 2.85 & 3.47 & 3.25\\
+\bottomrule
+\end{tabular}}
+\caption{Total time over greedy-only (median over stream$\times$draw rows) with constant and sampled latency; median greedy-only stream time 26.2~s.}
+\end{table}
+The qualitative conclusions survive. With a serial queue no lookahead helps (async is exactly 1.00 because every
+plan arrives after its batch has finished) and blocking is 3.2 to 3.5 times slower than greedy. Blocking is worse than
+at constant latency with the same median, because the long tail (maximum 28~s) dominates, and with a parallel queue
+deeper lookahead shrinks the blocking penalty (2.5 to 1.4) but never removes it. Asynchronous planning gains only about 2
+to 5\% at depth 2 to 4 with a parallel queue. We did not test significance, but resampling whole streams (12 streams with all their draws, 5000 resamples) gives 95\% intervals for the empirical-latency medians: 0.980 [0.963, 0.998] for asynchronous planning at $D=2$, 0.947 [0.923, 0.974] at $D=4$, 2.53 [2.43, 2.64] for blocking with a parallel queue at $D=1$ and 3.47 [3.22, 3.67] for blocking with a serial queue. The asynchronous gain at $D=2$ is therefore borderline (the upper end of its interval is 0.998). Resampling the 35 latencies themselves (the median latency has a 95\% interval of 8.3 to 10.1~s) and evaluating the scheduling model of Section~\ref{sec:model} gives intervals of 0.913 to 0.922 for asynchronous planning at $D=4$ and 2.64 to 3.19 for blocking with a serial queue, so the conclusions do not hinge on the exact median. The sample is small, comes from two
+sessions and possibly different devices, and is treated as independent, whereas real queue waits are likely correlated;
+stream$\times$draw rows share instances and are not independent samples.
+
+\subsection{Sensitivity of the thresholds}\label{sec:sens}
+The thresholds were measured at one robot speed (0.5), loop rate 50~Hz and $n=10$. We varied the speed in
+$\{0.25,0.5,1.0\}$, which scales the batch duration $T$ (median greedy batch time 6.5, 3.3 and 1.7~s), the loop rate in
+$\{10,50,100\}$~Hz and $n\in\{8,10,12\}$ (15 of the 27 combinations; 12 streams each, medians). The setting with speed
+1.0 at 10~Hz is excluded: a step of 0.1 per tick exceeds the waypoint radius of 0.04, so robots overshoot and 87\%
+of episodes hit the 120~s cap.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{cccc}
+\toprule
+robot speed & $T$ (s) & blocking $>1.1$ (s) & serial async $\to1.00$ (s)\\
+\midrule
+0.25 & 6.5 & 3 & between 5 and 10\\
+0.5 & 3.3 & 1 & between 2 and 3.5\\
+1.0 & 1.6 & 0.3 & between 1 and 2\\
+\bottomrule
+\end{tabular}
+\caption{Threshold latencies at 50~Hz and $n=10$. $T$: batch duration. Blocking: first latency on the grid $\{0.1,0.3,1,3,10\}$~s at which the single-task blocking ratio to greedy-only exceeds 1.1. Serial async: latency interval, on the grid $\{0.5,1,2,3.5,5,10\}$~s, in which the serial-queue asynchronous stream ratio reaches 1.00.}
+\end{table}
+The serial-queue threshold scales with the batch duration, and lies near $T$ to within the coarse grid (a factor of
+about 1.5 to 2), independently of loop rate, $n$ and lookahead depth. The blocking threshold on a single task is not a
+fixed one second: it scales roughly with $T$, at about 10 to 20\% of it (interpolated crossing about 1.0, 0.4 to 0.5
+and 0.2~s at the three speeds), so ``about 1~s'' applies to our 3.5~s tasks only on a coarse grid. Loop rate
+(50 versus 100~Hz) made no visible difference, and $n$ changes the values mildly through $T$ and plan quality. The
+parallel-queue relation $L<D\,T$ is tested separately in Section~\ref{sec:pq}; here only medians are reported.
+
+\subsection{Parallel queue: where lookahead stops helping}\label{sec:pq}
+For a parallel QPU queue (each request takes its own latency $L$) the stream study predicts that depth-$D$ lookahead
+hides latency up to about $L=D\,T$. We tested this directly with 48 streams of 8 batches ($n=10$, 50~Hz, asynchronous
+mode) at the three robot speeds, depths $D\in\{1,2,3,4,6\}$ and latencies $L/T\in\{0.25,\dots,6\}$, with $T$ the median
+greedy batch duration (6.5, 3.2 and 1.6~s). Paired Wilcoxon tests of each cell against greedy-only are Holm-corrected over
+all 135 cells.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{7}{c}{$L/T$}\\
+$D$ & 0.5 & 1 & 1.5 & 2 & 3 & 4 & 6\\
+\midrule
+1 & 0.890* & 0.891* & 0.952* & 1.002 & 1.000 & 1.000 & 1.000\\
+2 & 0.890* & 0.884* & 0.889* & 0.915* & 1.000 & 1.000 & 1.000\\
+3 & 0.890* & 0.884* & 0.888* & 0.906* & 0.921* & 0.998 & 1.000\\
+4 & 0.890* & 0.884* & 0.888* & 0.906* & 0.915* & 0.945* & 1.000\\
+6 & 0.890* & 0.884* & 0.888* & 0.906* & 0.915* & 0.942* & 0.985\\
+\bottomrule
+\end{tabular}
+\caption{Parallel queue, asynchronous mode, robot speed 0.5 ($T=3.2$~s): median total time over greedy-only (48 streams).
+$*$: significantly below 1 after Holm correction over 135 cells.}
+\end{table}
+The gain is about 10 to 12\% of greedy total time when $L$ is well below $D\,T$ and shrinks as $L$ approaches $D\,T$
+(for example 9\% at $D=2$, 5.5\% at $D=4$ and 1.5\% at $D=6$ for $L=D\,T$). It was Holm-significant up to
+$L=D\,T$ in 14 of the 15 speed-by-depth cells (the exception, $D=6$ at speed 0.5, has ratio 0.985), and one grid step beyond
+$D\,T$ it is gone: $D=2$ at $L=3T$ gives 1.000, $D=3$ at $L=4T$ gives 0.998. At $D=1$ and $L=2T$ the ratio is 1.00 to 1.005,
+not significantly different from greedy. The relation $L<D\,T$ therefore holds on this grid, with the threshold somewhere in
+$[D\,T,\,$ the next grid value$)$, and the other speeds show the same pattern once latency is expressed in units of $T$. The grid is
+coarse (1, 1.5, 2, 3, 4, 6), the streams share a plan-quality surrogate, and each batch restarts from the start positions.
+
+\subsection{Scaling to 16, 18 and 20 qubits}\label{sec:scale}
+We repeated the main comparison at $n=16$, 18 and 20 ($p=2$, 128 shots, noise $\times1$; 10, 20 and 30 instances) using the Aer
+statevector method with its GPU option; the studies up to $n=14$ used the automatic method on the CPU. The QAOA angles were tuned on
+the CPU for $n=16$ and 18 and on the GPU for $n=20$ (same algorithm, the angles agreed with the CPU version to about $10^{-4}$ in a check at $n=16$).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+median best-of-128 AR & $n=16$ & $n=18$ & $n=20$\\
+\midrule
+random sampling & 0.907 & 0.890 & 0.888\\
+local search & 1.000 & 1.000 & 1.000\\
+QAOA ideal & 1.000 & 0.977 & 0.956\\
+QAOA noise $\times1$ & 0.967 & 0.927 & 0.919\\
+\bottomrule
+\end{tabular}
+\caption{Scaling study (10, 20 and 30 instances at $n=16$, 18 and 20).}
+\end{table}
+Noisy QAOA beats random sampling in all 10 instances at $n=16$, in 14 of 20 at $n=18$ and in 23 of 30 at $n=20$ (paired Wilcoxon tests,
+Holm-corrected over the four comparisons of each size: $p=0.008$, 0.008 and 0.0003). The median advantage over random sampling shrinks with
+size (0.066, 0.036 and 0.020). Local search is better than noisy QAOA in 9 of 10, 18 of 20 and 30 of 30 instances
+(Holm $p=0.012$, 0.0006 and below $10^{-4}$), and it finds the optimum in nearly every instance. The mean sample ratio of noisy QAOA stays at about 0.79 to 0.80
+(ideal 0.83). The sizes and instance counts differ, so the three rows are not a controlled trend, but they indicate that QAOA's advantage over
+random sampling is still detectable at 20 qubits and keeps shrinking, while classical local search stays ahead of it at every size. They do not establish the trend beyond $n=20$.
+
+\subsection{An exact solver}\label{sec:exact}
+Local search is a heuristic, so we also solved the same two-robot instances exactly. With $z_i=\pm1$ and positive couplings $J_{ij}$, minimising
+the energy is a maximum-cut problem, which we wrote as a mixed-integer program and solved with HiGHS (via SciPy) with a 300~s limit, five
+instances per size (seeds as in the scaling study). The program returned the same optimum as enumeration in all 15 instances with $n\le20$.
+Its median solution times were 0.10, 0.53, 1.9, 5.2, 13 and 34~s at $n=12$, 16, 20, 24, 28 and 32, and at $n=40$ it proved optimality in
+3 of 5 instances within the limit (median 181~s). For comparison, one QAOA instance at $n=18$ took about 70 to 90~s on our simulator including angle tuning.
+This compares an exact classical method with a classical simulation of the quantum circuit, not with a quantum device, but it shows that at the
+sizes studied here neither optimal classical solutions nor good heuristics are the bottleneck. The instances are dense, positively
+weighted maximum-cut problems of the kind a generic solver handles well; harder problem structures could change the picture.
+
+\subsection{Three robots}\label{sec:three}
+To check that the approach is not specific to two robots, we assigned $m\in\{5,6,7\}$ waypoints to three robots
+(10, 12 and 14 qubits, 20 instances per size). Each waypoint takes two qubits, whose code $0$ to $2$ names a robot (code
+$3$ is mapped to robot $2$, which biases the search space slightly). The cost is a Potts-type objective with a balance
+penalty. Its quartic terms are replaced by a quadratic Ising surrogate (Spearman correlation with the true cost 0.85 to
+0.89), the robots start at $(0,0)$, $(1,0)$ and $(0,1)$, QAOA uses $p=2$ with 128 shots, and only noise level $\times1$ was run.
+Candidates from every method are re-ranked with the true cost.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+instances at the optimum (of 20) & $m=5$ & $m=6$ & $m=7$\\
+\midrule
+random sampling & 20 & 9 & 3\\
+local search & 20 & 16 & 19\\
+QAOA ideal & 20 & 20 & 12\\
+QAOA noise $\times1$ & 19 & 17 & 11\\
+\bottomrule
+\end{tabular}
+\caption{Three-robot assignment: instances for which the best of 128 candidates is the true optimum.}
+\end{table}
+Random sampling falls from 20 to 3 optimal instances as the problem grows, while noisy QAOA keeps 11. At $m=7$ noisy QAOA beats
+random sampling (Holm $p=0.010$), but it does not beat local search (which finds the optimum in 19 instances) and is in fact worse
+than it ($p=0.013$). The median best-of-128 approximation ratio is 1.000 for the other methods and at least 0.983 for random sampling, so it
+saturates and separates them little. The mean sample ratio of QAOA drops from ideal to noisy (0.868 to 0.835, 0.875 to 0.837 and 0.875 to 0.861 for
+$m=5,6,7$), and the median makespan ratio to the best found plan is 1.45 to 1.65 for all methods. The study covers one noise
+level and one depth, the mapping of code 3 is a bias, and the surrogate is imperfect, so we read it as evidence that the
+two-robot findings carry over to three robots, not as an advantage of QAOA over classical search.
+
+We then varied the noise scale and the QAOA depth on the same instances (Table~\ref{tab:extras}).
+
+\begin{table}[ht]
+\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+instances at the optimum (of 20) & $p=1$, $\times1$ & $p=2$, $\times0.5$ & $p=2$, $\times1$ & $p=2$, $\times2$ & $p=2$, $\times4$ & $p=3$, $\times1$\\
+\midrule
+$m=6$ & 15 & 20 & 17 & 16 & 10 & 18\\
+$m=7$ & 11 & 11 & 11 & 9 & 9 & 5\\
+\bottomrule
+\end{tabular}}
+\caption{Three-robot study, noise scale and depth variants of QAOA with 128 shots. For comparison, random sampling finds the optimum in 9 and 3 instances
+and local search in 16 and 19 instances at $m=6$ and $m=7$.}\label{tab:extras}
+\end{table}
+In the tests below, the metric is the rank of the best-of-128 plan among all assignments (0 is the optimum), paired Wilcoxon tests are Holm-corrected over the 12 tests of each size (six variants against random sampling and against local search), and the earlier two-test values use the best-of-shots approximation ratio instead.
+Halving the noise helps at $m=6$ (20 of 20 instances, $p=0.026$ against random sampling),
+and noise $\times4$ brings QAOA to the level of random sampling (10 against 9). Going from $p=2$ to $p=3$ does not help: it
+lowers the count at $m=7$ from 11 to 5, which is consistent with the deeper circuit accumulating more noise, but we did not test this explanation. At $m=7$ no
+variant reaches local search, which finds the optimum in 19 of 20 instances; $p=3$ is significantly worse than it (Holm $p=0.011$).
+Because the Holm family here has 12 tests per size, the $p=2$, $\times1$ comparison with random sampling at $m=7$ is not
+significant on the rank metric ($p=0.069$), whereas on the approximation ratio it remains significant over the same 12 tests ($p=0.045$), so
+the three-robot advantage over random sampling at $m=7$ depends on the metric and on the correction used.
+
+\subsection{A scheduling model of the thresholds}\label{sec:model}
+The thresholds above can be reproduced by a small model that ignores robot dynamics. A stream has $N$ batches, each lasting
+$T$ when the robots use the greedy planner and $(1-\alpha)T$ when the quantum plan is available from the start. Batch $k$
+is announced $D$ batches ahead, so its request is sent when batch $k-D$ starts (at $t=0$ for $k<D$), and the plan is ready
+$L$ later (parallel queue) or after the previous request has finished (serial queue). Let $w$ be the time the plan is still
+missing when batch $k$ starts. A blocking call stalls the batch for $w$ and gives $d=w+(1-\alpha)T$. An asynchronous call runs
+greedy until the plan arrives and then uses it, with a gain that falls linearly with $w$:
+$d=T\,[1-\alpha\max(0,1-w/T)]$. For a single task the blocking ratio is $(1-\alpha)+L/T$, which exceeds $1+\delta$
+once $L/T>\delta+\alpha$.
+
+In steady state this gives three results. (i) With a parallel queue the lag is $w=\max(0,L-DT)$, so the full gain $\alpha$
+is obtained for $L\le D(1-\alpha)T$, approximately $L\le DT$, and has vanished at $L=(D+1)T$. (ii) A blocking call with a parallel queue stalls each batch on average for
+$w=\max\bigl(0,\,[L-D(1-\alpha)T]/(D+1)\bigr)$ (the stall alternates between batches, so this is a mean), so lookahead shrinks the penalty but only by the factor $D+1$. (iii) With a serial
+queue the requests finish $L$ apart, so for $L>T$ the lag grows by $L-T$ per batch, an asynchronous plan never arrives in
+time and blocking costs about $L/T$ times greedy, independently of $D$.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{fig12_analytic_model.png}
+\caption{Scheduling model against simulation. Left: parallel queue, asynchronous mode, speed 0.5 (48 streams, median
+ratio; lines are the model with $\alpha=0.127$). Right: blocking call on a single task for the three robot speeds (lines are the model
+with $\alpha$ fitted per speed on $L\le3$~s).}
+\label{fig:model}
+\end{figure}
+
+With one parameter, $\alpha=0.127$ fitted to the 135 median ratios of the parallel-queue test, the model reproduces them with a mean absolute
+error of 0.0045 and a maximum of 0.015 (Figure~\ref{fig:model}, left). For the single task, $\alpha$ fitted per speed
+($0.04$ to $0.06$) reproduces the blocking ratios for $L\le3$~s to within 0.015, and the predicted thresholds for a 10\% slowdown, $L/T=0.14$ to 0.16, agree with the
+simulated crossings of 14 to 17\% of $T$ (right). As an out-of-sample check, the same model with $T=3.28$~s and the
+constant measured median $L=9.04$~s predicts the 16 total-time ratios of the replay in Section~\ref{sec:replay} to within 0.04
+(for example 1.93 against 1.96 for blocking with a parallel queue and $D=1$, and 2.87 against 2.85 for blocking with a serial queue),
+but it is systematically too optimistic: for the asynchronous gain at $D=2$ and 4 (0.98 against 1.00 and 0.92 against 0.95) and for blocking
+with a parallel queue (1.93, 1.47 and 1.22 against 1.96, 1.49 and 1.25 for $D=1$, 2 and 4). The model assumes a constant
+batch duration and a linear gain, treats the first $D$ batches of a finite stream approximately, and was fitted on the same
+simulation as it is compared with in the first check. It explains the shape of the thresholds, and it does not say anything
+about plan quality or quantum advantage.
+
+\subsection{A decision rule}\label{sec:rule}
+The sensitivity, replay and parallel-queue results (Sections~\ref{sec:sens}, \ref{sec:replay} and~\ref{sec:pq}) can be
+condensed into the rule in Figure~\ref{fig:rule}, whose thresholds follow from the model of Section~\ref{sec:model}. First, measure the round-trip latency $L$ of the QPU service and the
+duration $T$ of a batch of robot motion. If waiting for the quantum plan would stall the robots for more than roughly
+10 to 30\% of $T$, do not block: above this threshold blocking was harmful in every configuration we simulated, including with the
+measured latency distribution. Otherwise run the planner asynchronously. With a serial queue (requests wait for each other)
+lookahead brought no gain at all once $L\gtrsim T$, so the quantum call should be skipped. With a parallel queue,
+lookahead of depth $D\gtrsim L/T$ hides the latency, and the gain over greedy-only planning is about 10 to 12\% of total
+time (2 to 5\% with the measured latency distribution). The thresholds depend on the simulated planners and robot
+speeds, come from a coarse grid, and should be re-measured for any other system.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=0.85\linewidth]{fig11_decision_rule.png}
+\caption{Decision rule for calling a quantum planner in the control loop, summarising Sections~\ref{sec:sens}--\ref{sec:pq}.}
+\label{fig:rule}
+\end{figure}
+
+\section{Discussion and Limitations}
+\begin{itemize}
+\item No evidence of quantum advantage; results are conditional and mostly negative for blocking use.
+\item Scale: 6 to 14 qubits in the main studies and 16, 18 and 20 qubits with 10, 20 and 30 instances in Section~\ref{sec:scale} (at $n=10$ the state space has 1024 elements and can be enumerated).
+\item The main noise model is generic; five device calibration snapshots were also tested. Angles are tuned
+noise-free; a limited noise-aware refinement (60 evaluations) made no difference. Readout mitigation and ZNE recover
+part of the expected-energy gap in simulation, but cannot improve best-of-shots and were tested only on a
+depolarising model, so they are an upper bound for real devices.
+\item Mostly two robots (a three-robot assignment study is in Section~\ref{sec:three}, with one noise level and one depth); a single 3.5~s task and streams of 8 and 16 batches with 1 to 16 batches of
+lookahead); latencies and the parallel/serial queue models in the simulations are assumptions, not measurements, except in the replay of Section~\ref{sec:replay}, which uses 35 measured latencies from two sessions and treats them as independent.
+Holm correction was applied in all simulation studies; significance depends on the family of tests (the $L=10$~s,
+depth-4 gain is significant in an 80-test family but not in 96). The shot sweep covers $n=10$, 12 and 14.
+\item The annealing baselines were tuned on a coarse grid with a small tuning set, QAOA itself was not retuned, and the decision rule (Section~\ref{sec:rule}) inherits the thresholds of the simulated planners and robot speeds.
+\item The surrogate quality limits QAOA; non-Ising costs may need deeper encodings.
+\item Real hardware was used only in Sections~\ref{sec:hw}, \ref{sec:live} and \ref{sec:bloch}: 15 sample jobs on
+\texttt{ibm\_fez}, 20 live-loop calls and 3 tomography jobs on \texttt{ibm\_marrakesh}, one session on one day, so
+per-size tests are impossible and queue times are a small sample from a free plan (one submission waited over four
+minutes). The live loop covers a single task per episode, not the lookahead streams. The device-model
+results approximate but do not replace real-device behaviour, queue times or drift.
+\item The literature search was limited (Section~\ref{sec:related}); the novelty claim should be read in that light.
+\end{itemize}
+
+\section{Conclusion}
+A quantum planner can be integrated safely only asynchronously with a fallback, and only helps when its latency is
+hidden behind earlier work: with a parallel QPU queue the lookahead must span about $L$ divided by the task
+duration, the stream must outlast $L$, and with a serial queue no lookahead helps once $L$ exceeds the task duration.
+Blocking calls are harmful beyond roughly 10 to 30\% of the task duration on a single task (about 0.3 to 1~s here) and beyond about 5~s with lookahead. The
+solution-quality benefit is small and matched or beaten by simple classical samplers and local search, and it shrinks
+with problem size as noise grows. A small hardware validation measured a median 10~s round trip per job, well above
+the blocking threshold, and a sample quality consistent with the device model. In a live closed loop on a real
+device the asynchronous planner never got its plan in time and the blocking planner was 3.5 times slower than greedy. These results are summarised as a decision rule (Section~\ref{sec:rule}). The framework makes these trade-offs
+measurable for other simulators and backends.
+
+\section*{Reproducibility}
+Code and data: \url{https://github.com/yeshwanthguru/q-sim} (archived on Zenodo: \url{https://doi.org/10.5281/zenodo.24807474}). The commands for every study are
+in \texttt{README.md}, and \texttt{run\_all.sh} reruns them. Seeds are fixed per instance. Environment: WSL2 Ubuntu,
+Python 3.14, Qiskit 2.6.2, Qiskit Aer 0.18.4, PyBullet 3.2.7; exact versions are pinned in \texttt{requirements.txt}.
+Hardware runs need an IBM Quantum account and a token in the environment; the raw job logs are
+\texttt{results/hw\_ledger.json}, \texttt{results/live\_ibm.log} and \texttt{results/live\_ledger.json}.
+
+\section*{Data availability}
+All code, instance seeds and raw results, including the IBM job logs, are available at
+\url{https://github.com/yeshwanthguru/q-sim} and are archived on Zenodo at \url{https://doi.org/10.5281/zenodo.24807474}.
+
+\begin{thebibliography}{99}\small
+\bibitem{schuetz} M.~J.~A.~Schuetz, J.~K.~Brubaker, H.~Montagu, Y.~van~Dijk, J.~Klepsch, P.~Ross, A.~Luckow, M.~G.~C.~Resende, H.~G.~Katzgraber, Optimization of robot trajectory planning with nature-inspired and hybrid quantum algorithms, \emph{Phys.\ Rev.\ Applied} 18, 054045 (2022), arXiv:2206.03651.
+\bibitem{ohzeki} M.~Ohzeki, A.~Miki, M.~J.~Miyama, M.~Terabe, Control of automated guided vehicles without collision by quantum annealer and digital devices, arXiv:1812.01532 (2018).
+\bibitem{qrobot} P.~Atchade-Adelomou, G.~Alonso-Linaje, J.~Albo-Canals, D.~Casado-Fauli, qRobot: A quantum computing approach in mobile robot order picking and batching problem solver optimization, arXiv:2105.04865 (2021).
+\bibitem{bang} J.~Bang, B.~Lee, D.~An, H.~Kim, Optimality-preserving decomposition for scalable QAOA in natural-language-guided multi-drone assignment, arXiv:2606.14252 (2026, preprint).
+\bibitem{vqcpole} Y.~Sun, M.~Hagog, M.~Weber, D.~Hein, S.~Udluft, V.~Tresp, Y.~Ma, First experience with real-time control using simulated VQC-based quantum policies, QML@QCE25, arXiv:2508.01690 (2025).
+\bibitem{iqm} N.~T.~T.~Ngo, V.~Mehtola, J.~Lenssen, P.~Wang, F.~Cosco, T.-F.~Lu, J.~Q.~Quach, Towards real-time control of a CartPole system on a quantum computer, arXiv:2605.01716 (2026).
+\bibitem{qurator} S.~Pehlivanoglu, U.~de~Muelenaere, P.~Kogge, A.~Sabry, Qurator: Scheduling hybrid quantum-classical workflows across heterogeneous cloud providers, arXiv:2604.05505 (2026).
+\bibitem{qonductor} E.~Giortamis, F.~Rom\~ao, N.~Tornow, D.~Lugovoy, P.~Bhatotia, Qonductor: A cloud orchestrator for quantum computing, SC~'25, arXiv:2408.04312, doi:10.1145/3712285.3759785.
+\bibitem{hybridqc} P.~Christou, S.~Kan, Y.~Mao, HybridQC: Hardware-grounded simulation of tightly integrated hybrid quantum-classical systems, arXiv:2607.13352 (2026).
+\bibitem{efaas} A.~Younesi, N.~Innan, A.~Marchisio, M.~Shafique, EFaaS: A quantum-classical serverless entangled scheduler for hybrid variational algorithms, arXiv:2605.27540 (2026, preprint).
+\bibitem{devto} R.~M.~Go, Future AI native robotics --- Ch.~11: Quantum computing for robotics [EN], DEV Community (posted 19 Nov, edited 26 Nov; year not shown on the page), \url{https://dev.to/richard_minsoogo/future-ai-native-robotics-ch11-quantum-computing-for-robotics-en-5c6a}, accessed 2026-12-03. Not peer reviewed.
+\bibitem{arch} J.~Cardinal, A.~Chedid, I.~Benzarti, G.~El~Boussaidi, C.~Pere, J.-M.~Robert, QAOA for layered architecture recovery: Feasibility, limits, and the role of decomposition, arXiv:2611.09744 (2026, preprint).
+\bibitem{hpc} A.~K.~Sharma, C.~Boehme, J.~Kunkel, An empirical evaluation of quantum-inspired QUBO methods for heterogeneous HPC workflow mapping and scheduling, Proc.\ ISC High Performance 2026, arXiv:2605.25350.
+\bibitem{quark} J.~R.~Fin\v{z}gar, P.~Ross, L.~H\"olscher, J.~Klepsch, A.~Luckow, QUARK: A framework for quantum computing application benchmarking, IEEE QCE 2022, arXiv:2202.03028, doi:10.1109/QCE53715.2022.00042.
+\bibitem{gupta} S.~Gupta, S.~Hossain, A.~Akhatov, N.~Mekhriddin, K.~Ray, Capacity-constrained multi-robot task allocation via quantum approximate optimisation: A reproducible benchmark on a Solomon VRPTW C101-derived instance, Springer chapter (2026), doi:10.1007/978-3-032-42348-1\_2 (abstract read only).
+\bibitem{leib} D.~Leib, T.~Seidel, S.~J\"ager, R.~Heese, C.~I.~Jones, A.~Awasthi, A.~Niederle, M.~Bortz, An optimization case study for solving a transport robot scheduling problem on quantum-hybrid and quantum-inspired hardware, \emph{Sci.\ Rep.} 13, 18743 (2023), arXiv:2309.09736 (abstract read only).
+\bibitem{smier} {\'S}mierzchalski et al., Hybrid quantum-classical computation for automatic guided vehicles scheduling, \emph{Sci.\ Rep.} 14, 21809 (2024), arXiv:2309.03088 (abstract read only).
+\bibitem{efe} A.~Efe, R.~B.~Uludag, C.~H.~Kim, U.~R.~Karpuzcu, Ising acceleration for multi-robot multi-target planning, arXiv:2608.06803 (2026, preprint; only a search-result summary was read).
+\end{thebibliography}
+
+\end{document}

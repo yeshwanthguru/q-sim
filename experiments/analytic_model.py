@@ -10,8 +10,8 @@ plan is still missing when batch k starts.
 Single task (D = 0, one batch): sync ratio = (1 - alpha) + L / T.
 
 Closed-form consequences (steady state, parallel queue): w = max(0, L - D T) in async mode, so the full gain
-alpha is obtained iff L <= D T and vanishes at L = (D + 1) T; in sync mode the stall is
-w = max(0, (L - D (1 - alpha) T) / (D + 1)) per batch. For a serial queue the requests complete L apart, so
+alpha is obtained for L <= D (1 - alpha) T (approximately L <= D T) and vanishes at L = (D + 1) T; in sync mode the mean stall is
+w = max(0, (L - D (1 - alpha) T) / (D + 1)) per batch (the stall alternates between batches). For a serial queue the requests complete L apart, so
 for L > T the lag grows by L - T per batch and an asynchronous plan never arrives in time.
 
 Usage: python experiments/analytic_model.py   (reads results/*.csv, writes results/analytic_model_check.csv

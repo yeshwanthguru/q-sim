@@ -784,7 +784,7 @@ The qualitative conclusions survive. With a serial queue no lookahead helps (asy
 plan arrives after its batch has finished) and blocking is 3.2 to 3.5 times slower than greedy. Blocking is worse than
 at constant latency with the same median, because the long tail (maximum 28~s) dominates, and with a parallel queue
 deeper lookahead shrinks the blocking penalty (2.5 to 1.4) but never removes it. Asynchronous planning gains only about 2
-to 5\% at depth 2 to 4 with a parallel queue. We did not test significance. The sample is small, comes from two
+to 5\% at depth 2 to 4 with a parallel queue. We did not test significance, but resampling whole streams (12 streams with all their draws, 5000 resamples) gives 95\% intervals for the empirical-latency medians: 0.980 [0.963, 0.998] for asynchronous planning at $D=2$, 0.947 [0.923, 0.974] at $D=4$, 2.53 [2.43, 2.64] for blocking with a parallel queue at $D=1$ and 3.47 [3.22, 3.67] for blocking with a serial queue. The asynchronous gain at $D=2$ is therefore borderline (the upper end of its interval is 0.998). Resampling the 35 latencies themselves (the median latency has a 95\% interval of 8.3 to 10.1~s) and evaluating the scheduling model of Section~\ref{sec:model} gives intervals of 0.913 to 0.922 for asynchronous planning at $D=4$ and 2.64 to 3.19 for blocking with a serial queue, so the conclusions do not hinge on the exact median. The sample is small, comes from two
 sessions and possibly different devices, and is treated as independent, whereas real queue waits are likely correlated;
 stream$\times$draw rows share instances and are not independent samples.
 
@@ -848,9 +848,9 @@ $[D\,T,\,$ the next grid value$)$, and the other speeds show the same pattern on
 coarse (1, 1.5, 2, 3, 4, 6), the streams share a plan-quality surrogate, and each batch restarts from the start positions.
 
 \subsection{Scaling to 16, 18 and 20 qubits}\label{sec:scale}
-We repeated the main comparison at $n=16$ and $n=18$ (10 instances each, $p=2$, 128 shots, noise $\times1$) using the Aer
-statevector method with its GPU option; the studies up to $n=14$ used the automatic method on the CPU. A first run that
-included $n=20$ stopped before finishing, and $n=20$ was rerun separately with 5 instances (about 5 minutes per instance).
+We repeated the main comparison at $n=16$, 18 and 20 ($p=2$, 128 shots, noise $\times1$; 10, 20 and 30 instances) using the Aer
+statevector method with its GPU option; the studies up to $n=14$ used the automatic method on the CPU. The QAOA angles were tuned on
+the CPU for $n=16$ and 18 and on the GPU for $n=20$ (same algorithm, the angles agreed with the CPU version to about $10^{-4}$ in a check at $n=16$).
 
 \begin{table}[ht]
 \centering\small
@@ -858,22 +858,30 @@ included $n=20$ stopped before finishing, and $n=20$ was rerun separately with 5
 \toprule
 median best-of-128 AR & $n=16$ & $n=18$ & $n=20$\\
 \midrule
-random sampling & 0.907 & 0.884 & 0.888\\
+random sampling & 0.907 & 0.890 & 0.888\\
 local search & 1.000 & 1.000 & 1.000\\
-QAOA ideal & 1.000 & 0.986 & 0.981\\
-QAOA noise $\times1$ & 0.967 & 0.926 & 0.913\\
+QAOA ideal & 1.000 & 0.977 & 0.956\\
+QAOA noise $\times1$ & 0.967 & 0.927 & 0.919\\
 \bottomrule
 \end{tabular}
-\caption{Scaling study (10 instances at $n=16$ and 18, 5 at $n=20$).}
+\caption{Scaling study (10, 20 and 30 instances at $n=16$, 18 and 20).}
 \end{table}
-Noisy QAOA beats random sampling in all 10 instances at $n=16$ and in 7 at $n=18$, and local search beats noisy QAOA in 9
-of 10 instances at both sizes. After Holm correction over the eight paired Wilcoxon tests, noisy QAOA against random sampling
-is significant at $n=16$ ($p=0.016$) but not at $n=18$ (uncorrected $p=0.065$), and local search is significantly better
-than noisy QAOA at both sizes ($p=0.023$). At $n=20$ (5 instances) noisy QAOA is better than random sampling in 4 of 5 instances (median 0.913 against 0.888,
-Holm $p=0.63$) and local search is better in all 5 ($p=0.25$ after Holm); with 5 instances no $n=20$ test can be significant.
-The mean sample ratio of noisy QAOA stays at 0.79 (ideal 0.83 to 0.86). With few instances per size and one noise level,
-this indicates that the advantage over random sampling shrinks as $n$ grows while classical local search stays ahead,
-and it does not establish the trend beyond $n=20$.
+Noisy QAOA beats random sampling in all 10 instances at $n=16$, in 14 of 20 at $n=18$ and in 23 of 30 at $n=20$ (paired Wilcoxon tests,
+Holm-corrected over the four comparisons of each size: $p=0.008$, 0.008 and 0.0003). The median advantage over random sampling shrinks with
+size (0.066, 0.036 and 0.020). Local search is better than noisy QAOA in 9 of 10, 18 of 20 and 30 of 30 instances
+(Holm $p=0.012$, 0.0006 and below $10^{-4}$), and it finds the optimum in nearly every instance. The mean sample ratio of noisy QAOA stays at about 0.79 to 0.80
+(ideal 0.83). The sizes and instance counts differ, so the three rows are not a controlled trend, but they indicate that QAOA's advantage over
+random sampling is still detectable at 20 qubits and keeps shrinking, while classical local search stays ahead of it at every size. They do not establish the trend beyond $n=20$.
+
+\subsection{An exact solver}\label{sec:exact}
+Local search is a heuristic, so we also solved the same two-robot instances exactly. With $z_i=\pm1$ and positive couplings $J_{ij}$, minimising
+the energy is a maximum-cut problem, which we wrote as a mixed-integer program and solved with HiGHS (via SciPy) with a 300~s limit, five
+instances per size (seeds as in the scaling study). The program returned the same optimum as enumeration in all 15 instances with $n\le20$.
+Its median solution times were 0.10, 0.53, 1.9, 5.2, 13 and 34~s at $n=12$, 16, 20, 24, 28 and 32, and at $n=40$ it proved optimality in
+3 of 5 instances within the limit (median 181~s). For comparison, one QAOA instance at $n=18$ took about 70 to 90~s on our simulator including angle tuning.
+This compares an exact classical method with a classical simulation of the quantum circuit, not with a quantum device, but it shows that at the
+sizes studied here neither optimal classical solutions nor good heuristics are the bottleneck. The instances are dense, positively
+weighted maximum-cut problems of the kind a generic solver handles well; harder problem structures could change the picture.
 
 \subsection{Three robots}\label{sec:three}
 To check that the approach is not specific to two robots, we assigned $m\in\{5,6,7\}$ waypoints to three robots
@@ -905,6 +913,30 @@ $m=5,6,7$), and the median makespan ratio to the best found plan is 1.45 to 1.65
 level and one depth, the mapping of code 3 is a bias, and the surrogate is imperfect, so we read it as evidence that the
 two-robot findings carry over to three robots, not as an advantage of QAOA over classical search.
 
+We then varied the noise scale and the QAOA depth on the same instances (Table~\ref{tab:extras}).
+
+\begin{table}[ht]
+\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+instances at the optimum (of 20) & $p=1$, $\times1$ & $p=2$, $\times0.5$ & $p=2$, $\times1$ & $p=2$, $\times2$ & $p=2$, $\times4$ & $p=3$, $\times1$\\
+\midrule
+$m=6$ & 15 & 20 & 17 & 16 & 10 & 18\\
+$m=7$ & 11 & 11 & 11 & 9 & 9 & 5\\
+\bottomrule
+\end{tabular}}
+\caption{Three-robot study, noise scale and depth variants of QAOA with 128 shots. For comparison, random sampling finds the optimum in 9 and 3 instances
+and local search in 16 and 19 instances at $m=6$ and $m=7$.}\label{tab:extras}
+\end{table}
+In the tests below, the metric is the rank of the best-of-128 plan among all assignments (0 is the optimum), paired Wilcoxon tests are Holm-corrected over the 12 tests of each size (six variants against random sampling and against local search), and the earlier two-test values use the best-of-shots approximation ratio instead.
+Halving the noise helps at $m=6$ (20 of 20 instances, $p=0.026$ against random sampling),
+and noise $\times4$ brings QAOA to the level of random sampling (10 against 9). Going from $p=2$ to $p=3$ does not help: it
+lowers the count at $m=7$ from 11 to 5, which is consistent with the deeper circuit accumulating more noise, but we did not test this explanation. At $m=7$ no
+variant reaches local search, which finds the optimum in 19 of 20 instances; $p=3$ is significantly worse than it (Holm $p=0.011$).
+Because the Holm family here has 12 tests per size, the $p=2$, $\times1$ comparison with random sampling at $m=7$ is not
+significant on the rank metric ($p=0.069$), whereas on the approximation ratio it remains significant over the same 12 tests ($p=0.045$), so
+the three-robot advantage over random sampling at $m=7$ depends on the metric and on the correction used.
+
 \subsection{A scheduling model of the thresholds}\label{sec:model}
 The thresholds above can be reproduced by a small model that ignores robot dynamics. A stream has $N$ batches, each lasting
 $T$ when the robots use the greedy planner and $(1-\alpha)T$ when the quantum plan is available from the start. Batch $k$
@@ -916,8 +948,8 @@ $d=T\,[1-\alpha\max(0,1-w/T)]$. For a single task the blocking ratio is $(1-\alp
 once $L/T>\delta+\alpha$.
 
 In steady state this gives three results. (i) With a parallel queue the lag is $w=\max(0,L-DT)$, so the full gain $\alpha$
-is obtained for $L\le DT$ and has vanished at $L=(D+1)T$. (ii) A blocking call with a parallel queue stalls each batch for
-$w=\max\bigl(0,\,[L-D(1-\alpha)T]/(D+1)\bigr)$, so lookahead shrinks the penalty but only by the factor $D+1$. (iii) With a serial
+is obtained for $L\le D(1-\alpha)T$, approximately $L\le DT$, and has vanished at $L=(D+1)T$. (ii) A blocking call with a parallel queue stalls each batch on average for
+$w=\max\bigl(0,\,[L-D(1-\alpha)T]/(D+1)\bigr)$ (the stall alternates between batches, so this is a mean), so lookahead shrinks the penalty but only by the factor $D+1$. (iii) With a serial
 queue the requests finish $L$ apart, so for $L>T$ the lag grows by $L-T$ per batch, an asynchronous plan never arrives in
 time and blocking costs about $L/T$ times greedy, independently of $D$.
 
@@ -932,10 +964,11 @@ with $\alpha$ fitted per speed on $L\le3$~s).}
 With one parameter, $\alpha=0.127$ fitted to the 135 median ratios of the parallel-queue test, the model reproduces them with a mean absolute
 error of 0.0045 and a maximum of 0.015 (Figure~\ref{fig:model}, left). For the single task, $\alpha$ fitted per speed
 ($0.04$ to $0.06$) reproduces the blocking ratios for $L\le3$~s to within 0.015, and the predicted thresholds for a 10\% slowdown, $L/T=0.14$ to 0.16, agree with the
-simulated crossings of 14 to 16\% of $T$ (right). As an out-of-sample check, the same model with $T=3.28$~s and the
+simulated crossings of 14 to 17\% of $T$ (right). As an out-of-sample check, the same model with $T=3.28$~s and the
 constant measured median $L=9.04$~s predicts the 16 total-time ratios of the replay in Section~\ref{sec:replay} to within 0.04
 (for example 1.93 against 1.96 for blocking with a parallel queue and $D=1$, and 2.87 against 2.85 for blocking with a serial queue),
-but it is too optimistic for the asynchronous gain at $D=2$ and 4 (0.98 against 1.00 and 0.92 against 0.95). The model assumes a constant
+but it is systematically too optimistic: for the asynchronous gain at $D=2$ and 4 (0.98 against 1.00 and 0.92 against 0.95) and for blocking
+with a parallel queue (1.93, 1.47 and 1.22 against 1.96, 1.49 and 1.25 for $D=1$, 2 and 4). The model assumes a constant
 batch duration and a linear gain, treats the first $D$ batches of a finite stream approximately, and was fitted on the same
 simulation as it is compared with in the first check. It explains the shape of the thresholds, and it does not say anything
 about plan quality or quantum advantage.
@@ -960,7 +993,7 @@ speeds, come from a coarse grid, and should be re-measured for any other system.
 \section{Discussion and Limitations}
 \begin{itemize}
 \item No evidence of quantum advantage; results are conditional and mostly negative for blocking use.
-\item Scale: 6 to 14 qubits in the main studies and 16 and 18 qubits with 10 instances and 20 qubits with 5 instances in Section~\ref{sec:scale} (at $n=10$ the state space has 1024 elements and can be enumerated).
+\item Scale: 6 to 14 qubits in the main studies and 16, 18 and 20 qubits with 10, 20 and 30 instances in Section~\ref{sec:scale} (at $n=10$ the state space has 1024 elements and can be enumerated).
 \item The main noise model is generic; five device calibration snapshots were also tested. Angles are tuned
 noise-free; a limited noise-aware refinement (60 evaluations) made no difference. Readout mitigation and ZNE recover
 part of the expected-energy gap in simulation, but cannot improve best-of-shots and were tested only on a

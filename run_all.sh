@@ -43,8 +43,12 @@ python experiments/sensitivity.py 12 results/sensitivity.csv 8
 python experiments/classical_strong.py 40 10,12,14 results/classical_strong.csv
 # scale_study benefits from a GPU Aer build: AER_DEVICE=GPU python experiments/scale_study.py ...
 python experiments/analytic_model.py
-python experiments/scale_study.py 10 16,18 results/scale_study.csv 128
-python experiments/scale_study.py 5 20 results/scale_study_n20.csv 128
+python experiments/replay_bootstrap.py
+python experiments/exact_baseline.py 5 12,16,20,24,28,32,40 results/exact_baseline.csv 300
+python experiments/three_robot_extras.py 20 6,7 results/three_robot_extras.csv 128 6
+python experiments/scale_study.py 10 16 results/scale_study.csv 128
+python experiments/scale_study.py 20 18 results/scale_study_n18_20inst.csv 128
+AER_DEVICE=GPU TUNE_DEVICE=GPU python experiments/scale_study.py 30 20 results/scale_study_n20_gpu30.csv 128   # n=20 needs the CuPy angle tuning (experiments/gpu_tune.py)
 python experiments/parallel_queue_test.py 12 results/parallel_queue_test.csv 4
 python experiments/classical_tuned.py 40 10,12,14   # needs results/classical_strong.csv from the line above
 python experiments/three_robot_study.py 20 5,6,7 results/three_robot_study.csv 128 3

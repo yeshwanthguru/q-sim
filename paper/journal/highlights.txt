@@ -1,0 +1,5 @@
+Quantum planner calls cost latency that a robot control loop must pay for
+Blocking calls hurt beyond about 15% of the task duration
+Serial QPU queues stop lookahead from helping once latency exceeds task time
+A scheduling model reproduces the latency thresholds from simulation
+Live IBM hardware loop: blocking planner was 3.5 times slower than greedy
