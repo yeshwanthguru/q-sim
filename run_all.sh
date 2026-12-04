@@ -12,6 +12,13 @@ if [ "${1:-}" = "--quick" ]; then
   python experiments/mitigation.py 2 8 2048 "$R/mitigation.csv"
   python experiments/device_multi.py 1 8 "$R/device_multi.csv"
   python experiments/lookahead_study.py 2 4 8 "$R/lookahead.csv" 5,10 1,2
+  python experiments/classical_strong.py 2 8 "$R/classical_strong.csv"
+  python experiments/scale_study.py 1 8 "$R/scale_study.csv" 32
+  python experiments/sensitivity.py 1 "$R/sensitivity.csv" 1
+  python experiments/latency_replay.py 1 4 4 2 "$R/latency_replay.csv"
+  python experiments/parallel_queue_test.py 1 "$R/parallel_queue_test.csv" 1
+  python experiments/three_robot_study.py 1 4 "$R/three_robot_study.csv" 32 1
+  # classical_tuned.py is not run in --quick: its output paths are hard-coded to results/ (it would overwrite them)
   exit 0
 fi
 
@@ -31,6 +38,15 @@ python experiments/lookahead_study.py 12 16 10 results/lookahead.csv
 python experiments/lookahead_study.py 12 16 10 results/lookahead_threshold.csv 0.5,1,2,3.5,5,10 1,2,3,4
 python experiments/mitigation.py 20 10,12,14 8192 results/mitigation.csv
 python experiments/holm_corrections.py
+python experiments/latency_replay.py 12 8 10 5 results/latency_replay.csv
+python experiments/sensitivity.py 12 results/sensitivity.csv 8
+python experiments/classical_strong.py 40 10,12,14 results/classical_strong.csv
+# scale_study benefits from a GPU Aer build: AER_DEVICE=GPU python experiments/scale_study.py ...
+python experiments/scale_study.py 10 16,18,20 results/scale_study.csv 128
+python experiments/parallel_queue_test.py 12 results/parallel_queue_test.csv 4
+python experiments/classical_tuned.py 40 10,12,14   # needs results/classical_strong.csv from the line above
+python experiments/three_robot_study.py 20 5,6,7 results/three_robot_study.csv 128 3
+# (experiments/make_fig_live.py needs IBM access and is intentionally not run here)
 python experiments/make_figures.py
 python experiments/render_frames.py --latency 1.0 --out figures/fig_frames.png
 python experiments/make_fig_hw.py

@@ -56,6 +56,17 @@ python experiments/make_fig_hw.py
 `./run_all.sh` runs the tests and every command above (hours); `./run_all.sh --quick` is a tiny smoke run that
 writes to `results/quick/`.
 
+### Clean-room check
+
+`bash scripts/reproduce_check.sh` (Linux/WSL) copies the repository into `~/repro_check/<timestamp>/`, builds a fresh
+virtual environment from `requirements.txt`, then runs `pytest -q tests` and `bash run_all.sh --quick`, and prints
+pass/fail per step (a few minutes). The full `run_all.sh` takes hours; `scale_study.py` benefits from a GPU Aer
+build (`AER_DEVICE=GPU`).
+
+## Citing
+
+If you use this code or data, please cite it using `CITATION.cff` (GitHub's "Cite this repository" button reads it).
+
 ## Real hardware (small validation)
 
 `quantum_poc/ibm_backend.py` and `experiments/hw_timing.py` submit the same QAOA circuits to an IBM Quantum

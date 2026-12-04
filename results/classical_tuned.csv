@@ -1,0 +1,721 @@
+method,n,inst,gap,optimal,evals_true,evals_surrogate,config
+SA-true-tuned,10,0,1.0447880465298942,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,0,1.0447880465298942,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,0,1.242480274578709,0.0,56,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,0,1.242480274578709,0.0,56,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,0,1.0,1.0,114,0,from classical_strong.csv
+exact-enumeration,10,0,1.0,1.0,1024,0,-
+SA-true-tuned,10,1,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,1,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,1,1.0402132879591117,0.0,61,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,1,1.0402132879591117,0.0,61,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,1,1.0,1.0,114,0,from classical_strong.csv
+exact-enumeration,10,1,1.0,1.0,1024,0,-
+SA-true-tuned,10,2,1.1715791540552338,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,2,1.1715791540552338,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,2,1.2175460861361882,0.0,51,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,2,1.2175460861361882,0.0,51,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,2,1.0,1.0,118,0,from classical_strong.csv
+exact-enumeration,10,2,1.0,1.0,1024,0,-
+SA-true-tuned,10,3,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,3,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,3,1.1521356278067956,0.0,88,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,3,1.1521356278067956,0.0,88,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,3,1.0,1.0,117,0,from classical_strong.csv
+exact-enumeration,10,3,1.0,1.0,1024,0,-
+SA-true-tuned,10,4,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,4,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,4,1.014825998443888,0.0,64,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,4,1.014825998443888,0.0,64,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,4,1.0,1.0,102,0,from classical_strong.csv
+exact-enumeration,10,4,1.0,1.0,1024,0,-
+SA-true-tuned,10,5,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,5,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,5,1.0,1.0,63,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,5,1.0,1.0,63,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,5,1.009006500071167,0.0,114,0,from classical_strong.csv
+exact-enumeration,10,5,1.0,1.0,1024,0,-
+SA-true-tuned,10,6,1.124307427704248,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,6,1.124307427704248,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,6,1.1600954884074992,0.0,86,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,6,1.1600954884074992,0.0,86,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,6,1.0,1.0,117,0,from classical_strong.csv
+exact-enumeration,10,6,1.0,1.0,1024,0,-
+SA-true-tuned,10,7,1.1024972670641926,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,7,1.1024972670641926,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,7,1.0791205762699705,0.0,56,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,7,1.0791205762699705,0.0,56,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,7,1.0,1.0,117,0,from classical_strong.csv
+exact-enumeration,10,7,1.0,1.0,1024,0,-
+SA-true-tuned,10,8,1.138315870795997,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,8,1.138315870795997,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,8,1.2045504346204383,0.0,70,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,8,1.2045504346204383,0.0,70,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,8,1.0917971481851292,0.0,114,0,from classical_strong.csv
+exact-enumeration,10,8,1.0,1.0,1024,0,-
+SA-true-tuned,10,9,1.0928365986029536,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,9,1.0928365986029536,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,9,1.0,1.0,52,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,9,1.0,1.0,52,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,9,1.008226810463909,0.0,107,0,from classical_strong.csv
+exact-enumeration,10,9,1.0,1.0,1024,0,-
+SA-true-tuned,10,10,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,10,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,10,1.0,1.0,75,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,10,1.0,1.0,75,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,10,1.0,1.0,120,0,from classical_strong.csv
+exact-enumeration,10,10,1.0,1.0,1024,0,-
+SA-true-tuned,10,11,1.0985497880530892,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,11,1.0985497880530892,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,11,1.0183613274812113,0.0,64,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,11,1.0183613274812113,0.0,64,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,11,1.0430604184002512,0.0,114,0,from classical_strong.csv
+exact-enumeration,10,11,1.0,1.0,1024,0,-
+SA-true-tuned,10,12,1.2294927489377059,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,12,1.2294927489377059,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,12,1.0394287614443436,0.0,95,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,12,1.0394287614443436,0.0,95,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,12,1.2320604565582223,0.0,110,0,from classical_strong.csv
+exact-enumeration,10,12,1.0,1.0,1024,0,-
+SA-true-tuned,10,13,1.0567345991756094,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,13,1.0567345991756094,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,13,1.08131362771505,0.0,63,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,13,1.08131362771505,0.0,63,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,13,1.0454638697145084,0.0,115,0,from classical_strong.csv
+exact-enumeration,10,13,1.0,1.0,1024,0,-
+SA-true-tuned,10,14,1.1422823214881053,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,14,1.1422823214881053,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,14,1.0,1.0,56,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,14,1.0,1.0,56,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,14,1.0,1.0,112,0,from classical_strong.csv
+exact-enumeration,10,14,1.0,1.0,1024,0,-
+SA-true-tuned,10,15,1.2055498185080051,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,15,1.2055498185080051,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,15,1.118004423891569,0.0,49,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,15,1.118004423891569,0.0,49,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,15,1.0776571927330596,0.0,115,0,from classical_strong.csv
+exact-enumeration,10,15,1.0,1.0,1024,0,-
+SA-true-tuned,10,16,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,16,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,16,1.0,1.0,75,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,16,1.0,1.0,75,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,16,1.1310955117505674,0.0,113,0,from classical_strong.csv
+exact-enumeration,10,16,1.0,1.0,1024,0,-
+SA-true-tuned,10,17,1.0586558279392408,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,17,1.0586558279392408,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,17,1.0,1.0,40,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,17,1.0,1.0,40,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,17,1.0586558279392408,0.0,117,0,from classical_strong.csv
+exact-enumeration,10,17,1.0,1.0,1024,0,-
+SA-true-tuned,10,18,1.0613788693681667,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,18,1.0613788693681667,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,18,1.0,1.0,91,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,18,1.0,1.0,91,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,18,1.0,1.0,113,0,from classical_strong.csv
+exact-enumeration,10,18,1.0,1.0,1024,0,-
+SA-true-tuned,10,19,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,19,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,19,1.0,1.0,48,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,19,1.0,1.0,48,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,19,1.0,1.0,114,0,from classical_strong.csv
+exact-enumeration,10,19,1.0,1.0,1024,0,-
+SA-true-tuned,10,20,1.009763007736763,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,20,1.009763007736763,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,20,1.031795016478601,0.0,90,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,20,1.031795016478601,0.0,90,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,20,1.0,1.0,114,0,from classical_strong.csv
+exact-enumeration,10,20,1.0,1.0,1024,0,-
+SA-true-tuned,10,21,1.1870720618658093,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,21,1.1870720618658093,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,21,1.19623853608543,0.0,49,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,21,1.19623853608543,0.0,49,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,21,1.0,1.0,108,0,from classical_strong.csv
+exact-enumeration,10,21,1.0,1.0,1024,0,-
+SA-true-tuned,10,22,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,22,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,22,1.0161735841995487,0.0,56,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,22,1.0161735841995487,0.0,56,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,22,1.0,1.0,113,0,from classical_strong.csv
+exact-enumeration,10,22,1.0,1.0,1024,0,-
+SA-true-tuned,10,23,1.1270596683481606,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,23,1.1270596683481606,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,23,1.065666589889574,0.0,85,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,23,1.065666589889574,0.0,85,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,23,1.0843646504880295,0.0,119,0,from classical_strong.csv
+exact-enumeration,10,23,1.0,1.0,1024,0,-
+SA-true-tuned,10,24,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,24,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,24,1.0943927366333484,0.0,81,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,24,1.0943927366333484,0.0,81,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,24,1.0873018443564024,0.0,113,0,from classical_strong.csv
+exact-enumeration,10,24,1.0,1.0,1024,0,-
+SA-true-tuned,10,25,1.073303088868071,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,25,1.073303088868071,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,25,1.0,1.0,75,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,25,1.0,1.0,75,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,25,1.0,1.0,120,0,from classical_strong.csv
+exact-enumeration,10,25,1.0,1.0,1024,0,-
+SA-true-tuned,10,26,1.317607137332081,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,26,1.317607137332081,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,26,1.391022311145974,0.0,67,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,26,1.391022311145974,0.0,67,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,26,1.2799854260828651,0.0,107,0,from classical_strong.csv
+exact-enumeration,10,26,1.0,1.0,1024,0,-
+SA-true-tuned,10,27,1.1394170577490663,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,27,1.1394170577490663,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,27,1.107285991420158,0.0,52,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,27,1.107285991420158,0.0,52,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,27,1.0224062503954223,0.0,117,0,from classical_strong.csv
+exact-enumeration,10,27,1.0,1.0,1024,0,-
+SA-true-tuned,10,28,1.3004867581468054,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,28,1.3004867581468054,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,28,1.2074215394071872,0.0,46,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,28,1.2074215394071872,0.0,46,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,28,1.2074215394071872,0.0,109,0,from classical_strong.csv
+exact-enumeration,10,28,1.0,1.0,1024,0,-
+SA-true-tuned,10,29,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,29,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,29,1.2587809695277294,0.0,45,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,29,1.2587809695277294,0.0,45,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,29,1.2351916269749856,0.0,104,0,from classical_strong.csv
+exact-enumeration,10,29,1.0,1.0,1024,0,-
+SA-true-tuned,10,30,1.0860915776146847,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,30,1.0860915776146847,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,30,1.124763574396636,0.0,77,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,30,1.124763574396636,0.0,77,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,30,1.0,1.0,119,0,from classical_strong.csv
+exact-enumeration,10,30,1.0,1.0,1024,0,-
+SA-true-tuned,10,31,1.1445791830338388,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,31,1.1445791830338388,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,31,1.1445791830338388,0.0,63,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,31,1.1445791830338388,0.0,63,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,31,1.0,1.0,112,0,from classical_strong.csv
+exact-enumeration,10,31,1.0,1.0,1024,0,-
+SA-true-tuned,10,32,1.1191099857345022,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,32,1.1191099857345022,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,32,1.0827722602499172,0.0,43,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,32,1.0827722602499172,0.0,43,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,32,1.0,1.0,110,0,from classical_strong.csv
+exact-enumeration,10,32,1.0,1.0,1024,0,-
+SA-true-tuned,10,33,1.0099920016585102,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,33,1.0099920016585102,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,33,1.0099920016585102,0.0,46,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,33,1.0099920016585102,0.0,46,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,33,1.0,1.0,110,0,from classical_strong.csv
+exact-enumeration,10,33,1.0,1.0,1024,0,-
+SA-true-tuned,10,34,1.2678285920777579,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,34,1.2678285920777579,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,34,1.0388554632961535,0.0,89,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,34,1.0388554632961535,0.0,89,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,34,1.0,1.0,115,0,from classical_strong.csv
+exact-enumeration,10,34,1.0,1.0,1024,0,-
+SA-true-tuned,10,35,1.16505535920833,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,35,1.16505535920833,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,35,1.1503344005060396,0.0,66,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,35,1.1503344005060396,0.0,66,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,35,1.0850331959599016,0.0,118,0,from classical_strong.csv
+exact-enumeration,10,35,1.0,1.0,1024,0,-
+SA-true-tuned,10,36,1.0344302501525544,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,36,1.0344302501525544,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,36,1.0,1.0,72,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,36,1.0,1.0,72,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,36,1.0344302501525544,0.0,117,0,from classical_strong.csv
+exact-enumeration,10,36,1.0,1.0,1024,0,-
+SA-true-tuned,10,37,1.1196442576948165,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,37,1.1196442576948165,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,37,1.1196442576948165,0.0,70,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,37,1.1196442576948165,0.0,70,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,37,1.0,1.0,113,0,from classical_strong.csv
+exact-enumeration,10,37,1.0,1.0,1024,0,-
+SA-true-tuned,10,38,1.0585852846114343,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,38,1.0585852846114343,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,38,1.1613476013624657,0.0,50,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,38,1.1613476013624657,0.0,50,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,38,1.0301194414992192,0.0,118,0,from classical_strong.csv
+exact-enumeration,10,38,1.0,1.0,1024,0,-
+SA-true-tuned,10,39,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,10,39,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,10,39,1.1741400539239177,0.0,70,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,10,39,1.1741400539239177,0.0,70,128,"final=0.3,T0x=0.5,restarts=1x128"
+QAOA-noisy-x1+rerank,10,39,1.0148977314008703,0.0,117,0,from classical_strong.csv
+exact-enumeration,10,39,1.0,1.0,1024,0,-
+SA-true-tuned,12,0,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,0,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,0,1.1484508004667098,0.0,60,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,0,1.1484508004667098,0.0,98,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,0,1.1033991952060953,0.0,125,0,from classical_strong.csv
+exact-enumeration,12,0,1.0,1.0,4096,0,-
+SA-true-tuned,12,1,1.1259158149349,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,1,1.1259158149349,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,1,1.1235292914070076,0.0,60,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,1,1.0637326195194388,0.0,96,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,1,1.0208729373626484,0.0,124,0,from classical_strong.csv
+exact-enumeration,12,1,1.0,1.0,4096,0,-
+SA-true-tuned,12,2,1.3076860500589187,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,2,1.3076860500589187,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,2,1.0,1.0,42,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,2,1.0,1.0,88,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,2,1.3076860500589187,0.0,122,0,from classical_strong.csv
+exact-enumeration,12,2,1.0,1.0,4096,0,-
+SA-true-tuned,12,3,1.1112501885389152,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,3,1.1112501885389152,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,3,1.10219817191759,0.0,88,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,3,1.0646963637412004,0.0,93,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,3,1.0,1.0,127,0,from classical_strong.csv
+exact-enumeration,12,3,1.0,1.0,4096,0,-
+SA-true-tuned,12,4,1.1210015714228296,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,4,1.1210015714228296,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,4,1.1477676686383043,0.0,71,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,4,1.1319460634357306,0.0,87,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,4,1.1274611449821554,0.0,126,0,from classical_strong.csv
+exact-enumeration,12,4,1.0,1.0,4096,0,-
+SA-true-tuned,12,5,1.1057862502683775,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,5,1.1057862502683775,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,5,1.0167817652988211,0.0,83,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,5,1.0838419757727265,0.0,100,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,5,1.0832685781891915,0.0,124,0,from classical_strong.csv
+exact-enumeration,12,5,1.0,1.0,4096,0,-
+SA-true-tuned,12,6,1.1944280173967312,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,6,1.1944280173967312,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,6,1.0,1.0,73,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,6,1.0497186695636935,0.0,99,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,6,1.0,1.0,124,0,from classical_strong.csv
+exact-enumeration,12,6,1.0,1.0,4096,0,-
+SA-true-tuned,12,7,1.3038739594286115,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,7,1.3038739594286115,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,7,1.0,1.0,51,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,7,1.2322825137938682,0.0,87,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,7,1.243779387317854,0.0,125,0,from classical_strong.csv
+exact-enumeration,12,7,1.0,1.0,4096,0,-
+SA-true-tuned,12,8,1.2062522425376876,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,8,1.2062522425376876,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,8,1.267697515022755,0.0,66,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,8,1.2581596959820631,0.0,87,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,8,1.180435356139058,0.0,122,0,from classical_strong.csv
+exact-enumeration,12,8,1.0,1.0,4096,0,-
+SA-true-tuned,12,9,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,9,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,9,1.0,1.0,81,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,9,1.0544896185813035,0.0,100,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,9,1.0798892166031464,0.0,128,0,from classical_strong.csv
+exact-enumeration,12,9,1.0,1.0,4096,0,-
+SA-true-tuned,12,10,1.2846322432693138,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,10,1.2846322432693138,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,10,1.1553927046469104,0.0,71,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,10,1.1826664592931617,0.0,103,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,10,1.0,1.0,126,0,from classical_strong.csv
+exact-enumeration,12,10,1.0,1.0,4096,0,-
+SA-true-tuned,12,11,1.0754321595731042,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,11,1.0754321595731042,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,11,1.1287595800224945,0.0,81,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,11,1.1287595800224945,0.0,98,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,11,1.0729635560373727,0.0,125,0,from classical_strong.csv
+exact-enumeration,12,11,1.0,1.0,4096,0,-
+SA-true-tuned,12,12,1.2079576855567236,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,12,1.2079576855567236,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,12,1.1191056323580146,0.0,83,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,12,1.16471236294081,0.0,102,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,12,1.0521696834571561,0.0,126,0,from classical_strong.csv
+exact-enumeration,12,12,1.0,1.0,4096,0,-
+SA-true-tuned,12,13,1.5124109520382634,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,13,1.5124109520382634,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,13,1.0997041029711663,0.0,44,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,13,1.1001329379783005,0.0,89,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,13,1.0,1.0,126,0,from classical_strong.csv
+exact-enumeration,12,13,1.0,1.0,4096,0,-
+SA-true-tuned,12,14,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,14,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,14,1.0137988346151987,0.0,71,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,14,1.1812686391910858,0.0,91,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,14,1.0137988346151987,0.0,124,0,from classical_strong.csv
+exact-enumeration,12,14,1.0,1.0,4096,0,-
+SA-true-tuned,12,15,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,15,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,15,1.0172161499381842,0.0,77,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,15,1.0,1.0,93,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,15,1.0172161499381842,0.0,125,0,from classical_strong.csv
+exact-enumeration,12,15,1.0,1.0,4096,0,-
+SA-true-tuned,12,16,1.2047918180457828,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,16,1.2047918180457828,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,16,1.0,1.0,60,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,16,1.0,1.0,89,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,16,1.2047918180457828,0.0,123,0,from classical_strong.csv
+exact-enumeration,12,16,1.0,1.0,4096,0,-
+SA-true-tuned,12,17,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,17,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,17,1.0373223849775022,0.0,65,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,17,1.0505689358926769,0.0,90,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,17,1.0643571253756272,0.0,127,0,from classical_strong.csv
+exact-enumeration,12,17,1.0,1.0,4096,0,-
+SA-true-tuned,12,18,1.3690085342604068,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,18,1.3690085342604068,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,18,1.2085115744819488,0.0,70,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,18,1.2420713310965719,0.0,79,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,18,1.2203160459646987,0.0,126,0,from classical_strong.csv
+exact-enumeration,12,18,1.0,1.0,4096,0,-
+SA-true-tuned,12,19,1.0819969224042971,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,19,1.0819969224042971,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,19,1.1829485400408981,0.0,60,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,19,1.1829485400408981,0.0,99,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,19,1.1069741443647798,0.0,127,0,from classical_strong.csv
+exact-enumeration,12,19,1.0,1.0,4096,0,-
+SA-true-tuned,12,20,1.0813739559822637,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,20,1.0813739559822637,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,20,1.0,1.0,81,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,20,1.0825409538659774,0.0,86,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,20,1.0,1.0,120,0,from classical_strong.csv
+exact-enumeration,12,20,1.0,1.0,4096,0,-
+SA-true-tuned,12,21,1.1407464235634934,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,21,1.1407464235634934,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,21,1.00874382805958,0.0,89,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,21,1.2167556475121857,0.0,102,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,21,1.0,1.0,123,0,from classical_strong.csv
+exact-enumeration,12,21,1.0,1.0,4096,0,-
+SA-true-tuned,12,22,1.0513324706133895,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,22,1.0513324706133895,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,22,1.0360554629747103,0.0,95,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,22,1.0805259795363935,0.0,101,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,22,1.0360554629747103,0.0,123,0,from classical_strong.csv
+exact-enumeration,12,22,1.0,1.0,4096,0,-
+SA-true-tuned,12,23,1.0663728344552865,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,23,1.0663728344552865,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,23,1.0921970399324046,0.0,98,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,23,1.1664369384821403,0.0,105,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,23,1.0921970399324046,0.0,126,0,from classical_strong.csv
+exact-enumeration,12,23,1.0,1.0,4096,0,-
+SA-true-tuned,12,24,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,24,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,24,1.0,1.0,56,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,24,1.0,1.0,91,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,24,1.1999200857443364,0.0,123,0,from classical_strong.csv
+exact-enumeration,12,24,1.0,1.0,4096,0,-
+SA-true-tuned,12,25,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,25,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,25,1.0,1.0,88,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,25,1.0,1.0,89,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,25,1.0448514872301087,0.0,122,0,from classical_strong.csv
+exact-enumeration,12,25,1.0,1.0,4096,0,-
+SA-true-tuned,12,26,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,26,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,26,1.0067419134460591,0.0,65,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,26,1.1076054392027905,0.0,100,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,26,1.0805545992669914,0.0,125,0,from classical_strong.csv
+exact-enumeration,12,26,1.0,1.0,4096,0,-
+SA-true-tuned,12,27,1.1626260593207054,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,27,1.1626260593207054,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,27,1.1086143733392613,0.0,62,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,27,1.1533430861873684,0.0,93,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,27,1.193185208685372,0.0,125,0,from classical_strong.csv
+exact-enumeration,12,27,1.0,1.0,4096,0,-
+SA-true-tuned,12,28,1.0526859308657188,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,28,1.0526859308657188,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,28,1.1126603544768707,0.0,83,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,28,1.1126603544768707,0.0,85,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,28,1.0674438288125694,0.0,124,0,from classical_strong.csv
+exact-enumeration,12,28,1.0,1.0,4096,0,-
+SA-true-tuned,12,29,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,29,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,29,1.0384273350873932,0.0,78,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,29,1.0,1.0,90,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,29,1.0,1.0,122,0,from classical_strong.csv
+exact-enumeration,12,29,1.0,1.0,4096,0,-
+SA-true-tuned,12,30,1.2734843528262425,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,30,1.2734843528262425,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,30,1.0,1.0,77,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,30,1.251023992699403,0.0,94,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,30,1.1821787015004728,0.0,124,0,from classical_strong.csv
+exact-enumeration,12,30,1.0,1.0,4096,0,-
+SA-true-tuned,12,31,1.3776808680371342,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,31,1.3776808680371342,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,31,1.3898871452539627,0.0,68,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,31,1.4062321767754646,0.0,85,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,31,1.299156804625913,0.0,117,0,from classical_strong.csv
+exact-enumeration,12,31,1.0,1.0,4096,0,-
+SA-true-tuned,12,32,1.0843906636046132,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,32,1.0843906636046132,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,32,1.0,1.0,89,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,32,1.0,1.0,92,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,32,1.0799486556323816,0.0,124,0,from classical_strong.csv
+exact-enumeration,12,32,1.0,1.0,4096,0,-
+SA-true-tuned,12,33,1.1239620688776115,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,33,1.1239620688776115,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,33,1.1691741520807515,0.0,64,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,33,1.1934007103510245,0.0,100,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,33,1.1342963634249206,0.0,127,0,from classical_strong.csv
+exact-enumeration,12,33,1.0,1.0,4096,0,-
+SA-true-tuned,12,34,1.1103724471395195,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,34,1.1103724471395195,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,34,1.1359229019080854,0.0,73,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,34,1.1359229019080854,0.0,84,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,34,1.0523186608499184,0.0,121,0,from classical_strong.csv
+exact-enumeration,12,34,1.0,1.0,4096,0,-
+SA-true-tuned,12,35,1.3524056467359324,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,35,1.3524056467359324,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,35,1.1242237059103957,0.0,68,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,35,1.2685576856287086,0.0,96,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,35,1.1242237059103957,0.0,126,0,from classical_strong.csv
+exact-enumeration,12,35,1.0,1.0,4096,0,-
+SA-true-tuned,12,36,1.1497324577483399,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,36,1.1497324577483399,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,36,1.0954547110788284,0.0,56,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,36,1.019943187242768,0.0,90,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,36,1.2208954418047469,0.0,124,0,from classical_strong.csv
+exact-enumeration,12,36,1.0,1.0,4096,0,-
+SA-true-tuned,12,37,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,37,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,37,1.0351627303715492,0.0,56,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,37,1.0351627303715492,0.0,83,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,37,1.072522388425446,0.0,125,0,from classical_strong.csv
+exact-enumeration,12,37,1.0,1.0,4096,0,-
+SA-true-tuned,12,38,1.2865406771065104,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,38,1.2865406771065104,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,38,1.0492596569384498,0.0,87,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,38,1.0492596569384498,0.0,93,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,38,1.0,1.0,127,0,from classical_strong.csv
+exact-enumeration,12,38,1.0,1.0,4096,0,-
+SA-true-tuned,12,39,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,12,39,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,12,39,1.1058212106034946,0.0,74,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,12,39,1.021304682407515,0.0,81,128,"final=0.1,T0x=1.0,restarts=2x64"
+QAOA-noisy-x1+rerank,12,39,1.0,1.0,126,0,from classical_strong.csv
+exact-enumeration,12,39,1.0,1.0,4096,0,-
+SA-true-tuned,14,0,1.1091863223199994,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,0,1.1990512175890993,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,0,1.0,1.0,82,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,0,1.125547943306677,0.0,96,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,0,1.1902597768297378,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,0,1.0,1.0,16384,0,-
+SA-true-tuned,14,1,1.1950010478069044,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,1,1.2165771134205838,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,1,1.149612043921645,0.0,96,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,1,1.1061230837296148,0.0,106,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,1,1.2165771134205838,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,1,1.0,1.0,16384,0,-
+SA-true-tuned,14,2,1.1040145227268983,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,2,1.0760369380398453,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,2,1.0892762371395979,0.0,75,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,2,1.0892762371395979,0.0,106,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,2,1.1700862418791478,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,2,1.0,1.0,16384,0,-
+SA-true-tuned,14,3,1.294223714945085,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,3,1.328669839699761,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,3,1.0483483862426037,0.0,84,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,3,1.1403465760047062,0.0,80,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,3,1.189882646538816,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,3,1.0,1.0,16384,0,-
+SA-true-tuned,14,4,1.079920117697786,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,4,1.0093582622779451,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,4,1.0793013937029292,0.0,101,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,4,1.140858594924063,0.0,104,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,4,1.0093582622779451,0.0,126,0,from classical_strong.csv
+exact-enumeration,14,4,1.0,1.0,16384,0,-
+SA-true-tuned,14,5,1.2220081744701836,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,5,1.0,1.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,5,1.316111101961051,0.0,88,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,5,1.2254705056332065,0.0,96,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,5,1.22704595126863,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,5,1.0,1.0,16384,0,-
+SA-true-tuned,14,6,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,6,1.0,1.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,6,1.1066257333115768,0.0,88,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,6,1.211558543994876,0.0,81,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,6,1.208325973553042,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,6,1.0,1.0,16384,0,-
+SA-true-tuned,14,7,1.2559171556108877,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,7,1.1788819226925518,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,7,1.1121372186256016,0.0,80,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,7,1.0,1.0,84,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,7,1.2597732318411428,0.0,126,0,from classical_strong.csv
+exact-enumeration,14,7,1.0,1.0,16384,0,-
+SA-true-tuned,14,8,1.1762925751755413,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,8,1.0979731584617907,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,8,1.1762925751755413,0.0,51,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,8,1.1487648028135007,0.0,82,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,8,1.123595365745186,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,8,1.0,1.0,16384,0,-
+SA-true-tuned,14,9,1.005067377126409,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,9,1.0229092547628058,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,9,1.0246913797671644,0.0,87,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,9,1.0246913797671644,0.0,106,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,9,1.1831934761740421,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,9,1.0,1.0,16384,0,-
+SA-true-tuned,14,10,1.1825399438391686,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,10,1.2068156041000526,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,10,1.2088734162642998,0.0,62,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,10,1.202302433440868,0.0,70,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,10,1.1504002447319723,0.0,125,0,from classical_strong.csv
+exact-enumeration,14,10,1.0,1.0,16384,0,-
+SA-true-tuned,14,11,1.1879884267880059,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,11,1.0,1.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,11,1.0022940548354875,0.0,66,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,11,1.1096304796348126,0.0,91,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,11,1.0857070679223462,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,11,1.0,1.0,16384,0,-
+SA-true-tuned,14,12,1.0898223866831152,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,12,1.2555104209710084,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,12,1.1854958890601628,0.0,80,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,12,1.0490615124210836,0.0,91,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,12,1.1315940334051529,0.0,126,0,from classical_strong.csv
+exact-enumeration,14,12,1.0,1.0,16384,0,-
+SA-true-tuned,14,13,1.0056357326823537,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,13,1.0056357326823537,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,13,1.0525721138817967,0.0,98,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,13,1.152045979333928,0.0,87,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,13,1.152045979333928,0.0,126,0,from classical_strong.csv
+exact-enumeration,14,13,1.0,1.0,16384,0,-
+SA-true-tuned,14,14,1.2839725316360098,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,14,1.2279611510982698,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,14,1.2387333775740965,0.0,87,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,14,1.2387333775740965,0.0,86,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,14,1.3565193878584256,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,14,1.0,1.0,16384,0,-
+SA-true-tuned,14,15,1.2349810519355453,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,15,1.2705673401544366,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,15,1.174652498782299,0.0,88,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,15,1.1295034655628988,0.0,103,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,15,1.178891060757969,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,15,1.0,1.0,16384,0,-
+SA-true-tuned,14,16,1.115679055929721,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,16,1.115679055929721,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,16,1.000145934251431,0.0,94,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,16,1.0120324561142338,0.0,83,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,16,1.107173714216239,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,16,1.0,1.0,16384,0,-
+SA-true-tuned,14,17,1.1557605861371503,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,17,1.1557605861371503,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,17,1.0637036809895637,0.0,67,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,17,1.0637036809895637,0.0,78,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,17,1.166660258129458,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,17,1.0,1.0,16384,0,-
+SA-true-tuned,14,18,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,18,1.0,1.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,18,1.255256450833185,0.0,114,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,18,1.2307321884517795,0.0,110,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,18,1.1228685373340606,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,18,1.0,1.0,16384,0,-
+SA-true-tuned,14,19,1.1717122017509565,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,19,1.2053538179140084,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,19,1.1518719035354705,0.0,83,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,19,1.1518719035354705,0.0,108,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,19,1.2062383304104007,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,19,1.0,1.0,16384,0,-
+SA-true-tuned,14,20,1.1545157188563844,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,20,1.149565880104672,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,20,1.0829891663108389,0.0,92,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,20,1.0832276635283666,0.0,85,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,20,1.1567224146789539,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,20,1.0,1.0,16384,0,-
+SA-true-tuned,14,21,1.2367736824121254,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,21,1.0422667628131943,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,21,1.1644542840800893,0.0,84,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,21,1.1914977652656613,0.0,96,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,21,1.1910613626885864,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,21,1.0,1.0,16384,0,-
+SA-true-tuned,14,22,1.2303463421630192,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,22,1.2417782427265311,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,22,1.1990723402478343,0.0,95,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,22,1.112122166707707,0.0,89,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,22,1.1830638208284676,0.0,126,0,from classical_strong.csv
+exact-enumeration,14,22,1.0,1.0,16384,0,-
+SA-true-tuned,14,23,1.121085834109957,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,23,1.0813132748854264,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,23,1.01430683867586,0.0,86,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,23,1.01430683867586,0.0,83,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,23,1.0931995263269945,0.0,125,0,from classical_strong.csv
+exact-enumeration,14,23,1.0,1.0,16384,0,-
+SA-true-tuned,14,24,1.2489425305620807,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,24,1.1801770677108459,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,24,1.221128610269096,0.0,106,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,24,1.2253291858909232,0.0,87,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,24,1.1939994148741448,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,24,1.0,1.0,16384,0,-
+SA-true-tuned,14,25,1.3416163687156404,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,25,1.1630240998799495,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,25,1.1152907107057572,0.0,104,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,25,1.2961953791541772,0.0,100,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,25,1.295064394703848,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,25,1.0,1.0,16384,0,-
+SA-true-tuned,14,26,1.246930355324262,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,26,1.1278763728999637,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,26,1.1146746625964645,0.0,100,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,26,1.0,1.0,85,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,26,1.0467692253553529,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,26,1.0,1.0,16384,0,-
+SA-true-tuned,14,27,1.0,1.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,27,1.1005186655053998,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,27,1.3297093836101492,0.0,51,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,27,1.0538162081090972,0.0,93,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,27,1.267168186383611,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,27,1.0,1.0,16384,0,-
+SA-true-tuned,14,28,1.1500657983462457,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,28,1.10553011280338,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,28,1.1328082698622337,0.0,70,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,28,1.1356351885163838,0.0,87,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,28,1.1573021368214633,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,28,1.0,1.0,16384,0,-
+SA-true-tuned,14,29,1.2162088960282096,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,29,1.176016377975453,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,29,1.2918498931357525,0.0,96,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,29,1.05904778548582,0.0,95,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,29,1.2144512463981199,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,29,1.0,1.0,16384,0,-
+SA-true-tuned,14,30,1.3479007680833204,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,30,1.3479007680833204,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,30,1.2887958417018899,0.0,95,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,30,1.170539964296967,0.0,99,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,30,1.1313221218680085,0.0,125,0,from classical_strong.csv
+exact-enumeration,14,30,1.0,1.0,16384,0,-
+SA-true-tuned,14,31,1.0171849800157042,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,31,1.2954519312535155,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,31,1.2662914392087605,0.0,88,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,31,1.276615746609248,0.0,84,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,31,1.2312868110879363,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,31,1.0,1.0,16384,0,-
+SA-true-tuned,14,32,1.1840478407631299,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,32,1.1331468760410932,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,32,1.0234797356193568,0.0,79,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,32,1.0560184503704864,0.0,92,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,32,1.1190249389596139,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,32,1.0,1.0,16384,0,-
+SA-true-tuned,14,33,1.2123693099781008,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,33,1.0666755302567492,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,33,1.0838309071160308,0.0,82,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,33,1.1453818804455735,0.0,90,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,33,1.0,1.0,127,0,from classical_strong.csv
+exact-enumeration,14,33,1.0,1.0,16384,0,-
+SA-true-tuned,14,34,1.1230821284713515,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,34,1.1204979007303935,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,34,1.0,1.0,91,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,34,1.1886560823394055,0.0,92,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,34,1.1549543284303443,0.0,126,0,from classical_strong.csv
+exact-enumeration,14,34,1.0,1.0,16384,0,-
+SA-true-tuned,14,35,1.1877094952481169,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,35,1.1900656210562126,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,35,1.1676382614802352,0.0,89,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,35,1.19133577172958,0.0,87,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,35,1.2245505001263393,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,35,1.0,1.0,16384,0,-
+SA-true-tuned,14,36,1.15443332998048,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,36,1.0465519860401125,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,36,1.0946872473109643,0.0,96,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,36,1.0,1.0,99,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,36,1.127597508057533,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,36,1.0,1.0,16384,0,-
+SA-true-tuned,14,37,1.0409437633325387,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,37,1.3073271506661641,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,37,1.0087549316185709,0.0,77,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,37,1.342526978623827,0.0,71,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,37,1.0409437633325387,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,37,1.0,1.0,16384,0,-
+SA-true-tuned,14,38,1.0845149443323951,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,38,1.0755454042335892,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,38,1.0,1.0,81,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,38,1.0,1.0,81,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,38,1.1157474519491433,0.0,127,0,from classical_strong.csv
+exact-enumeration,14,38,1.0,1.0,16384,0,-
+SA-true-tuned,14,39,1.2623136880728154,0.0,128,0,"final=0.3,T0x=1.0,restarts=1x128"
+SA-true-tuned-persize,14,39,1.2359030180957045,0.0,128,0,"final=0.1,T0x=1.0,restarts=1x128"
+SA-surrogate+rerank-tuned,14,39,1.2546930963014151,0.0,98,128,"final=0.3,T0x=0.5,restarts=1x128"
+SA-surrogate+rerank-tuned-persize,14,39,1.0,1.0,89,128,"final=0.1,T0x=1.0,restarts=1x128"
+QAOA-noisy-x1+rerank,14,39,1.1455141581790942,0.0,128,0,from classical_strong.csv
+exact-enumeration,14,39,1.0,1.0,16384,0,-

@@ -63,8 +63,8 @@ print("\npaired Wilcoxon on best-of-shots (two-sided), Holm within n:")
 for n, gn in df.groupby("n"):
     w = gn.pivot(index="inst", columns="method", values="ar_best")
     tests = []
-    for a_, b_ in (("aer-noisy-x1", "random-sampling"), ("aer-ideal", "random-sampling"),
-                   ("aer-noisy-x1", "local-search"), ("aer-ideal", "local-search")):
+    for a_, b_ in (("aer-noisy-x1.0", "random-sampling"), ("aer-ideal", "random-sampling"),
+                   ("aer-noisy-x1.0", "local-search"), ("aer-ideal", "local-search")):
         d = w[a_] - w[b_]
         tests.append((a_, b_, d.mean(), wilcoxon(d).pvalue if np.any(d != 0) else 1.0))
     order = np.argsort([t[3] for t in tests])
