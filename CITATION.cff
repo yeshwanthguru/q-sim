@@ -6,6 +6,7 @@ authors:
   - given-names: Yeshwanth
     family-names: Guru
     affiliation: Amrita Vishwa Vidyapeetham
+    orcid: "https://orcid.org/0009-0007-6353-4033"
 repository-code: "https://github.com/yeshwanthguru/q-sim"
 license: Apache-2.0
 version: v0.11.1
