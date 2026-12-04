@@ -42,6 +42,7 @@ python experiments/latency_replay.py 12 8 10 5 results/latency_replay.csv
 python experiments/sensitivity.py 12 results/sensitivity.csv 8
 python experiments/classical_strong.py 40 10,12,14 results/classical_strong.csv
 # scale_study benefits from a GPU Aer build: AER_DEVICE=GPU python experiments/scale_study.py ...
+python experiments/analytic_model.py
 python experiments/scale_study.py 10 16,18 results/scale_study.csv 128
 python experiments/scale_study.py 5 20 results/scale_study_n20.csv 128
 python experiments/parallel_queue_test.py 12 results/parallel_queue_test.csv 4

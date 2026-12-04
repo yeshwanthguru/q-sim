@@ -39,6 +39,6 @@ abstract: >-
   instances, 20 real calls, median 8.9 s), the asynchronous planner never received its plan
   within a 2 to 5 s episode and the blocking planner was 3.5 times slower than greedy. (iii)
   Classical local search matches or beats noisy QAOA from 12 to 20 qubits, and tuning the
-  annealers does not change this. We summarise the latency results as a decision rule.
+  annealers does not change this. A simple scheduling model reproduces the latency thresholds, and we summarise them as a decision rule.
   Apart from the hardware validation, all results are simulations. We report them as negative
   or conditional, and release code and data.

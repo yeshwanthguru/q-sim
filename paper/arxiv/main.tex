@@ -37,7 +37,7 @@ IBM device had a median round trip of 10~s (5 to 28~s), and QAOA's best-of-128 b
 (pooled $p=0.035$, uncorrected). In a live closed loop on \texttt{ibm\_marrakesh} (10 instances, 20 real calls, median
 8.9~s), the asynchronous planner never received its plan within a 2 to 5~s episode and the blocking planner was
 3.5 times slower than greedy. (iii)~Classical local search matches or beats noisy QAOA from 12 to 20 qubits, and tuning the annealers does not
-change this. We summarise the latency results as a decision rule. Apart from the hardware validation,
+change this. A simple scheduling model reproduces the latency thresholds, and we summarise them as a decision rule. Apart from the hardware validation,
 all results are simulations. We report them as negative or conditional, and release code and data.
 \end{abstract}
 
@@ -905,9 +905,44 @@ $m=5,6,7$), and the median makespan ratio to the best found plan is 1.45 to 1.65
 level and one depth, the mapping of code 3 is a bias, and the surrogate is imperfect, so we read it as evidence that the
 two-robot findings carry over to three robots, not as an advantage of QAOA over classical search.
 
+\subsection{A scheduling model of the thresholds}\label{sec:model}
+The thresholds above can be reproduced by a small model that ignores robot dynamics. A stream has $N$ batches, each lasting
+$T$ when the robots use the greedy planner and $(1-\alpha)T$ when the quantum plan is available from the start. Batch $k$
+is announced $D$ batches ahead, so its request is sent when batch $k-D$ starts (at $t=0$ for $k<D$), and the plan is ready
+$L$ later (parallel queue) or after the previous request has finished (serial queue). Let $w$ be the time the plan is still
+missing when batch $k$ starts. A blocking call stalls the batch for $w$ and gives $d=w+(1-\alpha)T$. An asynchronous call runs
+greedy until the plan arrives and then uses it, with a gain that falls linearly with $w$:
+$d=T\,[1-\alpha\max(0,1-w/T)]$. For a single task the blocking ratio is $(1-\alpha)+L/T$, which exceeds $1+\delta$
+once $L/T>\delta+\alpha$.
+
+In steady state this gives three results. (i) With a parallel queue the lag is $w=\max(0,L-DT)$, so the full gain $\alpha$
+is obtained for $L\le DT$ and has vanished at $L=(D+1)T$. (ii) A blocking call with a parallel queue stalls each batch for
+$w=\max\bigl(0,\,[L-D(1-\alpha)T]/(D+1)\bigr)$, so lookahead shrinks the penalty but only by the factor $D+1$. (iii) With a serial
+queue the requests finish $L$ apart, so for $L>T$ the lag grows by $L-T$ per batch, an asynchronous plan never arrives in
+time and blocking costs about $L/T$ times greedy, independently of $D$.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{fig12_analytic_model.png}
+\caption{Scheduling model against simulation. Left: parallel queue, asynchronous mode, speed 0.5 (48 streams, median
+ratio; lines are the model with $\alpha=0.127$). Right: blocking call on a single task for the three robot speeds (lines are the model
+with $\alpha$ fitted per speed on $L\le3$~s).}
+\label{fig:model}
+\end{figure}
+
+With one parameter, $\alpha=0.127$ fitted to the 135 median ratios of the parallel-queue test, the model reproduces them with a mean absolute
+error of 0.0045 and a maximum of 0.015 (Figure~\ref{fig:model}, left). For the single task, $\alpha$ fitted per speed
+($0.04$ to $0.06$) reproduces the blocking ratios for $L\le3$~s to within 0.015, and the predicted thresholds for a 10\% slowdown, $L/T=0.14$ to 0.16, agree with the
+simulated crossings of 14 to 16\% of $T$ (right). As an out-of-sample check, the same model with $T=3.28$~s and the
+constant measured median $L=9.04$~s predicts the 16 total-time ratios of the replay in Section~\ref{sec:replay} to within 0.04
+(for example 1.93 against 1.96 for blocking with a parallel queue and $D=1$, and 2.87 against 2.85 for blocking with a serial queue),
+but it is too optimistic for the asynchronous gain at $D=2$ and 4 (0.98 against 1.00 and 0.92 against 0.95). The model assumes a constant
+batch duration and a linear gain, treats the first $D$ batches of a finite stream approximately, and was fitted on the same
+simulation as it is compared with in the first check. It explains the shape of the thresholds, and it does not say anything
+about plan quality or quantum advantage.
+
 \subsection{A decision rule}\label{sec:rule}
 The sensitivity, replay and parallel-queue results (Sections~\ref{sec:sens}, \ref{sec:replay} and~\ref{sec:pq}) can be
-condensed into the rule in Figure~\ref{fig:rule}. First, measure the round-trip latency $L$ of the QPU service and the
+condensed into the rule in Figure~\ref{fig:rule}, whose thresholds follow from the model of Section~\ref{sec:model}. First, measure the round-trip latency $L$ of the QPU service and the
 duration $T$ of a batch of robot motion. If waiting for the quantum plan would stall the robots for more than roughly
 10 to 30\% of $T$, do not block: above this threshold blocking was harmful in every configuration we simulated, including with the
 measured latency distribution. Otherwise run the planner asynchronously. With a serial queue (requests wait for each other)
